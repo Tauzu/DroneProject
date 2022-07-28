@@ -247,7 +247,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4010254225437643846, guid: 62945da0e36be0d4aa9b2c3c0c93c053, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4010254225437643846, guid: 62945da0e36be0d4aa9b2c3c0c93c053, type: 3}
       propertyPath: maxEnergy

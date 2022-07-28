@@ -17,9 +17,11 @@ public class DronePhysics : MonoBehaviour
 
     float pitch_pre;    //前ステップにおけるピッチ角
     float roll_pre;    //前ステップにおけるロール角
+    float error_yaw_pre;
 
     const float baseSpeed = 10f;    //基準スピード
     const float coefficientOfPower = 10f;        //プロペラの出力係数
+    const float coefficientOfTorque = 2f;        //トルクの出力係数
     const float Kp = 4f;            //応答の速さ（PD制御におけるPゲイン）
     const float decay = 1f;         //振動減衰の強さ（PD制御におけるDゲイン）
     const float maxAngle = 60f;     //目標角度の上限
@@ -106,7 +108,9 @@ public class DronePhysics : MonoBehaviour
         bladeArray[2] = new Blade(tf.Find("blade3"), 1, 1);
         bladeArray[3] = new Blade(tf.Find("blade4"), -1, 1);
 
-        (pitch_pre, roll_pre) = this.GetAttitude();
+        pitch_pre = GetAttitudeAngle(tf.eulerAngles.x) * Mathf.Deg2Rad;
+        roll_pre = GetAttitudeAngle(tf.eulerAngles.z) * Mathf.Deg2Rad;
+        error_yaw_pre = GetAttitudeAngle(tf.eulerAngles.y) * Mathf.Deg2Rad;
 
     }
 
@@ -123,19 +127,17 @@ public class DronePhysics : MonoBehaviour
     /// </summary>
     /// <param name="targetHorizontal">目標水平方向ベクトル</param>
     /// <param name="targetVertical">目標上下移動量</param>
-    protected void PhysicalCalculation(Vector2 targetHorizontal, float targetVertical, Vector3 direction)
+    protected void PhysicalCalculation(Vector2 targetHorizontal, float targetVertical, float targetAngleY)
     {
         float height = tf.position.y - standardHeight;
         float inputMagnitude = targetHorizontal.magnitude;
 
-        float yaw = CalculateYaw(direction);
-        // 機体ヨー回転は、クオータニオンを直接操作
-        Quaternion rot = Quaternion.AngleAxis(15f * yaw * inputMagnitude, tf.up);
-        tf.rotation *= rot;
+        (float yaw, float error_yaw) = CalculateYawTorque(targetAngleY);
+        rbody.AddTorque(coefficientOfTorque * yaw * inputMagnitude * tf.up);
 
         float hoveringPower = HoveringPower(targetVertical, height);
 
-        float alignment = (2f - Mathf.Abs(yaw))*0.5f;//カメラと機体の向きの揃い具合の指標
+        float alignment = (Mathf.PI - Mathf.Abs(error_yaw))/Mathf.PI;//カメラと機体の向きの揃い具合の指標
         (float pitchCtrlPower, float rollCtrlPower) = AttitudeControl(targetHorizontal, alignment, hoveringPower);
 
         totalPower = 0f;
@@ -152,9 +154,9 @@ public class DronePhysics : MonoBehaviour
 
         }
 
-        if (Input.GetKey(KeyCode.X)) { rbody.AddTorque(-1000f * tf.right); }
+        //if (Input.GetKey(KeyCode.X)) { rbody.AddTorque(-1000f * tf.right); }
 
-        targetHeight += 0.01f * (height - targetHeight); //目標高さを、自分の高さに少し近づける（安定化のため）
+        targetHeight += 1.0e-3f * (height - targetHeight); //目標高さを、自分の高さに少し近づける（安定化のため）
 
     }
 
@@ -163,19 +165,15 @@ public class DronePhysics : MonoBehaviour
     /// </summary>
     /// <param name="targetVector">目標方向ベクトル</param>
     /// <returns>ヨー回転要求量、バックフラグ、目標ベクトルと現在ベクトルの内積</returns>
-    float CalculateYaw(Vector3 targetVector)
+    (float, float) CalculateYawTorque(float targetAngleY)
     {
-        float x = Vector3.Dot(targetVector, tf.right);
-        float z = Vector3.Dot(targetVector, tf.forward);
-        Vector3 targetVectorInRotatePlane = new Vector3(x, 0, z).normalized;
+        float error_yaw = GetAttitudeAngle(targetAngleY - tf.eulerAngles.y) * Mathf.Deg2Rad;
 
-        //ヨー回転要求量
-        float yaw = 1f - targetVectorInRotatePlane.z;
+        float yaw_torque = Kp * error_yaw + decay * (error_yaw - error_yaw_pre) / Time.deltaTime;
 
-        //目標方向に応じて回転向きを変える。
-        if (targetVectorInRotatePlane.x < 0f ) yaw *= -1f;
+        error_yaw_pre = error_yaw;
 
-        return yaw;
+        return (yaw_torque, error_yaw);
 
     }
 
@@ -248,8 +246,8 @@ public class DronePhysics : MonoBehaviour
 
         float sign = Mathf.Sign(hoveringPower); // 上昇中か下降中かで傾けるべき向きが逆になる
 
-        (float pitch, float roll) = this.GetAttitude();
-
+        float pitch = this.GetAttitudeAngle(tf.eulerAngles.x) * Mathf.Deg2Rad;
+        float roll = this.GetAttitudeAngle(tf.eulerAngles.z) * Mathf.Deg2Rad;
 
         float targetPitchAngle = TargetAngle(horizontalForwardSpeed, targetVelocity.y) * sign;
         targetPitchAngle = Mathf.Clamp(targetPitchAngle, -maxAngle, maxAngle);
@@ -273,15 +271,12 @@ public class DronePhysics : MonoBehaviour
     }
 
     /// <summary>
-    /// 機体姿勢のオイラー角（0～360°）を、-180～+180°に換算し、ラジアンに変換して返す
+    /// 機体姿勢のオイラー角（0～360°）を、-180～+180°に換算して返す
     /// </summary>
     /// <returns>ピッチ角度、ロール角度</returns>
-    (float, float) GetAttitude()
+     float GetAttitudeAngle(float eulerAngle)
     {
-        float pitch = (Mathf.Repeat(tf.rotation.eulerAngles.x + 180, 360) - 180) * Mathf.Deg2Rad;
-        float roll = (Mathf.Repeat(tf.rotation.eulerAngles.z + 180, 360) - 180) * Mathf.Deg2Rad;
-
-        return (pitch, roll);
+        return (Mathf.Repeat(eulerAngle + 180, 360) - 180);
     }
 
     /// <summary>

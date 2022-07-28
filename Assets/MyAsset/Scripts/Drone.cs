@@ -11,7 +11,7 @@ public class Drone : DronePhysics
 {
     Vector2 targetHorizontal;    //目標進行方向
     float targetVertical;     //上下どちらへ行きたいか
-    Vector3 direction;    //ドローンの正面の向き
+    float targetAngleY;    //機体の目標角度
 
     public GameObject barrierObj;
     public GameObject magnetObj;
@@ -49,7 +49,7 @@ public class Drone : DronePhysics
 
     void FixedUpdate()
     {
-        PhysicalCalculation(targetHorizontal, targetVertical, direction); //物理演算
+        PhysicalCalculation(targetHorizontal, targetVertical, targetAngleY); //物理演算
 
         //ブレード効果音
         float bladePower = GetTotalPower();
@@ -102,9 +102,9 @@ public class Drone : DronePhysics
     /// ドローンの向きをセットする。
     /// </summary>
     /// <param name="direction">目標方向ベクトル</param>
-    public void SetDirection(Vector3 direction)
+    public void SetTargetAngleY(float targetAngleY)
     {
-        this.direction = direction;
+        this.targetAngleY = targetAngleY;
     }
 
     private void OnDisable()

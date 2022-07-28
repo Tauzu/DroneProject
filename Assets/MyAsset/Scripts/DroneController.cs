@@ -22,7 +22,7 @@ public class DroneController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        drone.SetDirection(cameraTf.forward);
+        drone.SetTargetAngleY(cameraTf.eulerAngles.y);
 
         Vector2 targetMotionDirection = new Vector2(Input.GetAxis("D-A"), Input.GetAxis("W-S"));
         if(targetMotionDirection.magnitude > 1f) { targetMotionDirection = targetMotionDirection.normalized; }

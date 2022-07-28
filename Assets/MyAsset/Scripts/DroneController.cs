@@ -25,7 +25,7 @@ public class DroneController : MonoBehaviour
         drone.SetTargetAngleY(cameraTf.eulerAngles.y);
 
         Vector2 targetMotionDirection = new Vector2(Input.GetAxis("D-A"), Input.GetAxis("W-S"));
-        if(targetMotionDirection.magnitude > 1f) { targetMotionDirection = targetMotionDirection.normalized; }
+        if(targetMotionDirection.sqrMagnitude > 1f) { targetMotionDirection.Normalize(); }
         drone.SetTargetMotionDirection(targetMotionDirection);
         //Debug.Log(drone.targetVector);
 

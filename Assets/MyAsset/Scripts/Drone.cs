@@ -49,7 +49,7 @@ public class Drone : DronePhysics
 
     void FixedUpdate()
     {
-        PhysicalCalculation(targetHorizontal, targetVertical, targetAngleY); //物理演算
+        PhysicalCalculation(targetHorizontal, targetVertical, targetAngleY, 1f/Time.deltaTime); //物理演算
 
         //ブレード効果音
         float bladePower = GetTotalPower();

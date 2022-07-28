@@ -13,6 +13,10 @@ public class TerrainSensor : MonoBehaviour
     Transform samplingTf1;
     Transform samplingTf2;
 
+    TerrainData terrain;
+    float size_x_inv;
+    float size_z_inv;
+
 
     // Start is called before the first frame update
     void Start()
@@ -27,6 +31,9 @@ public class TerrainSensor : MonoBehaviour
         GameObject samplingClone2 = Instantiate(samplingObj);
         samplingTf2 = samplingClone2.transform;
 
+        terrain = Terrain.activeTerrain.terrainData;
+        size_x_inv = 1f / terrain.size.x;
+        size_z_inv = 1f / terrain.size.z;
     }
 
     // Update is called once per frame
@@ -49,10 +56,7 @@ public class TerrainSensor : MonoBehaviour
 
     float GetTerrainHeight(float x, float z)
     {
-        float height = Terrain.activeTerrain.terrainData.GetInterpolatedHeight(
-            x / Terrain.activeTerrain.terrainData.size.x,
-            z / Terrain.activeTerrain.terrainData.size.z
-        );
+        float height = terrain.GetInterpolatedHeight( x * size_x_inv, z * size_z_inv );
 
         return height;
     }

@@ -22,15 +22,11 @@ public class DroneController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        float inputForward = Input.GetAxis("W-S");
-        float inputSide = Input.GetAxis("D-A");
-        Vector3 cameraFwd = cameraTf.forward;
-        Vector3 cameraRgt = cameraTf.right;
-        Vector2 cameraFwdXZ = new Vector2(cameraFwd.x, cameraFwd.z).normalized;
-        Vector2 cameraRgtXZ = new Vector2(cameraRgt.x, cameraRgt.z).normalized;
-        Vector2 targetVector = inputForward * cameraFwdXZ + inputSide * cameraRgtXZ;
-        if(targetVector.magnitude > 1f) { targetVector = targetVector.normalized; }
-        drone.SetTargetVector(targetVector);
+        drone.SetDirection(cameraTf.forward);
+
+        Vector2 targetMotionDirection = new Vector2(Input.GetAxis("D-A"), Input.GetAxis("W-S"));
+        if(targetMotionDirection.magnitude > 1f) { targetMotionDirection = targetMotionDirection.normalized; }
+        drone.SetTargetMotionDirection(targetMotionDirection);
         //Debug.Log(drone.targetVector);
 
         drone.SetBoosting(Input.GetKey(KeyCode.Q));

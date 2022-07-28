@@ -19,10 +19,10 @@ public class DronePhysics : MonoBehaviour
     float roll_pre;    //前ステップにおけるロール角
 
     const float baseSpeed = 10f;    //基準スピード
-    const float coeff = 10f;        //プロペラの出力係数
+    const float coefficientOfPower = 10f;        //プロペラの出力係数
     const float Kp = 4f;            //応答の速さ（PD制御におけるPゲイン）
     const float decay = 1f;         //振動減衰の強さ（PD制御におけるDゲイン）
-    const float maxAngle = 70f;     //目標角度の上限
+    const float maxAngle = 60f;     //目標角度の上限
 
     float standardHeight = 0f;
     bool isTerrainMode = true;
@@ -121,20 +121,22 @@ public class DronePhysics : MonoBehaviour
     /// 継承先のFixedUpdateから呼ばれることを想定。
     /// ホバリングおよび姿勢制御に必要な力を算出し、ドローン本体のRigidBodyに加える。
     /// </summary>
-    /// <param name="targetVector">目標方向ベクトル</param>
+    /// <param name="targetHorizontal">目標水平方向ベクトル</param>
     /// <param name="targetVertical">目標上下移動量</param>
-    protected void PhysicalCalculation(Vector2 targetVector, float targetVertical)
+    protected void PhysicalCalculation(Vector2 targetHorizontal, float targetVertical, Vector3 direction)
     {
         float height = tf.position.y - standardHeight;
+        float inputMagnitude = targetHorizontal.magnitude;
 
-        (float yaw, bool isBacking, float directionCosine) = CalculateYaw(targetVector);
+        float yaw = CalculateYaw(direction);
+        // 機体ヨー回転は、クオータニオンを直接操作
+        Quaternion rot = Quaternion.AngleAxis(15f * yaw * inputMagnitude, tf.up);
+        tf.rotation *= rot;
 
         float hoveringPower = HoveringPower(targetVertical, height);
 
-        //Debug.Log(targetVector);
-        (float pitchCtrlPower, float rollCtrlPower) = AttitudeControl(
-            targetVector.magnitude, hoveringPower, isBacking, directionCosine
-        );
+        float alignment = (2f - Mathf.Abs(yaw))*0.5f;//カメラと機体の向きの揃い具合の指標
+        (float pitchCtrlPower, float rollCtrlPower) = AttitudeControl(targetHorizontal, alignment, hoveringPower);
 
         totalPower = 0f;
         foreach (Blade blade in bladeArray)
@@ -142,17 +144,13 @@ public class DronePhysics : MonoBehaviour
             //Debug.Log(blade.GetPower());
             float power = blade.GetPower(hoveringPower, pitchCtrlPower, rollCtrlPower);
 
-            rbody.AddForceAtPosition(tf.up * coeff * power, blade.Position());
+            rbody.AddForceAtPosition(tf.up * coefficientOfPower * power, blade.Position());
 
             blade.Rotate(power);
 
             totalPower += Mathf.Abs(power);   //ブレードの出力値を加算
 
         }
-
-        // 機体ヨー回転は、クオータニオンを直接操作
-        Quaternion rot = Quaternion.AngleAxis(15f * yaw, tf.up);
-        tf.rotation *= rot;
 
         if (Input.GetKey(KeyCode.X)) { rbody.AddTorque(-1000f * tf.right); }
 
@@ -165,23 +163,19 @@ public class DronePhysics : MonoBehaviour
     /// </summary>
     /// <param name="targetVector">目標方向ベクトル</param>
     /// <returns>ヨー回転要求量、バックフラグ、目標ベクトルと現在ベクトルの内積</returns>
-    (float, bool, float) CalculateYaw(Vector2 targetVector)
+    float CalculateYaw(Vector3 targetVector)
     {
-        Vector2 forwardXZ = new Vector2(tf.forward.x, tf.forward.z).normalized;
-        Vector2 rightXZ = new Vector2(tf.right.x, tf.right.z).normalized;
+        float x = Vector3.Dot(targetVector, tf.right);
+        float z = Vector3.Dot(targetVector, tf.forward);
+        Vector3 targetVectorInRotatePlane = new Vector3(x, 0, z).normalized;
 
-        float inner = Vector2.Dot(forwardXZ, targetVector.normalized); //現在の方向ベクトルと、目標方向ベクトルとの内積
-        bool isBacking = (inner < -0.1f);
-
-        float inputMagnitude = targetVector.magnitude;
         //ヨー回転要求量
-        float yaw = (isBacking) ? inputMagnitude * Mathf.Abs(-1f - inner)      //バック時(内積が-1になることを目指す)
-                             : inputMagnitude * Mathf.Abs(1f - inner);     //前進時(内積が1になることを目指す)
+        float yaw = 1f - targetVectorInRotatePlane.z;
 
-        //目標方向に応じて回転向きを変える。バック時は回転方向がさらに逆になる
-        if ((Vector2.Dot(rightXZ, targetVector)) < 0f ^ isBacking) yaw *= -1f;
+        //目標方向に応じて回転向きを変える。
+        if (targetVectorInRotatePlane.x < 0f ) yaw *= -1f;
 
-        return (yaw, isBacking, inner);
+        return yaw;
 
     }
 
@@ -201,7 +195,7 @@ public class DronePhysics : MonoBehaviour
 
             power = Kp * (targetHeight - height) - decay * this.rbody.velocity.y;
 
-            Debug.Log((targetHeight, height));
+            //Debug.Log((targetHeight, height));
         }
         else    //ホバリングOFF時
         {
@@ -216,53 +210,16 @@ public class DronePhysics : MonoBehaviour
     }
 
     /// <summary>
-    /// ピッチ目標角度を算出します。
-    /// キーボード入力がある場合は行きたい方向に傾けようとするが、ない場合はブレーキがかかるように計算。
+    /// 目標角度を算出します。
     /// </summary>
-    /// <param name="inputMagnitude">キーボード入力の強さ</param>
-    /// <param name="isBacking">バック中か否か</param>
-    /// <param name="inner">目標ベクトルと現在ベクトルの内積</param>
-    /// <returns>ピッチ目標角度</returns>
-    float TargetPitchAngle(float inputMagnitude, bool isBacking, float inner)
+    /// <param name="nowSpeed">現在速さ</param>
+    /// <param name="targetSpeed">目標速さ</param>
+    /// <returns>目標角度</returns>
+    float TargetAngle(float nowSpeed, float targetSpeed)
     {
-        //後退中であればマイナスが返る
-        float horizontalForwardSPD = CalcHorizontalSpeed(this.rbody.velocity, tf.forward);
 
-        //Debug.Log(inputMagnitude);
-
-        float targetAngle;
-        if (inputMagnitude > 0.2f)
-        {
-            float targetSPD = baseSpeed * inputMagnitude;
-            if (isBoosting) targetSPD *= 2f;
-            if (isBacking) targetSPD *= -1f;
-            float difference = (targetSPD - horizontalForwardSPD) / baseSpeed;//目標速度までの差の指標
-            targetAngle = 90f * difference * Mathf.Abs(inner);
-            //Debug.Log("ON");
-        }
-        else
-        {
-            //前後方向自動ブレーキ
-            targetAngle = (isHovering) ? -90f * horizontalForwardSPD / baseSpeed : 0f;
-            //Debug.Log(targetAngle);
-        }
-
-        //Debug.Log(targetAngle);
-        return targetAngle;
-    }
-
-    /// <summary>
-    /// ロー目標角度を算出します。
-    /// 左右方向にはブレーキがかかるように計算。
-    /// </summary>
-    /// <returns>ロール目標角度</returns>
-    float TargetRollAngle()
-    {
-        float horizontalRightSPD = CalcHorizontalSpeed(this.rbody.velocity, tf.right);
-        //左右方向自動ブレーキ
-        float targetAngle = (isHovering) ? 90f * horizontalRightSPD / baseSpeed : 0f;
-
-        if (isBoosting) targetAngle *= 0.2f; //加速時はブレーキ弱める
+        float difference = (targetSpeed - nowSpeed) / baseSpeed;//目標速度までの差の指標
+        float targetAngle = 60f * difference;
 
         return targetAngle;
     }
@@ -270,28 +227,43 @@ public class DronePhysics : MonoBehaviour
     /// <summary>
     /// ピッチおよびローの目標角度へ追従するようPD制御を行い、必要な力を算出。
     /// </summary>
-    /// <param name="inputMagnitude">キーボード入力の強さ</param>
+    /// <param name="targetHorizontal">目標進行方向（十字キー入力）</param>
+    /// <param name="alignment">機体とカメラの向きの揃い具合</param>
     /// <param name="hoveringPower">ホバリング要求量</param>
-    /// <param name="isBacking">バック中か否か</param>
-    /// <param name="inner">目標ベクトルと現在ベクトルの内積</param>
     /// <returns>ピッチ回転要求量、ロール回転要求量</returns>
-    (float, float) AttitudeControl(float inputMagnitude, float hoveringPower, bool isBacking, float inner)
+    (float, float) AttitudeControl(Vector2 targetHorizontal, float alignment, float hoveringPower)
     {
-        //pitch[1] = tf.forward.y;
-        //roll[1] = tf.right.y;
+        float horizontalForwardSpeed = CalcHorizontalSpeed(this.rbody.velocity, tf.forward);
+        float horizontalRightSpeed = CalcHorizontalSpeed(this.rbody.velocity, tf.right);
+
+        Vector2 targetVelocity = (targetHorizontal.magnitude > 0.5f) ?
+            targetHorizontal * baseSpeed * alignment : - new Vector2(horizontalRightSpeed, horizontalForwardSpeed);
+        if (isBoosting) { targetVelocity *= 2f; }
+
+        Debug.DrawLine(
+            tf.position, 
+            tf.position + tf.right*targetVelocity.x + tf.forward*targetVelocity.y, 
+            Color.green
+            );
+
+        float sign = Mathf.Sign(hoveringPower); // 上昇中か下降中かで傾けるべき向きが逆になる
+
         (float pitch, float roll) = this.GetAttitude();
 
-        float targetPitchAngle = Mathf.Clamp(TargetPitchAngle(inputMagnitude, isBacking, inner), -maxAngle, maxAngle);
-        targetPitchAngle *= Mathf.Sign(hoveringPower); // 上昇中と下降中で傾けるべき向きが逆になる
+
+        float targetPitchAngle = TargetAngle(horizontalForwardSpeed, targetVelocity.y) * sign;
+        targetPitchAngle = Mathf.Clamp(targetPitchAngle, -maxAngle, maxAngle);
         float targetPitch = targetPitchAngle * Mathf.Deg2Rad;    //ピッチ姿勢制御
         float pitchControlPOW = Kp * (targetPitch - pitch) - 0.3f * decay * (pitch - pitch_pre) / Time.deltaTime;
-        //pitchControlPOW *= 0.1f;
-        //Debug.Log(pitch);
 
-        float targetRollAngle = Mathf.Clamp(TargetRollAngle(), -maxAngle, maxAngle);
-        targetRollAngle *= Mathf.Sign(hoveringPower); // 上昇中と下降中で傾けるべき向きが逆になる
+
+        //x（右手）方向に行こうとする場合、オイラー角zを負の方向に変化させる必要があるので、マイナス
+        float targetRollAngle = - TargetAngle(horizontalRightSpeed, targetVelocity.x) * sign;
+        targetRollAngle = Mathf.Clamp(targetRollAngle, -maxAngle, maxAngle);
+
         float targetRoll = targetRollAngle * Mathf.Deg2Rad;    //ロール姿勢制御
         float rollControlPOW = Kp * (targetRoll - roll) - 0.3f * decay * (roll - roll_pre) / Time.deltaTime;
+
 
         pitch_pre = pitch;
         roll_pre = roll;
@@ -320,7 +292,7 @@ public class DronePhysics : MonoBehaviour
     /// <returns>水平速さ</returns>
     float CalcHorizontalSpeed(Vector3 velocity, Vector3 direction)
     {
-        Vector3 horizontalDirection = new Vector3(direction.x, 0, direction.z).normalized;
+        Vector3 horizontalDirection = new Vector3(direction.x, 0f, direction.z).normalized;
         float horizontalSpeed = Vector3.Dot(velocity, horizontalDirection);
         return horizontalSpeed;
     }

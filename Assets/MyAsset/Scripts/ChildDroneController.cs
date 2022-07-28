@@ -84,7 +84,7 @@ public class ChildDroneController : MonoBehaviour
                 targetVector = targetVector*(distance/10f);
             }
             
-            child.drone.SetTargetVector(targetVector);
+            child.drone.SetTargetMotionDirection(targetVector);
             child.drone.SpecifyStatus(mainDrone.transform.position.y, mainDrone.IsHovering(), mainDrone.IsBoosting());
 
             child.drone.barrierObj.SetActive(mainDrone.barrierObj.activeSelf);

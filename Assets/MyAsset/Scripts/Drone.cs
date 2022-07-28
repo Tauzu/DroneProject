@@ -9,8 +9,9 @@ using UnityEngine;
 /// </summary>
 public class Drone : DronePhysics
 {
-    Vector2 targetVector;    //目標ベクトル（水平面における）
+    Vector2 targetHorizontal;    //目標進行方向
     float targetVertical;     //上下どちらへ行きたいか
+    Vector3 direction;    //ドローンの正面の向き
 
     public GameObject barrierObj;
     public GameObject magnetObj;
@@ -48,7 +49,7 @@ public class Drone : DronePhysics
 
     void FixedUpdate()
     {
-        PhysicalCalculation(targetVector, targetVertical); //物理演算
+        PhysicalCalculation(targetHorizontal, targetVertical, direction); //物理演算
 
         //ブレード効果音
         float bladePower = GetTotalPower();
@@ -80,12 +81,12 @@ public class Drone : DronePhysics
     }
 
     /// <summary>
-    /// 目標方向ベクトルをセットする。
+    /// 目標進行方向をセットする。
     /// </summary>
     /// <param name="targetVector">目標方向ベクトル</param>
-    public void SetTargetVector(Vector2 targetVector)
+    public void SetTargetMotionDirection(Vector2 targetMotionDirection)
     {
-        this.targetVector = targetVector;
+        this.targetHorizontal = targetMotionDirection;
     }
 
     /// <summary>
@@ -95,6 +96,15 @@ public class Drone : DronePhysics
     public void SetTargetVeritical(float inputVertical)
     {
         this.targetVertical = inputVertical;
+    }
+
+    /// <summary>
+    /// ドローンの向きをセットする。
+    /// </summary>
+    /// <param name="direction">目標方向ベクトル</param>
+    public void SetDirection(Vector3 direction)
+    {
+        this.direction = direction;
     }
 
     private void OnDisable()

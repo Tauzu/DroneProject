@@ -4,7 +4,8 @@ using UnityEngine;
 
 public class TerrainSensor : MonoBehaviour
 {
-    public float delta;
+    public float delta = 0.5f;
+    float delta_inv;
 
     Drone drone;
     Transform tf;
@@ -17,8 +18,8 @@ public class TerrainSensor : MonoBehaviour
     float size_x_inv;
     float size_z_inv;
 
-    [Graph(500)]
-    public Vector2 height_mon;
+    //[Graph(500)]
+    //public Vector2 height_mon;
 
 
     // Start is called before the first frame update
@@ -37,25 +38,29 @@ public class TerrainSensor : MonoBehaviour
         terrain = Terrain.activeTerrain.terrainData;
         size_x_inv = 1f / terrain.size.x;
         size_z_inv = 1f / terrain.size.z;
+
+        delta_inv = 1f / delta;
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         Vector3 position = tf.position;
-        float height1 = GetTerrainHeight(position.x, position.z);
-        samplingTf1.position = new Vector3(position.x, height1, position.z);
+        float height = GetTerrainHeight(position.x, position.z);
+        samplingTf1.position = new Vector3(position.x, height, position.z);
 
         Vector3 position_pred = position + rb.velocity * delta;
-        float height2 = GetTerrainHeight(position_pred.x, position_pred.z);
-        samplingTf2.position = new Vector3(position_pred.x, height2, position_pred.z);
+        float height_pred = GetTerrainHeight(position_pred.x, position_pred.z);
+        samplingTf2.position = new Vector3(position_pred.x, height_pred, position_pred.z);
 
-        float referenceHeight = (height1 + height2) * 0.5f;
-        float flyingHeight = position.y - referenceHeight;
-        drone.NoticeFlyingHeight(referenceHeight, flyingHeight);
+        if(position.y - height_pred < 10f)
+        {
+            //予測高さと現時点高さの差に応じた量だけ目標高さを変化
+            drone.TagetHeightChange(Time.deltaTime * delta_inv * (height_pred - height));
+        }
 
-        height_mon.x = referenceHeight;
-        height_mon.y = flyingHeight;
+        //height_mon.x = referenceHeight;
+        //height_mon.y = flyingHeight;
         //Debug.Log((referenceHeight, distance));
     }
 

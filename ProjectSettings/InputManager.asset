@@ -317,9 +317,9 @@ InputManager:
     positiveButton: w
     altNegativeButton: 
     altPositiveButton: 
-    gravity: 30
+    gravity: 9
     dead: 0.001
-    sensitivity: 30
+    sensitivity: 9
     snap: 1
     invert: 0
     type: 0
@@ -333,9 +333,9 @@ InputManager:
     positiveButton: d
     altNegativeButton: 
     altPositiveButton: 
-    gravity: 30
+    gravity: 9
     dead: 0.001
-    sensitivity: 30
+    sensitivity: 9
     snap: 1
     invert: 0
     type: 0

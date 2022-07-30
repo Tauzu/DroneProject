@@ -28,9 +28,6 @@ public class Drone : DronePhysics
 
     AudioSource audioSource;
 
-    float standardHeight = 0f;
-
-    bool isTerrainMode = true;
 
     // Start is called before the first frame update
     protected override void Start()
@@ -53,8 +50,7 @@ public class Drone : DronePhysics
 
     void FixedUpdate()
     {
-        float height = tf.position.y - standardHeight;
-        PhysicalCalculation(targetHorizontal, targetVertical, targetAngleY, height, Time.deltaTime); //物理演算
+        PhysicalCalculation(targetHorizontal, targetVertical, targetAngleY, Time.deltaTime); //物理演算
 
         //ブレード効果音
         float bladePower = GetTotalPower();
@@ -121,28 +117,5 @@ public class Drone : DronePhysics
         SwitchHovering(false);
     }
 
-
-    /// <summary>
-    /// 飛行情報の通知。
-    /// </summary>
-    /// <param name="terrainHeight">真下の地形の標高</param>
-    /// <param name="flyingHeight">飛行高度（地表からの距離）</param>
-    public void NoticeFlyingHeight(float terrainHeight, float flyingHeight)
-    {
-        bool isCloseToGround = (flyingHeight < 10f);
-        standardHeight = (isCloseToGround) ? terrainHeight : 0f;
-
-        if (isCloseToGround != isTerrainMode)
-        {
-            isTerrainMode = isCloseToGround;
-
-            //モードが変わると基準高さが急変するので、それに順応するために目標高度を上書き
-            SetTargetHeight( tf.position.y - standardHeight );
-            //Debug.Log(height_cp.target);
-        }
-
-        //Debug.Log(height_cp.target);
-
-    }
 
 }

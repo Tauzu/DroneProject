@@ -13,7 +13,7 @@ public class FPS_counter : MonoBehaviour
     // 初期化処理
     void Start()
     {
-        Application.targetFrameRate = 60; //目標FPSを60に設定
+        Application.targetFrameRate = 30; //目標FPSを設定
         frameCount = 0;
         prevTime = 0.0f;
     }

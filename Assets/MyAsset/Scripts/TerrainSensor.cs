@@ -17,6 +17,9 @@ public class TerrainSensor : MonoBehaviour
     float size_x_inv;
     float size_z_inv;
 
+    [Graph(500)]
+    public Vector2 height_mon;
+
 
     // Start is called before the first frame update
     void Start()
@@ -51,6 +54,8 @@ public class TerrainSensor : MonoBehaviour
         float flyingHeight = position.y - referenceHeight;
         drone.NoticeFlyingHeight(referenceHeight, flyingHeight);
 
+        height_mon.x = referenceHeight;
+        height_mon.y = flyingHeight;
         //Debug.Log((referenceHeight, distance));
     }
 

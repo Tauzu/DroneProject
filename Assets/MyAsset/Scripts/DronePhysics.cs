@@ -9,27 +9,27 @@ using System;
 /// </summary>
 public class DronePhysics : MonoBehaviour
 {
-    float targetHeight;  //目標高度
     bool isHovering; //ホバリング中か否か
     bool isBoosting; //高速モードか否か
 
-    Transform tf;       //ドローン本体のTransform
+    protected Transform tf;       //ドローン本体のTransform
     Rigidbody rbody;       //ドローン本体のRigidBody
 
-    float pitch_pre;    //前ステップにおけるピッチ角
-    float roll_pre;    //前ステップにおけるロール角
-    float error_yaw_pre;
+    PID_Parameter height_pid;
+    PD_Parameter pitch_pd;
+    PD_Parameter roll_pd;
+    PD_Parameter yaw_pd;
 
     const float baseSpeed = 10f;    //基準スピード
     const float baseSpeed_inv = 1f / baseSpeed;    //基準スピードの逆数
     const float coefficientOfPower = 10f;        //プロペラの出力係数
     const float coefficientOfTorque = 2f;        //トルクの出力係数
-    const float Kp = 4f;            //応答の速さ（PD制御におけるPゲイン）
-    const float decay = 1f;         //振動減衰の強さ（PD制御におけるDゲイン）
     const float maxAngle = 60f;     //目標角度の上限
 
-    float standardHeight = 0f;
-    bool isTerrainMode = true;
+    const float PI_inv = 1f/Mathf.PI;     //円周率の逆数
+
+    [Graph(500)]
+    public Vector2 height_mon;
 
     /// <summary>
     /// プロペラブレード構造体。
@@ -110,9 +110,12 @@ public class DronePhysics : MonoBehaviour
         bladeArray[2] = new Blade(tf.Find("blade3"), 1, 1);
         bladeArray[3] = new Blade(tf.Find("blade4"), -1, 1);
 
-        pitch_pre = GetAttitudeAngle(tf.eulerAngles.x) * Mathf.Deg2Rad;
-        roll_pre = GetAttitudeAngle(tf.eulerAngles.z) * Mathf.Deg2Rad;
-        error_yaw_pre = GetAttitudeAngle(tf.eulerAngles.y) * Mathf.Deg2Rad;
+        height_pid = new PID_Parameter(K_P: 2f, K_I: 1f, K_D: 1f);
+
+        pitch_pd = new PD_Parameter(K_P: 1f, K_D: 0.3f);
+        roll_pd = new PD_Parameter(K_P: 1f, K_D: 0.3f);
+
+        yaw_pd = new PD_Parameter(K_P: 4f, K_D: 1f);
 
     }
 
@@ -129,18 +132,19 @@ public class DronePhysics : MonoBehaviour
     /// </summary>
     /// <param name="targetHorizontal">目標水平方向ベクトル</param>
     /// <param name="targetVertical">目標上下移動量</param>
-    protected void PhysicalCalculation(Vector2 targetHorizontal, float targetVertical, float targetAngleY, float dt_inv)
+    protected void PhysicalCalculation(
+        Vector2 targetHorizontal, float targetVertical, float targetAngleY, float height, float dt
+        )
     {
-
-        float height = tf.position.y - standardHeight;
+        float dt_inv = 1f / dt;
         float inputMagnitude = targetHorizontal.magnitude;
 
         (float yaw, float error_yaw) = CalculateYawTorque(targetAngleY, dt_inv);
         rbody.AddTorque(coefficientOfTorque * yaw * inputMagnitude * tf.up);
 
-        float hoveringPower = HoveringPower(targetVertical, height);
+        float hoveringPower = HoveringPower(targetVertical, height, dt);
 
-        float alignment = (Mathf.PI - Mathf.Abs(error_yaw))/Mathf.PI;//カメラと機体の向きの揃い具合の指標
+        float alignment = 1f - Mathf.Abs(error_yaw)*PI_inv;//カメラと機体の向きの揃い具合の指標
         (float pitchCtrlPower, float rollCtrlPower) = AttitudeControl(
             targetHorizontal, alignment, inputMagnitude, hoveringPower, dt_inv
             );
@@ -148,7 +152,6 @@ public class DronePhysics : MonoBehaviour
         totalPower = 0f;
         foreach (Blade blade in bladeArray)
         {
-            //Debug.Log(blade.GetPower());
             float power = blade.GetPower(hoveringPower, pitchCtrlPower, rollCtrlPower);
 
             rbody.AddForceAtPosition(tf.up * coefficientOfPower * power, blade.Position());
@@ -161,8 +164,10 @@ public class DronePhysics : MonoBehaviour
 
         //if (Input.GetKey(KeyCode.X)) { rbody.AddTorque(-1000f * tf.right); }
 
-        targetHeight += 1.0e-3f * (height - targetHeight); //目標高さを、自分の高さに少し近づける（安定化のため）
+        //height_pid.target += 1.0e-3f * (height - height_pid.target); //目標高さを、自分の高さに少し近づける（安定化のため）
 
+        height_mon.x = height_pid.target;
+        height_mon.y = height; 
     }
 
     /// <summary>
@@ -174,9 +179,7 @@ public class DronePhysics : MonoBehaviour
     {
         float error_yaw = GetAttitudeAngle(targetAngleY - tf.eulerAngles.y) * Mathf.Deg2Rad;
 
-        float yaw_torque = Kp * error_yaw + decay * (error_yaw - error_yaw_pre) * dt_inv;
-
-        error_yaw_pre = error_yaw;
+        float yaw_torque = yaw_pd.GetControlPowerWithError(error_yaw, dt_inv);
 
         return (yaw_torque, error_yaw);
 
@@ -188,16 +191,18 @@ public class DronePhysics : MonoBehaviour
     /// </summary>
     /// <param name="targetVertical">目標方向ベクトル</param>
     /// <returns>ホバリング要求量</returns>
-    float HoveringPower(float targetVertical, float height)
+    float HoveringPower(float targetVertical, float height, float dt)
     {
+        //Debug.Log(height_cp.target - height - height_cp.GetError());
+
         float power;
         if (isHovering && (tf.up.y > 0f))   //ホバリング処理
         {
-            targetHeight += 0.2f * targetVertical;
+            height_pid.target += 0.2f * targetVertical;
             //targetHeight += Mathf.Max(0.5f*inputVertical, -0.2f);
 
-            power = Kp * (targetHeight - height) - decay * this.rbody.velocity.y;
-
+            //power = height_cp.GetControlPowerWithMonitoring(height, dt_inv);
+            power = height_pid.GetControlPower(height, -rbody.velocity.y, dt);
             //Debug.Log((targetHeight, height));
         }
         else    //ホバリングOFF時
@@ -249,27 +254,23 @@ public class DronePhysics : MonoBehaviour
             Color.green
             );
 
-        float sign = Mathf.Sign(hoveringPower); // 上昇中か下降中かで傾けるべき向きが逆になる
+        //float sign = Mathf.Sign(hoveringPower); // 上昇中か下降中かで傾けるべき向きが逆になる
 
         float pitch = this.GetAttitudeAngle(tf.eulerAngles.x) * Mathf.Deg2Rad;
         float roll = this.GetAttitudeAngle(tf.eulerAngles.z) * Mathf.Deg2Rad;
 
-        float targetPitchAngle = TargetAngle(horizontalForwardSpeed, targetVelocity.y) * sign;
+        float targetPitchAngle = TargetAngle(horizontalForwardSpeed, targetVelocity.y);
         targetPitchAngle = Mathf.Clamp(targetPitchAngle, -maxAngle, maxAngle);
-        float targetPitch = targetPitchAngle * Mathf.Deg2Rad;    //ピッチ姿勢制御
-        float pitchControlPOW = Kp * (targetPitch - pitch) - 0.3f * decay * (pitch - pitch_pre) * dt_inv;
+        pitch_pd.target = targetPitchAngle * Mathf.Deg2Rad;    //ピッチ姿勢制御
+        float pitchControlPOW = pitch_pd.GetControlPower(pitch, dt_inv);
 
 
         //x（右手）方向に行こうとする場合、オイラー角zを負の方向に変化させる必要があるので、マイナス
-        float targetRollAngle = - TargetAngle(horizontalRightSpeed, targetVelocity.x) * sign;
+        float targetRollAngle = - TargetAngle(horizontalRightSpeed, targetVelocity.x);
         targetRollAngle = Mathf.Clamp(targetRollAngle, -maxAngle, maxAngle);
+        roll_pd.target = targetRollAngle * Mathf.Deg2Rad;    //ロール姿勢制御
+        float rollControlPOW = roll_pd.GetControlPower(roll, dt_inv);
 
-        float targetRoll = targetRollAngle * Mathf.Deg2Rad;    //ロール姿勢制御
-        float rollControlPOW = Kp * (targetRoll - roll) - 0.3f * decay * (roll - roll_pre) * dt_inv;
-
-
-        pitch_pre = pitch;
-        roll_pre = roll;
 
         return (pitchControlPOW, rollControlPOW);
 
@@ -303,7 +304,7 @@ public class DronePhysics : MonoBehaviour
     /// <param name="flag">切り替え先</param>
     public void SwitchHovering(bool flag)
     {
-        targetHeight = tf.position.y - standardHeight;
+        //height_cp.target = tf.position.y - standardHeight;
         isHovering = flag;
     }
 
@@ -326,6 +327,15 @@ public class DronePhysics : MonoBehaviour
     }
 
     /// <summary>
+    /// 目標高さを指定
+    /// </summary>
+    /// <param name="targetHeight">切り替え先</param>
+    protected void SetTargetHeight(float targetHeight)
+    {
+        height_pid.target = targetHeight;
+    }
+
+    /// <summary>
     /// 高速モードか否かを取得
     /// </summary>
     /// <returns>高速モードか否か</returns>
@@ -343,7 +353,7 @@ public class DronePhysics : MonoBehaviour
     /// <param name="isBoosting">高速モード</param>
     public void SpecifyStatus(float targetHeight, bool isHovering, bool isBoosting)
     {
-        this.targetHeight = targetHeight;
+        this.height_pid.target = targetHeight;
         this.isHovering = isHovering;
         this.isBoosting = isBoosting;
     }
@@ -355,26 +365,6 @@ public class DronePhysics : MonoBehaviour
     public float GetTotalPower()
     {
         return totalPower;
-    }
-
-    /// <summary>
-    /// 飛行情報の通知。
-    /// </summary>
-    /// <param name="terrainHeight">真下の地形の標高</param>
-    /// <param name="flyingHeight">飛行高度（地表距離）</param>
-    public void NoticeFlyingHeight(float terrainHeight, float flyingHeight)
-    {
-        bool isCloseToGround = (flyingHeight < 10f);
-        standardHeight = (isCloseToGround) ? terrainHeight : 0f;
-
-        if (isCloseToGround != isTerrainMode)
-        {
-            isTerrainMode = isCloseToGround;
-
-            //モードが変わると基準高さが急変するので、それに順応するために目標高度を上書き
-            targetHeight = tf.position.y - standardHeight;
-        }
-
     }
 
 }

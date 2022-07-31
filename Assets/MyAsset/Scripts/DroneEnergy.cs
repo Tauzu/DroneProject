@@ -6,7 +6,7 @@ using UnityEngine.UI;   //Slider用
 public class DroneEnergy : MonoBehaviour
 {
     float energy;
-    public float maxEnergy = 5000f;
+    public float maxEnergy = 100f;
 
     Drone drone;
 
@@ -33,7 +33,7 @@ public class DroneEnergy : MonoBehaviour
 
     private void FixedUpdate()
     {
-        energy -= drone.GetTotalPower();
+        energy -= drone.GetTotalPower() * 0.5e-3f;
     }
 
     public void addFuel(float addEnergy)

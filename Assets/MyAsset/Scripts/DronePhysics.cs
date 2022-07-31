@@ -9,13 +9,13 @@ using System;
 /// </summary>
 public class DronePhysics : MonoBehaviour
 {
-    bool isHovering; //ホバリング中か否か
-    bool isBoosting; //高速モードか否か
+    protected bool isHovering; //ホバリング中か否か
+    protected bool isBoosting; //高速モードか否か
 
     protected Transform tf;       //ドローン本体のTransform
     Rigidbody rbody;       //ドローン本体のRigidBody
 
-    PID_Parameter height_pid;
+    protected PID_Parameter height_pid;
     PD_Parameter pitch_pd;
     PD_Parameter roll_pd;
     PD_Parameter yaw_pd;
@@ -330,43 +330,6 @@ public class DronePhysics : MonoBehaviour
         Vector3 horizontalDirection = new Vector3(direction.x, 0f, direction.z).normalized;
         float horizontalSpeed = Vector3.Dot(velocity, horizontalDirection);
         return horizontalSpeed;
-    }
-
-    /// <summary>
-    /// ホバリング状態を切り替える。
-    /// </summary>
-    /// <param name="flag">切り替え先</param>
-    public void SwitchHovering(bool flag)
-    {
-        height_pid.target = tf.position.y;
-        isHovering = flag;
-    }
-
-    /// <summary>
-    /// ホバリング中か否かを取得
-    /// </summary>
-    /// <returns>ホバリング中か否か</returns>
-    public bool IsHovering()
-    {
-        return isHovering;
-    }
-
-    /// <summary>
-    /// 高速モードを指定して切り替える。
-    /// </summary>
-    /// <param name="isBoosting">切り替え先</param>
-    public void SetBoosting(bool isBoosting)
-    {
-        this.isBoosting = isBoosting;
-    }
-
-    /// <summary>
-    /// 高速モードか否かを取得
-    /// </summary>
-    /// <returns>高速モードか否か</returns>
-    public bool IsBoosting()
-    {
-        return isBoosting;
     }
 
     /// <summary>

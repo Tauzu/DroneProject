@@ -45,7 +45,6 @@ public class Drone : DronePhysics
     void Update()
     {
         BoostingChange();
-        hoveringRenderer.enabled = IsHovering();
     }
 
     void FixedUpdate()
@@ -106,6 +105,45 @@ public class Drone : DronePhysics
     public void SetTargetAngleY(float targetAngleY)
     {
         this.targetAngleY = targetAngleY;
+    }
+
+
+    /// <summary>
+    /// ホバリング状態を切り替える。
+    /// </summary>
+    /// <param name="flag">切り替え先</param>
+    public void SwitchHovering(bool flag)
+    {
+        height_pid.target = tf.position.y;
+        isHovering = flag;
+        hoveringRenderer.enabled = flag;
+    }
+
+    /// <summary>
+    /// ホバリング中か否かを取得
+    /// </summary>
+    /// <returns>ホバリング中か否か</returns>
+    public bool IsHovering()
+    {
+        return isHovering;
+    }
+
+    /// <summary>
+    /// 高速モードを指定して切り替える。
+    /// </summary>
+    /// <param name="isBoosting">切り替え先</param>
+    public void SetBoosting(bool isBoosting)
+    {
+        this.isBoosting = isBoosting;
+    }
+
+    /// <summary>
+    /// 高速モードか否かを取得
+    /// </summary>
+    /// <returns>高速モードか否か</returns>
+    public bool IsBoosting()
+    {
+        return isBoosting;
     }
 
     private void OnDisable()

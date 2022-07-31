@@ -22,8 +22,6 @@ public class DronePhysics : MonoBehaviour
 
     const float baseSpeed = 10f;    //基準スピード
     const float baseSpeed_inv = 1f / baseSpeed;    //基準スピードの逆数
-    const float coefficientOfPower = 10f;        //プロペラの出力係数
-    const float coefficientOfTorque = 2f;        //トルクの出力係数
     const float maxAngle = 60f;     //目標角度の上限
 
     const float PI_inv = 1f/Mathf.PI;     //円周率の逆数
@@ -112,10 +110,10 @@ public class DronePhysics : MonoBehaviour
         bladeArray[2] = new Blade(tf.Find("blade3"), 1, 1);
         bladeArray[3] = new Blade(tf.Find("blade4"), -1, 1);
 
-        height_pid = new PID_Parameter(K_P: 4f, K_I: 1f, K_D: 1f);
+        height_pid = new PID_Parameter(K_P: 8f, K_I: 1f, K_D: 2f);
 
-        pitch_pd = new PD_Parameter(K_P: 2f, K_D: 0.3f);
-        roll_pd = new PD_Parameter(K_P: 2f, K_D: 0.3f);
+        pitch_pd = new PD_Parameter(K_P: 4f, K_D: 1f);
+        roll_pd = new PD_Parameter(K_P: 4f, K_D: 1f);
 
         yaw_pd = new PD_Parameter(K_P: 4f, K_D: 1f);
 
@@ -144,25 +142,25 @@ public class DronePhysics : MonoBehaviour
         bool isNeutral = (inputMagnitude < 0.5f);
 
         (float yaw, float error_yaw) = CalculateYawTorque(targetAngleY, dt_inv);
-        rbody.AddTorque(coefficientOfTorque * yaw * inputMagnitude * tf.up);
+        rbody.AddTorque(yaw * inputMagnitude * tf.up);
 
         float alignment = 1f - Mathf.Abs(error_yaw) * PI_inv;//カメラと機体の向きの揃い具合の指標
 
         float hoveringPower;
-        float targetPitchAngle;
-        float targetRollAngle;
-
         if (isHovering && (tf.up.y > 0f))
         {
             hoveringPower = HoveringPower(targetVertical, height, dt);
         }
         else
         {
-            hoveringPower = targetVertical;
+            hoveringPower = 10 * targetVertical;
         }
 
+        float targetPitchAngle;
+        float targetRollAngle;
         if (!isHovering && isNeutral)
         {
+            //ホバリング中でもなく、十字キー入力もない場合、ニュートラル姿勢を目指す。
             targetPitchAngle = 0f;
             targetRollAngle = 0f;
         }
@@ -172,7 +170,6 @@ public class DronePhysics : MonoBehaviour
                 targetHorizontal, alignment, isNeutral, hoveringPower
                 );
         }
-
 
         (float pitchCtrlPower, float rollCtrlPower) = GetAttitudeControlPower(
             targetPitchAngle, targetRollAngle, dt_inv
@@ -184,7 +181,7 @@ public class DronePhysics : MonoBehaviour
         {
             float power = blade.GetPower(hoveringPower, pitchCtrlPower, rollCtrlPower);
 
-            rbody.AddForceAtPosition(tf.up * coefficientOfPower * power, blade.Position());
+            rbody.AddForceAtPosition(tf.up * power, blade.Position());
 
             blade.Rotate(power);
 

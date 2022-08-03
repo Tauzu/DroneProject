@@ -2,14 +2,15 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Water : MonoBehaviour
+public class WaterPhysics : MonoBehaviour
 {
     public float A;
     public float T;
     float omega;
 
-    public float drag;
-    public float angularDrag;
+    public float drag = 1f;
+    public float angularDrag = 1f;
+    public float buoyancy = 15f;
 
     Vector3 initialPosi;
 
@@ -49,6 +50,6 @@ public class Water : MonoBehaviour
     {
         tf.position = initialPosi + A * Mathf.Sin(omega * Time.time) * Vector3.up;
 
-        if (isInWater) { rbody.AddForce(0.8f * Vector3.up); }
+        if (isInWater) { rbody.AddForce(buoyancy * Vector3.up); }
     }
 }

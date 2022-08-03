@@ -654,7 +654,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 786398367}
   m_LocalRotation: {x: -0.07485596, y: 0.044258736, z: 0.003325377, w: 0.99620616}
-  m_LocalPosition: {x: 500.48337, y: 44.612427, z: 479.44025}
+  m_LocalPosition: {x: 433.05536, y: -26.847366, z: 141.61371}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
@@ -688,8 +688,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   A: 50
   T: 120
-  drag: 4
-  angularDrag: 4
+  drag: 1
+  angularDrag: 1
+  buoyancy: 15
   rbody: {fileID: 59557726}
 --- !u!114 &1425065439 stripped
 MonoBehaviour:

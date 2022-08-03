@@ -15,9 +15,9 @@ public class DronePhysics : MonoBehaviour
     protected Transform tf;       //ドローン本体のTransform
     Rigidbody rbody;       //ドローン本体のRigidBody
 
-    protected PID_Parameter height_pid;
-    PD_Parameter pitch_pd;
-    PD_Parameter roll_pd;
+    protected PI_D_Parameter height_pid;
+    P_D_Parameter pitch_pd;
+    P_D_Parameter roll_pd;
     PD_Parameter yaw_pd;
 
     const float baseSpeed = 10f;    //基準スピード
@@ -110,10 +110,10 @@ public class DronePhysics : MonoBehaviour
         bladeArray[2] = new Blade(tf.Find("blade3"), 1, 1);
         bladeArray[3] = new Blade(tf.Find("blade4"), -1, 1);
 
-        height_pid = new PID_Parameter(K_P: 8f, K_I: 1f, K_D: 2f);
+        height_pid = new PI_D_Parameter(K_P: 8f, K_I: 1f, K_D: 2f);
 
-        pitch_pd = new PD_Parameter(K_P: 4f, K_D: 1f);
-        roll_pd = new PD_Parameter(K_P: 4f, K_D: 1f);
+        pitch_pd = new P_D_Parameter(K_P: 4f, K_D: 1f);
+        roll_pd = new P_D_Parameter(K_P: 4f, K_D: 1f);
 
         yaw_pd = new PD_Parameter(K_P: 4f, K_D: 1f);
 
@@ -226,7 +226,7 @@ public class DronePhysics : MonoBehaviour
         //targetHeight += Mathf.Max(0.5f*inputVertical, -0.2f);
 
         //power = height_cp.GetControlPowerWithMonitoring(height, dt_inv);
-        float power = height_pid.GetControlPower(height, -rbody.velocity.y, dt);
+        float power = height_pid.GetControlPower(height, rbody.velocity.y, dt);
         //Debug.Log((targetHeight, height));
 
         return Mathf.Clamp(power, -10f, 10f);

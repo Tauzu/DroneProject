@@ -6,9 +6,7 @@ using UnityEngine;
 
 public class Shooting : MonoBehaviour
 {
-    // bullet prefab
-    public GameObject bullet;
-    public GameObject specialBullet;
+    public BulletManager bulletManager;
  
     // 弾丸の速度
     public float defaultSpeed = 50;
@@ -108,21 +106,24 @@ public class Shooting : MonoBehaviour
     void Shot(Vector3 shotVelocity)
     {
         // 弾丸の複製
-        GameObject clone = (!isSpecial) ? Instantiate(bullet) : Instantiate(specialBullet);
+        GameObject clone = bulletManager.GetBullet(isSpecial);
 
-        clone.transform.position = this.transform.position + direction;
+        if(clone != null)
+        {
+            clone.transform.position = this.transform.position + direction;
 
-        clone.GetComponent<Rigidbody>().velocity = shotVelocity;
+            clone.GetComponent<Rigidbody>().velocity = shotVelocity;
 
-        //反動
-        thisRbody.AddForce(-direction * targetSpeed * targetSpeed * 0.0002f, ForceMode.Impulse);
+            //反動
+            thisRbody.AddForce(-direction * targetSpeed * targetSpeed * 0.0002f, ForceMode.Impulse);
 
-        //発射されてから3秒後に銃弾のオブジェクトを破壊する.
-        Destroy(clone, 5.0f);
+            //発射されてから3秒後に銃弾のオブジェクトを破壊する.
+            //Destroy(clone, 5.0f);
 
-        targetSpeed = defaultSpeed;
+            targetSpeed = defaultSpeed;
 
-        audioSrc.PlayOneShot(shotSE, Mathf.Max(Mathf.Sqrt(gradLocation), 0.3f));
+            audioSrc.PlayOneShot(shotSE, Mathf.Max(Mathf.Sqrt(gradLocation), 0.3f));
+        }
 
         isCharging = false;
     }

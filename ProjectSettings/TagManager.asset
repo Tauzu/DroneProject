@@ -11,6 +11,7 @@ TagManager:
   - coin
   - SpecialBullet
   - Fire
+  - terrain
   layers:
   - Default
   - TransparentFX

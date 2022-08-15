@@ -14,9 +14,7 @@ public class TerrainSensor : MonoBehaviour
     Transform samplingTf1;
     Transform samplingTf2;
 
-    TerrainData terrain;
-    float size_x_inv;
-    float size_z_inv;
+    public TerrainUtility terrainUtility;
 
     //[Graph(500)]
     //public Vector2 height_mon;
@@ -35,10 +33,6 @@ public class TerrainSensor : MonoBehaviour
         GameObject samplingClone2 = Instantiate(samplingObj);
         samplingTf2 = samplingClone2.transform;
 
-        terrain = Terrain.activeTerrain.terrainData;
-        size_x_inv = 1f / terrain.size.x;
-        size_z_inv = 1f / terrain.size.z;
-
         delta_inv = 1f / delta;
     }
 
@@ -46,11 +40,11 @@ public class TerrainSensor : MonoBehaviour
     void FixedUpdate()
     {
         Vector3 position = tf.position;
-        float height = GetTerrainHeight(position.x, position.z);
+        float height = terrainUtility.GetTerrainHeight(position.x, position.z);
         samplingTf1.position = new Vector3(position.x, height, position.z);
 
         Vector3 position_pred = position + rb.velocity * delta;
-        float height_pred = GetTerrainHeight(position_pred.x, position_pred.z);
+        float height_pred = terrainUtility.GetTerrainHeight(position_pred.x, position_pred.z);
         samplingTf2.position = new Vector3(position_pred.x, height_pred, position_pred.z);
 
         if(position.y - height_pred < 10f)
@@ -64,10 +58,4 @@ public class TerrainSensor : MonoBehaviour
         //Debug.Log((referenceHeight, distance));
     }
 
-    float GetTerrainHeight(float x, float z)
-    {
-        float height = terrain.GetInterpolatedHeight( x * size_x_inv, z * size_z_inv );
-
-        return height;
-    }
 }

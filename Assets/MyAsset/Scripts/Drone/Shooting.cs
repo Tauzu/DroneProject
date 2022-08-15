@@ -106,7 +106,7 @@ public class Shooting : MonoBehaviour
     void Shot(Vector3 shotVelocity)
     {
         // 弾丸の複製
-        GameObject clone = bulletManager.GetBullet(isSpecial);
+        GameObject clone = bulletManager.GetBulletObject(isSpecial);
 
         if(clone != null)
         {

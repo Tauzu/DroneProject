@@ -38,18 +38,18 @@ public class BulletManager : MonoBehaviour
         }
     }
 
-    Bullet[] bullets;
+    Bullet[] normalBullets;
     Bullet[] specialBullets;
 
     // Start is called before the first frame update
     void Start()
     {
-        bullets = new Bullet[maxBullets];
-        for (int i = 0; i < bullets.Length; i++)
+        normalBullets = new Bullet[maxBullets];
+        for (int i = 0; i < normalBullets.Length; i++)
         {
             GameObject clone = Instantiate(bulletPrefab);
             clone.transform.parent = this.transform;
-            bullets[i] = new Bullet(clone);
+            normalBullets[i] = new Bullet(clone);
         }
 
         specialBullets = new Bullet[maxBullets];
@@ -69,7 +69,7 @@ public class BulletManager : MonoBehaviour
 
     private void FixedUpdate()
     {
-        foreach (Bullet bullet in bullets)
+        foreach (Bullet bullet in normalBullets)
         {
             bullet.CheckDeactive(Time.deltaTime);
         }
@@ -81,11 +81,11 @@ public class BulletManager : MonoBehaviour
     }
 
 
-    public GameObject GetBullet(bool isSpecial)
+    public GameObject GetBulletObject(bool isSpecial)
     {
         GameObject bullet_return = null;
 
-        Bullet[] bulletArray = (!isSpecial) ? bullets : specialBullets;
+        Bullet[] bulletArray = (!isSpecial) ? normalBullets : specialBullets;
         foreach (Bullet bullet in bulletArray)
         {
             if (!bullet.gameObj.activeSelf)
@@ -98,6 +98,19 @@ public class BulletManager : MonoBehaviour
 
 
         return bullet_return;
+    }
+
+    public GameObject[] GetBulletObjectArray()
+    {
+        GameObject[] bullets = new GameObject[maxBullets];
+
+        for (int i = 0; i < bullets.Length; i++)
+        {
+            bullets[i] = normalBullets[i].gameObj;
+        }
+
+        return bullets;
+    
     }
 
 }

@@ -661,7 +661,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 786398367}
   m_LocalRotation: {x: 0.087172285, y: 0.89959055, z: 0.21045254, w: -0.37262255}
-  m_LocalPosition: {x: 518.7207, y: 36.935516, z: 518.7207}
+  m_LocalPosition: {x: 517.7076, y: 37.644714, z: 517.7076}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -744,10 +744,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   A: 50
   T: 120
-  drag: 1
-  angularDrag: 1
-  buoyancy: 15
-  rbody: {fileID: 59557726}
+  droneRbody: {fileID: 59557726}
+  bulletManager: {fileID: 1089487551}
 --- !u!114 &1425065439 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 9216504487131185524, guid: 62945da0e36be0d4aa9b2c3c0c93c053, type: 3}

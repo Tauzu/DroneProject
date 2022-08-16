@@ -247,7 +247,7 @@ public class DronePhysics : MonoBehaviour
     }
 
     /// <summary>
-    /// ピッチおよびローの目標角度を算出。
+    /// ピッチおよびロールの目標角度を算出。
     /// </summary>
     /// <param name="targetHorizontal">目標進行方向（十字キー入力）</param>
     /// <param name="alignment">機体とカメラの向きの揃い具合</param>
@@ -316,7 +316,7 @@ public class DronePhysics : MonoBehaviour
     /// <returns>ピッチ角度、ロール角度</returns>
     float GetAttitudeAngle(float eulerAngle)
     {
-        return (Mathf.Repeat(eulerAngle + 180, 360) - 180);
+        return Mathf.Repeat(eulerAngle + 180, 360) - 180;
     }
 
     /// <summary>

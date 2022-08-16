@@ -34,9 +34,14 @@ public class AnimalBehaviour : MonoBehaviour
             (float dydx, float dydz) = terrainUtility.GetTerrainGradient(tf.position.x, tf.position.z);
             float magnitude = dydx * dydx + dydz * dydz;
             Vector3 targetVelocity = new Vector3(dydx, magnitude, dydz).normalized * targetSpeed;//斜面に沿ったベクトル
-            Vector3 force = (targetVelocity - rbody.velocity) * 20f;
+
+            float standUp = Mathf.Max(tf.up.y, 0f);
+            Vector3 force = (targetVelocity - rbody.velocity) * 20f * standUp;
             Debug.Log(force);
-            rbody.AddForce(force); 
+            rbody.AddForce(force);
+
+            float theta = Mathf.Repeat(tf.eulerAngles.z + 180, 360) - 180;
+            rbody.AddTorque(-theta * 0.4f * tf.forward);
         }
     }
 

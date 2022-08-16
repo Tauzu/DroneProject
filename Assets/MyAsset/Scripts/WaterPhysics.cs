@@ -82,12 +82,13 @@ public class WaterPhysics : MonoBehaviour
     [SerializeField]
     Rigidbody droneRbody;
 
-    WaterAirRigidBody drone;
+    [SerializeField]
+    BulletManager bulletManager;
 
+    [SerializeField]
+    GameObject animalManager;
 
-    public BulletManager bulletManager;
-    WaterAirRigidBody[] bullets;
-
+    List<WaterAirRigidBody> allBodies = new List<WaterAirRigidBody>();
 
     // Start is called before the first frame update
     void Start()
@@ -96,20 +97,35 @@ public class WaterPhysics : MonoBehaviour
         omega = 2 * Mathf.PI / T;
         initialPosi = tf.position;
 
-        drone = new WaterAirRigidBody(
-            rbody: droneRbody,
-            dragInWater: new Drag(1f, 1f),
-            buoyancyOfWater: 15f
+        allBodies.Add(
+            new WaterAirRigidBody(
+                rbody: droneRbody,
+                dragInWater: new Drag(1f, 1f),
+                buoyancyOfWater: 15f
+                )
             );
 
         GameObject[] bulletObjects = bulletManager.GetBulletObjectArray();
-        bullets = new WaterAirRigidBody[bulletObjects.Length];
         for (int i = 0; i < bulletObjects.Length; i++)
         {
-            bullets[i] = new WaterAirRigidBody(
-                rbody: bulletObjects[i].GetComponent<Rigidbody>(),
-                dragInWater: new Drag(1f, 1f),
-                buoyancyOfWater: 5f
+            allBodies.Add(
+                new WaterAirRigidBody(
+                    rbody: bulletObjects[i].GetComponent<Rigidbody>(),
+                    dragInWater: new Drag(1f, 1f),
+                    buoyancyOfWater: 5f
+                    )
+                );
+        }
+
+        Rigidbody[] animalRigids = animalManager.GetComponentsInChildren<Rigidbody>();
+        for (int i = 0; i < animalRigids.Length; i++)
+        {
+            allBodies.Add(
+                new WaterAirRigidBody(
+                    rbody: animalRigids[i],
+                    dragInWater: new Drag(1f, 1f),
+                    buoyancyOfWater: 10f
+                    )
                 );
         }
     }
@@ -122,11 +138,9 @@ public class WaterPhysics : MonoBehaviour
 
     private void FixedUpdate()
     {
-        drone.NoticeWaterHeight(this.tf.position.y);
-
-        foreach(WaterAirRigidBody bullet in bullets)
+        foreach(WaterAirRigidBody body in allBodies)
         {
-            bullet.NoticeWaterHeight(this.tf.position.y);
+            body.NoticeWaterHeight(this.tf.position.y);
         }
     }
 }

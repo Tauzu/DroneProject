@@ -10,15 +10,18 @@ public class AnimalBehaviour : MonoBehaviour
     Rigidbody rbody;
     Transform tf;
 
-    const float targetSpeed = 1f;
+    public float targetSpeed = 2f;
 
-    public TerrainUtility terrainUtility;
+    TerrainUtility terrainUtility;
 
     // Start is called before the first frame update
     void Start()
     {
         rbody = this.GetComponent<Rigidbody>();
         tf = rbody.transform;
+
+        GameObject terrainObj = GameObject.FindWithTag("terrain");
+        terrainUtility = terrainObj.GetComponent<TerrainUtility>();
     }
 
     // Update is called once per frame
@@ -37,7 +40,7 @@ public class AnimalBehaviour : MonoBehaviour
 
             float standUp = Mathf.Max(tf.up.y, 0f);
             Vector3 force = (targetVelocity - rbody.velocity) * 20f * standUp;
-            Debug.Log(force);
+            //Debug.Log(force);
             rbody.AddForce(force);
 
             float theta = Mathf.Repeat(tf.eulerAngles.z + 180, 360) - 180;

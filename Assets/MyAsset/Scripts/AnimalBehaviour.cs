@@ -10,7 +10,7 @@ public class AnimalBehaviour : MonoBehaviour
     Rigidbody rbody;
     Transform tf;
 
-    const float targetSpeed = 10f;
+    const float targetSpeed = 1f;
 
     public TerrainUtility terrainUtility;
 
@@ -18,7 +18,7 @@ public class AnimalBehaviour : MonoBehaviour
     void Start()
     {
         rbody = this.GetComponent<Rigidbody>();
-        tf = this.transform;
+        tf = rbody.transform;
     }
 
     // Update is called once per frame
@@ -32,9 +32,9 @@ public class AnimalBehaviour : MonoBehaviour
         if (isGournd)
         {
             (float dydx, float dydz) = terrainUtility.GetTerrainGradient(tf.position.x, tf.position.z);
-            float magnitude = Mathf.Sqrt(dydx * dydx + dydz * dydz) * 0.5f;
-            Vector3 targetVelocity = new Vector3(dydx, magnitude, dydz).normalized * targetSpeed;
-            Vector3 force = (targetVelocity - rbody.velocity) * 10f;
+            float magnitude = dydx * dydx + dydz * dydz;
+            Vector3 targetVelocity = new Vector3(dydx, magnitude, dydz).normalized * targetSpeed;//斜面に沿ったベクトル
+            Vector3 force = (targetVelocity - rbody.velocity) * 20f;
             Debug.Log(force);
             rbody.AddForce(force); 
         }

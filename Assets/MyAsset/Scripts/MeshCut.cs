@@ -263,7 +263,9 @@ public static class MeshCut
     /// <param name="makeCutSurface">切断面を作るかどうか</param>
     /// <param name="cutSurfaceMaterial">切断面に割り当てるマテリアル(nullの場合は適当なマテリアルを割り当てる)</param>
     /// <returns></returns>
-    public static (GameObject copy_normalside, GameObject original_anitiNormalside) CutObject(GameObject targetGameObject, Vector3 planeAnchorPoint, Vector3 planeNormalDirection, bool makeCutSurface = true, Material cutSurfaceMaterial = null)
+    public static (GameObject copy_normalside, GameObject original_anitiNormalside) CutObject(
+        GameObject targetGameObject, Vector3 planeAnchorPoint, Vector3 planeNormalDirection,
+        bool makeCutSurface = true, Material cutSurfaceMaterial = null)
     {
         if (!targetGameObject.GetComponent<MeshFilter>())
         {
@@ -337,7 +339,7 @@ public static class MeshCut
         }
 
         Rigidbody originRBody = targetGameObject.GetComponent<Rigidbody>();
-        if(originRBody != null)
+        if (originRBody != null)
         {
             float fragmentRatio = (float) fragMesh.vertices.Length / (fragMesh.vertices.Length + originMesh.vertices.Length);
             float originMass = originRBody.mass;

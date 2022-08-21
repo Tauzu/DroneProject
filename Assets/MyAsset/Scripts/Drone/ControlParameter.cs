@@ -6,13 +6,13 @@ public abstract class ControlParameter
 {
     public float target;
 
-    protected float K_P;
-    protected float K_D;
+    protected float K;
+    protected float D_P;
 
-    protected ControlParameter(float K_P, float K_D)
+    protected ControlParameter(float K, float D_P)
     {
-        this.K_P = K_P;
-        this.K_D = K_D;
+        this.K = K;
+        this.D_P = D_P;
     }
 
     //public abstract float GetControlPower(float state, float dt_inv);
@@ -23,7 +23,7 @@ public class PD_Parameter : ControlParameter
 {
     float error_pre = 0f;
 
-    public PD_Parameter(float K_P, float K_D) : base(K_P, K_D)
+    public PD_Parameter(float K, float D_P) : base(K, D_P)
     {
 
     }
@@ -40,11 +40,11 @@ public class PD_Parameter : ControlParameter
     {
         float error = this.target - state;
 
-        (float power_P, float power_D) = ControlPower(error, dt_inv);
+        float power = ControlPower(error, dt_inv);
 
         this.error_pre = error;
 
-        return power_P + power_D;
+        return power;
     }
 
     //public float GetControlPowerWithMonitoring(float state, float dt_inv)
@@ -61,16 +61,16 @@ public class PD_Parameter : ControlParameter
 
     public float GetControlPowerWithError(float error, float dt_inv)
     {
-        (float power_P, float power_D) = ControlPower(error, dt_inv);
+        float power = ControlPower(error, dt_inv);
 
         this.error_pre = error;
 
-        return power_P + power_D;
+        return power;
     }
 
-    (float, float) ControlPower(float error, float dt_inv)
+    float ControlPower(float error, float dt_inv)
     {
-        return( K_P * error, K_D * (error - this.error_pre) * dt_inv );
+        return K * (error + D_P * (error - this.error_pre) * dt_inv );
     }
 
     //public float GetError()
@@ -83,14 +83,14 @@ public class P_D_Parameter : ControlParameter
 {
     float state_pre = 0f;
 
-    public P_D_Parameter(float K_P, float K_D) : base(K_P, K_D)
+    public P_D_Parameter(float K, float D_P) : base(K, D_P)
     {
 
     }
 
     public float GetControlPower(float state, float dt_inv)
     {
-        float power = K_P * (target - state) - K_D * (state - state_pre) * dt_inv;
+        float power = K * ( (target - state) - D_P * (state - state_pre) * dt_inv );
 
         state_pre = state;
 
@@ -101,22 +101,19 @@ public class P_D_Parameter : ControlParameter
 
 public class PI_D_Parameter : ControlParameter
 {
-    float K_I;
+    float I_P;
 
     float E = 0f;
 
-    public PI_D_Parameter(float K_P, float K_I, float K_D) : base(K_P, K_D)
+    public PI_D_Parameter(float K, float I_P, float D_P) : base(K, D_P)
     {
-        this.K_I = K_I;
+        this.I_P = I_P;
     }
 
-    //public void Reset(float state)
-    //{
-    //    this.target = state;
-    //    this.error_pre = 0f;
-
-    //    Debug.Log(this.target);
-    //}
+    public void Reset()
+    {
+        E = 0f;
+    }
 
     public float GetControlPower(float state, float dydt, float dt)
     {
@@ -124,7 +121,7 @@ public class PI_D_Parameter : ControlParameter
 
         this.E += error * dt;
 
-        float power = K_P * error + K_I * this.E - K_D * dydt;
+        float power = K * ( error + I_P * this.E - D_P * dydt );
 
         return power;
     }

@@ -4,8 +4,9 @@ using UnityEngine;
 
 public class MeshCutTest : MonoBehaviour
 {
-    //public GameObject target;
-    float timer = 0f;
+    public Material cutSurfaceMaterial;
+    const float interval = 1f;
+    float timer = interval;
 
     // Start is called before the first frame update
     void Start()
@@ -31,10 +32,11 @@ public class MeshCutTest : MonoBehaviour
             MeshCut.CutObject(
                 targetGameObject: this.gameObject,
                 planeAnchorPoint: collision.contacts[0].point,
-                planeNormalDirection: Vector3.up
+                planeNormalDirection: - collision.transform.up,
+                cutSurfaceMaterial: cutSurfaceMaterial
                 );
 
-            timer = 1f;
+            timer = interval;
             
         }
     }

@@ -115,6 +115,8 @@ public class Drone : DronePhysics
     public void SwitchHovering(bool flag)
     {
         height_pid.target = tf.position.y;
+        height_pid.Reset();
+
         isHovering = flag;
         hoveringRenderer.enabled = flag;
     }

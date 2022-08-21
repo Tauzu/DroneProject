@@ -110,12 +110,12 @@ public class DronePhysics : MonoBehaviour
         bladeArray[2] = new Blade(tf.Find("blade3"), 1, 1);
         bladeArray[3] = new Blade(tf.Find("blade4"), -1, 1);
 
-        height_pid = new PI_D_Parameter(K_P: 8f, K_I: 1f, K_D: 2f);
+        height_pid = new PI_D_Parameter(K: 10f, I_P: 0.1f, D_P: 0.25f);
 
-        pitch_pd = new P_D_Parameter(K_P: 4f, K_D: 1f);
-        roll_pd = new P_D_Parameter(K_P: 4f, K_D: 1f);
+        pitch_pd = new P_D_Parameter(K: 4f, D_P: 0.25f);
+        roll_pd = new P_D_Parameter(K: 4f, D_P: 0.25f);
 
-        yaw_pd = new PD_Parameter(K_P: 4f, K_D: 1f);
+        yaw_pd = new PD_Parameter(K: 4f, D_P: 0.25f);
 
     }
 

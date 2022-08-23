@@ -50,7 +50,7 @@ public class TerrainSensor : MonoBehaviour
         if(position.y - height_pred < 10f)
         {
             //予測高さと現時点高さの差に応じた量だけ目標高さを変化
-            drone.TagetHeightChange(Time.deltaTime * delta_inv * (height_pred - height));
+            drone.TargetHeightChange(Time.deltaTime * delta_inv * (height_pred - height));
         }
 
         //height_mon.x = referenceHeight;

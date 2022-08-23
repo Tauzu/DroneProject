@@ -360,8 +360,17 @@ public class DronePhysics : MonoBehaviour
     /// </summary>
     /// <param name="terrainHeight">真下の地形の標高</param>
     /// <param name="flyingHeight">飛行高度（地表からの距離）</param>
-    public void TagetHeightChange(float delta)
+    public void TargetHeightChange(float delta)
     {
         height_pid.target += delta;
+    }
+
+    /// <summary>
+    /// 目標高度の指定。
+    /// </summary>
+    /// <param name="targetHeight">目標高度</param>
+    public void SetTargetHeight(float targetHeight)
+    {
+        height_pid.target = targetHeight;
     }
 }

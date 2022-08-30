@@ -20,7 +20,7 @@ public class DronePhysics : MonoBehaviour
     P_D_Parameter roll_pd;
     PD_Parameter yaw_pd;
 
-    const float baseSpeed = 10f;    //基準スピード
+    const float baseSpeed = 20f;    //基準スピード
     const float baseSpeed_inv = 1f / baseSpeed;    //基準スピードの逆数
     const float maxAngle = 60f;     //目標角度の上限
 
@@ -103,6 +103,7 @@ public class DronePhysics : MonoBehaviour
 
         rbody = this.GetComponent<Rigidbody>();
         rbody.centerOfMass = Vector3.zero; //BodyBoxの中心を全体の重心とする（ブレードの質量は無視）
+        rbody.inertiaTensor = new Vector3(0.1f, 0.16f, 0.1f);
         // rbody = tf.Find("BodyMesh").gameObject.GetComponent<Rigidbody>();
 
         bladeArray[0] = new Blade(tf.Find("blade1"), -1, -1);
@@ -242,7 +243,7 @@ public class DronePhysics : MonoBehaviour
     float TargetAngle(float nowSpeed, float targetSpeed)
     {
         float difference = (targetSpeed - nowSpeed) * baseSpeed_inv;//目標速度までの差の指標
-        float targetAngle = 45f * difference;
+        float targetAngle = 60f * difference;
         return targetAngle;
     }
 

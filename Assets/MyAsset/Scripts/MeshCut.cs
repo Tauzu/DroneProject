@@ -325,8 +325,18 @@ public static class MeshCut
 
         //GameObject fragment = new GameObject("Fragment", typeof(MeshFilter), typeof(MeshRenderer));
         Transform originTransform = targetGameObject.transform;
-        GameObject fragment = UnityEngine.Object.Instantiate(targetGameObject, originTransform.position, originTransform.rotation, originTransform.parent);
-        fragment.transform.parent = null;
+        GameObject fragment = UnityEngine.Object.Instantiate(
+            targetGameObject,
+            originTransform.position,
+            originTransform.rotation,
+            originTransform.parent
+            );
+        //断片からは子オブジェクトを削除
+        foreach (Transform childTf in fragment.transform)
+        {
+            UnityEngine.Object.Destroy(childTf.gameObject);
+        }
+        //fragment.transform.parent = null;
         fragment.GetComponent<MeshFilter>().mesh = fragMesh;
         fragment.GetComponent<MeshRenderer>().sharedMaterials = targetGameObject.GetComponent<MeshRenderer>().sharedMaterials;
 
@@ -338,14 +348,14 @@ public static class MeshCut
             fragment.GetComponent<MeshCollider>().sharedMesh = fragMesh;
         }
 
-        Rigidbody originRBody = targetGameObject.GetComponent<Rigidbody>();
-        if (originRBody != null)
-        {
-            float fragmentRatio = (float) fragMesh.vertices.Length / (fragMesh.vertices.Length + originMesh.vertices.Length);
-            float originMass = originRBody.mass;
-            originRBody.mass = (1f - fragmentRatio) * originMass;
-            fragment.GetComponent<Rigidbody>().mass = fragmentRatio * originMass;
-        }
+        //Rigidbody originRBody = targetGameObject.GetComponent<Rigidbody>();
+        //if (originRBody != null)
+        //{
+        //    float fragmentRatio = (float) fragMesh.vertices.Length / (fragMesh.vertices.Length + originMesh.vertices.Length);
+        //    float originMass = originRBody.mass;
+        //    originRBody.mass = (1f - fragmentRatio) * originMass;
+        //    fragment.GetComponent<Rigidbody>().mass = fragmentRatio * originMass;
+        //}
 
 
         return (fragment, targetGameObject);

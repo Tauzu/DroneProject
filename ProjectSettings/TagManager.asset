@@ -12,6 +12,7 @@ TagManager:
   - SpecialBullet
   - Fire
   - terrain
+  - cutter
   layers:
   - Default
   - TransparentFX

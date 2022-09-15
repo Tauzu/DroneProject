@@ -28,7 +28,6 @@ public class Drone : DronePhysics
 
     AudioSource audioSource;
 
-
     // Start is called before the first frame update
     protected override void Start()
     {

@@ -9,6 +9,9 @@ public class DroneController : MonoBehaviour
 {
     Drone drone;
 
+    [System.NonSerialized]
+    public bool isCameraMode = true;
+
     Transform cameraTf;
 
     // Start is called before the first frame update
@@ -22,7 +25,7 @@ public class DroneController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //drone.SetTargetAngleY(cameraTf.eulerAngles.y);
+        if (isCameraMode) { drone.SetTargetAngleY(cameraTf.eulerAngles.y); }
 
         Vector2 targetMotionDirection = new Vector2(Input.GetAxis("D-A"), Input.GetAxis("W-S"));
         if(targetMotionDirection.sqrMagnitude > 1f) { targetMotionDirection.Normalize(); }

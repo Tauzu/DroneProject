@@ -10,12 +10,13 @@ public class ClickGrocery : MonoBehaviour, IPointerClickHandler
     int counter=0;
 
     Drone drone;
+    DroneController controller;
     bool isFocused = false;
     Transform droneTf;
     //float targetAngleY_pre;
     //bool backMode = false;
 
-    MeshCutAndAddRigidBody meshCutScript;
+    CutGrocery cutScript;
 
     Transform tf;
 
@@ -25,11 +26,12 @@ public class ClickGrocery : MonoBehaviour, IPointerClickHandler
         //GameObject droneObj = GameObject.FindGameObjectWithTag("Player");
         GameObject droneObj = GameObject.Find("PlayerDrone");
         drone = droneObj.GetComponent<Drone>();
+        controller = droneObj.GetComponent<DroneController>();
         droneTf = droneObj.transform;
 
         tf = this.transform;
 
-        meshCutScript = this.transform.parent.gameObject.GetComponent<MeshCutAndAddRigidBody>();
+        cutScript = this.transform.parent.gameObject.GetComponent<CutGrocery>();
 
         result = new int[correct.Length];
     }
@@ -51,6 +53,8 @@ public class ClickGrocery : MonoBehaviour, IPointerClickHandler
 
             //targetAngleY_pre = targetAngleY;
         }
+
+        controller.isCameraMode = !isFocused;
     }
 
     // クリックされたときに呼び出されるメソッド
@@ -70,7 +74,7 @@ public class ClickGrocery : MonoBehaviour, IPointerClickHandler
         {
             Debug.Log("result : " + string.Join(",", result));
             Debug.Log("score : " + CalcScore().ToString());
-            meshCutScript.finale();
+            cutScript.finale();
             Destroy(this.gameObject);
         }
 

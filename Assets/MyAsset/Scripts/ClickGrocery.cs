@@ -9,6 +9,8 @@ public class ClickGrocery : MonoBehaviour, IPointerClickHandler
     int[] result;
     int counter=0;
 
+    public Vector3 delta;
+
     Drone drone;
     DroneController controller;
     bool isFocused = false;
@@ -66,7 +68,7 @@ public class ClickGrocery : MonoBehaviour, IPointerClickHandler
 
     public void CuttingNotice(int fragmentVertices)
     {
-        this.transform.position += Vector3.up*2f;
+        this.transform.position += delta;
 
         result[counter] = fragmentVertices;
         counter++;
@@ -75,6 +77,7 @@ public class ClickGrocery : MonoBehaviour, IPointerClickHandler
             Debug.Log("result : " + string.Join(",", result));
             Debug.Log("score : " + CalcScore().ToString());
             cutScript.finale();
+            controller.isCameraMode = true;
             Destroy(this.gameObject);
         }
 

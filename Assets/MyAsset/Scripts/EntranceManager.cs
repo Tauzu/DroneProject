@@ -2,14 +2,15 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class GroceryEntrance : MonoBehaviour
+public class EntranceManager : MonoBehaviour
 {
     public GameObject gameObj;
     
     class Entrance
     {
         Vector3 position;
-        public bool isActive;
+        bool isActive;
+        GroceryBehaviour grocery;
 
         public Entrance(Vector3 position)
         {
@@ -17,9 +18,29 @@ public class GroceryEntrance : MonoBehaviour
             this.isActive = false;
         }
 
+        public void SetGrocery(GroceryBehaviour grocery)
+        {
+            this.grocery = grocery;
+            this.isActive = true;
+        }
+
+        public void CheckGrocery()
+        {
+            if (this.isActive && this.grocery.IsFin())
+            {
+                this.grocery = null;
+                this.isActive = false;
+            }
+        }
+
         public Vector3 GetPosition()
         {
             return this.position;
+        }
+
+        public bool IsActive()
+        {
+            return this.isActive;
         }
     }
 
@@ -42,15 +63,21 @@ public class GroceryEntrance : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        for (var i = 0; i < entrances.Length; ++i)
+        {
+            entrances[i].CheckGrocery();
+        }
     }
 
+    /// <summary>
+    /// uGUIのボタンクリックで呼ばれる
+    /// </summary>
     public void AddGrocery()
     {
         int ID = -1;
         for (var i = 0; i < entrances.Length; ++i)
         {
-            if (! entrances[i].isActive)
+            if (! entrances[i].IsActive())
             {
                 ID = i;
                 break;
@@ -59,8 +86,9 @@ public class GroceryEntrance : MonoBehaviour
 
         if (ID >= 0)
         {
-            gameObj.SetActive(true);
-            gameObj.transform.position = entrances[ID].GetPosition();
+            GameObject clone = Instantiate(gameObj);
+            clone.transform.position = entrances[ID].GetPosition();
+            entrances[ID].SetGrocery(clone.GetComponent<GroceryBehaviour>());
         }
 
     }

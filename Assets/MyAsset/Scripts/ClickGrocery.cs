@@ -5,7 +5,6 @@ using UnityEngine.EventSystems;
 
 public class ClickGrocery : MonoBehaviour, IPointerClickHandler
 {
-    public int[] correct;
     int[] result;
     int counter=0;
 
@@ -35,7 +34,6 @@ public class ClickGrocery : MonoBehaviour, IPointerClickHandler
 
         cutScript = this.transform.parent.gameObject.GetComponent<CutGrocery>();
 
-        result = new int[correct.Length];
     }
 
     // Update is called once per frame
@@ -75,26 +73,11 @@ public class ClickGrocery : MonoBehaviour, IPointerClickHandler
         if(counter >= result.Length)
         {
             Debug.Log("result : " + string.Join(",", result));
-            Debug.Log("score : " + CalcScore().ToString());
             cutScript.finale();
             controller.isCameraMode = true;
             Destroy(this.gameObject);
         }
 
-    }
-
-    float CalcScore()
-    {
-        float error = 0f;
-        float sum = 0f;
-
-        for (int i = 0; i < result.Length; i++)
-        {
-            error += Mathf.Abs(correct[i] - result[i]);
-            sum += correct[i];
-        }
-
-        return (1f - error/sum) * 100f;
     }
 
 }

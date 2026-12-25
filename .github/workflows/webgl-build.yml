@@ -1,0 +1,77 @@
+name: WebGL Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - "Assets/**"
+      - "Packages/**"
+      - "ProjectSettings/**"
+      - ".github/workflows/webgl-build.yml"
+
+concurrency:
+  group: webgl-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-webgl:
+    name: Build WebGL (Unity 2020.3.14f1)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Unity license secrets
+        id: secrets
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          if [ -n "$UNITY_LICENSE" ] && [ -n "$UNITY_EMAIL" ] && [ -n "$UNITY_PASSWORD" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Unity license secrets are not set yet. See docs/ci-setup.md. Skipping build."
+          fi
+
+      - name: Checkout
+        if: steps.secrets.outputs.ready == 'true'
+        uses: actions/checkout@v4
+
+      - name: Cache Library
+        if: steps.secrets.outputs.ready == 'true'
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-DroneProject-WebGL-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-DroneProject-WebGL-
+            Library-DroneProject-
+
+      - name: Build WebGL
+        if: steps.secrets.outputs.ready == 'true'
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: WebGL
+          unityVersion: 2020.3.14f1
+          buildName: Drothy
+
+      - name: Zip build for itch.io / unityroom
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          INDEX_DIR="$(dirname "$(find build -name index.html | head -n 1)")"
+          echo "Build output: $INDEX_DIR"
+          ls -la "$INDEX_DIR"
+          (cd "$INDEX_DIR" && zip -r "$GITHUB_WORKSPACE/Drothy-WebGL.zip" .)
+          ls -lh Drothy-WebGL.zip
+
+      - name: Upload build artifact
+        if: steps.secrets.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Drothy-WebGL
+          path: Drothy-WebGL.zip
+          retention-days: 30

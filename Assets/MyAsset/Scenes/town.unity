@@ -587,6 +587,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (35)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 79
@@ -1176,6 +1180,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (46)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 91
@@ -1637,6 +1645,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (14)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 53
@@ -2094,6 +2106,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_02 (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 128726, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 413820, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
       propertyPath: m_RootOrder
       value: 29
@@ -2138,6 +2154,10 @@ PrefabInstance:
     - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_Name
       value: sptp_stone_01 (22)
+      objectReference: {fileID: 0}
+    - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 402438, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_RootOrder
@@ -2446,6 +2466,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (13)
       objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
       value: 130
@@ -2556,6 +2580,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (17)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -2711,6 +2739,10 @@ PrefabInstance:
     - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_Name
       value: sptp_stone_02 (15)
+      objectReference: {fileID: 0}
+    - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 452202, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_RootOrder
@@ -3476,6 +3508,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_grass_01 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 130656, guid: a93a4058bd3225b4fb6d6b59fa5bc871, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 427188, guid: a93a4058bd3225b4fb6d6b59fa5bc871, type: 3}
       propertyPath: m_RootOrder
       value: 35
@@ -3661,6 +3697,10 @@ PrefabInstance:
     - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_Name
       value: sptp_stone_02 (22)
+      objectReference: {fileID: 0}
+    - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 452202, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_RootOrder
@@ -3949,6 +3989,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_stone_02 (20)
       objectReference: {fileID: 0}
+    - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 452202, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_RootOrder
       value: 26
@@ -4168,6 +4212,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (41)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -4557,6 +4605,10 @@ PrefabInstance:
     - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_Name
       value: sptp_stone_02 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 452202, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_RootOrder
@@ -5063,6 +5115,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 37
@@ -5420,6 +5476,10 @@ PrefabInstance:
     - target: {fileID: 128726, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_02 (11)
+      objectReference: {fileID: 0}
+    - target: {fileID: 128726, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 413820, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
       propertyPath: m_RootOrder
@@ -6137,6 +6197,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 43
@@ -6279,6 +6343,10 @@ PrefabInstance:
     - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
@@ -6465,6 +6533,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_stone_02 (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 452202, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_RootOrder
       value: 163
@@ -6526,6 +6598,10 @@ PrefabInstance:
     - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_Name
       value: sptp_stone_01 (14)
+      objectReference: {fileID: 0}
+    - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 402438, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_RootOrder
@@ -6975,6 +7051,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_stone_01 (20)
       objectReference: {fileID: 0}
+    - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 402438, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_RootOrder
       value: 19
@@ -7382,6 +7462,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_grass_01 (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 130656, guid: a93a4058bd3225b4fb6d6b59fa5bc871, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 427188, guid: a93a4058bd3225b4fb6d6b59fa5bc871, type: 3}
       propertyPath: m_RootOrder
       value: 59
@@ -7434,6 +7518,10 @@ PrefabInstance:
     - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_Name
       value: sptp_stone_01 (23)
+      objectReference: {fileID: 0}
+    - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 402438, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_RootOrder
@@ -7496,6 +7584,10 @@ PrefabInstance:
     - target: {fileID: 128726, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_02 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 128726, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 413820, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
       propertyPath: m_RootOrder
@@ -7815,6 +7907,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 40
@@ -7859,6 +7955,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -8224,6 +8324,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 42
@@ -8421,6 +8525,10 @@ PrefabInstance:
     - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_Name
       value: sptp_stone_01 (11)
+      objectReference: {fileID: 0}
+    - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 402438, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_RootOrder
@@ -8638,6 +8746,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (32)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 76
@@ -8732,6 +8844,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (65)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -8838,6 +8954,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (52)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -9000,6 +9120,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (13)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -9286,6 +9410,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_grass_01 (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 130656, guid: a93a4058bd3225b4fb6d6b59fa5bc871, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 427188, guid: a93a4058bd3225b4fb6d6b59fa5bc871, type: 3}
       propertyPath: m_RootOrder
       value: 115
@@ -9522,6 +9650,10 @@ PrefabInstance:
     - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_Name
       value: sptp_stone_02 (12)
+      objectReference: {fileID: 0}
+    - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 452202, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_RootOrder
@@ -9861,6 +9993,10 @@ PrefabInstance:
     - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (15)
+      objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
@@ -10628,6 +10764,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (12)
       objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
       value: 129
@@ -10996,6 +11136,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
       value: 120
@@ -11166,6 +11310,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (12)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 51
@@ -11289,6 +11437,10 @@ PrefabInstance:
     - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_Name
       value: sptp_stone_02 (24)
+      objectReference: {fileID: 0}
+    - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 452202, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_RootOrder
@@ -11594,6 +11746,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_grass_01 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 130656, guid: a93a4058bd3225b4fb6d6b59fa5bc871, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 427188, guid: a93a4058bd3225b4fb6d6b59fa5bc871, type: 3}
       propertyPath: m_RootOrder
       value: 36
@@ -11651,6 +11807,10 @@ PrefabInstance:
     - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_Name
       value: sptp_stone_01 (13)
+      objectReference: {fileID: 0}
+    - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 402438, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_RootOrder
@@ -11807,6 +11967,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (15)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -12135,6 +12299,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_grass_01 (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 130656, guid: a93a4058bd3225b4fb6d6b59fa5bc871, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 427188, guid: a93a4058bd3225b4fb6d6b59fa5bc871, type: 3}
       propertyPath: m_RootOrder
       value: 104
@@ -12335,6 +12503,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (24)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -12711,6 +12883,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (16)
       objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
       value: 133
@@ -12770,6 +12946,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (64)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -13658,6 +13838,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_stone_02 (14)
       objectReference: {fileID: 0}
+    - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 452202, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_RootOrder
       value: 23
@@ -14267,6 +14451,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
       value: 123
@@ -14326,6 +14514,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (23)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -14671,6 +14863,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (18)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 56
@@ -14725,6 +14921,10 @@ PrefabInstance:
     - target: {fileID: 128726, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_02 (12)
+      objectReference: {fileID: 0}
+    - target: {fileID: 128726, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 413820, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
       propertyPath: m_RootOrder
@@ -15173,6 +15373,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (55)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -15928,6 +16132,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_02 (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 128726, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 413820, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
       propertyPath: m_RootOrder
       value: 67
@@ -15983,6 +16191,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (59)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 107
@@ -16037,6 +16249,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (50)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -16102,6 +16318,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (25)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -17687,6 +17907,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (19)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 61
@@ -18864,6 +19088,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (26)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 69
@@ -19264,6 +19492,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (23)
       objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
       value: 140
@@ -19313,6 +19545,10 @@ PrefabInstance:
     - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_Name
       value: sptp_stone_02 (16)
+      objectReference: {fileID: 0}
+    - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 452202, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_RootOrder
@@ -19719,6 +19955,10 @@ PrefabInstance:
     - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (19)
+      objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
@@ -20219,6 +20459,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (56)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 101
@@ -20263,6 +20507,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (30)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -20457,6 +20705,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_stone_02 (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 452202, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_RootOrder
       value: 13
@@ -20550,6 +20802,10 @@ PrefabInstance:
     - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_Name
       value: sptp_stone_02 (13)
+      objectReference: {fileID: 0}
+    - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 452202, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_RootOrder
@@ -20775,6 +21031,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (44)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -22048,6 +22308,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (36)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 80
@@ -22202,6 +22466,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (62)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -22612,6 +22880,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 47
@@ -22869,6 +23141,10 @@ PrefabInstance:
     - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_Name
       value: sptp_stone_02 (17)
+      objectReference: {fileID: 0}
+    - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 452202, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_RootOrder
@@ -23327,6 +23603,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (26)
       objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
       value: 143
@@ -23425,6 +23705,10 @@ PrefabInstance:
     - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_Name
       value: sptp_stone_01 (18)
+      objectReference: {fileID: 0}
+    - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 402438, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_RootOrder
@@ -23737,6 +24021,10 @@ PrefabInstance:
     - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_Name
       value: sptp_stone_01 (12)
+      objectReference: {fileID: 0}
+    - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 402438, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_RootOrder
@@ -24634,6 +24922,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_stone_02 (19)
       objectReference: {fileID: 0}
+    - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 452202, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_RootOrder
       value: 168
@@ -24882,6 +25174,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (37)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 81
@@ -24941,6 +25237,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (34)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -25089,6 +25389,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (9)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -25418,6 +25722,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (53)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 98
@@ -25528,6 +25836,10 @@ PrefabInstance:
     - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (24)
+      objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
@@ -25883,6 +26195,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_02 (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 128726, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 413820, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
       propertyPath: m_RootOrder
       value: 74
@@ -26139,6 +26455,10 @@ PrefabInstance:
     - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (25)
+      objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
@@ -26533,6 +26853,10 @@ PrefabInstance:
     - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (10)
+      objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
@@ -26941,6 +27265,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
       value: 124
@@ -27211,6 +27539,10 @@ PrefabInstance:
     - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
@@ -28062,6 +28394,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_02 (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 128726, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 413820, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
       propertyPath: m_RootOrder
       value: 102
@@ -28906,6 +29242,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_stone_01 (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 402438, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_RootOrder
       value: 11
@@ -28955,6 +29295,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (45)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -29210,6 +29554,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_stone_01 (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 402438, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_RootOrder
       value: 151
@@ -29320,6 +29668,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (40)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -29537,6 +29889,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (21)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -29995,6 +30351,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 45
@@ -30317,6 +30677,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (49)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 94
@@ -30487,6 +30851,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (43)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -31225,6 +31593,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_stone_02 (25)
       objectReference: {fileID: 0}
+    - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 452202, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_RootOrder
       value: 10
@@ -31286,6 +31658,10 @@ PrefabInstance:
     - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_Name
       value: sptp_stone_02 (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 452202, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_RootOrder
@@ -31437,6 +31813,10 @@ PrefabInstance:
     - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_Name
       value: sptp_stone_01 (6)
+      objectReference: {fileID: 0}
+    - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 402438, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_RootOrder
@@ -32022,6 +32402,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_stone_01 (17)
       objectReference: {fileID: 0}
+    - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 402438, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_RootOrder
       value: 158
@@ -32066,6 +32450,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (22)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -32160,6 +32548,10 @@ PrefabInstance:
     - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_Name
       value: sptp_stone_01 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 402438, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_RootOrder
@@ -32409,6 +32801,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (20)
       objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
       value: 137
@@ -32463,6 +32859,10 @@ PrefabInstance:
     - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (14)
+      objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
@@ -32574,6 +32974,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_stone_01 (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 402438, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_RootOrder
       value: 7
@@ -32643,6 +33047,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_stone_02 (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 452202, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_RootOrder
       value: 6
@@ -32692,6 +33100,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (47)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -32797,6 +33209,10 @@ PrefabInstance:
     - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_Name
       value: sptp_stone_01 (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 402438, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_RootOrder
@@ -33037,6 +33453,10 @@ PrefabInstance:
     - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_Name
       value: sptp_stone_01 (25)
+      objectReference: {fileID: 0}
+    - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 402438, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_RootOrder
@@ -34528,6 +34948,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_02 (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 128726, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 413820, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
       propertyPath: m_RootOrder
       value: 84
@@ -34742,6 +35166,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -35472,6 +35900,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_02 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 128726, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 413820, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
       propertyPath: m_RootOrder
       value: 31
@@ -35631,6 +36063,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (57)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -36051,6 +36487,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_stone_02 (11)
       objectReference: {fileID: 0}
+    - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 452202, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_RootOrder
       value: 165
@@ -36228,6 +36668,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_stone_01 (16)
       objectReference: {fileID: 0}
+    - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 402438, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_RootOrder
       value: 157
@@ -36292,6 +36736,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (58)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -36656,6 +37104,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_02 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 128726, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 413820, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
       propertyPath: m_RootOrder
       value: 49
@@ -36705,6 +37157,10 @@ PrefabInstance:
     - target: {fileID: 130656, guid: a93a4058bd3225b4fb6d6b59fa5bc871, type: 3}
       propertyPath: m_Name
       value: sptp_grass_01 (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 130656, guid: a93a4058bd3225b4fb6d6b59fa5bc871, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 427188, guid: a93a4058bd3225b4fb6d6b59fa5bc871, type: 3}
       propertyPath: m_RootOrder
@@ -36763,6 +37219,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (28)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -37092,6 +37552,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_stone_02 (21)
       objectReference: {fileID: 0}
+    - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 452202, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_RootOrder
       value: 4
@@ -37136,6 +37600,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -37557,6 +38025,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_02 (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 128726, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 413820, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
       propertyPath: m_RootOrder
       value: 57
@@ -37670,6 +38142,10 @@ PrefabInstance:
     - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_Name
       value: sptp_stone_01 (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 402438, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_RootOrder
@@ -37837,6 +38313,10 @@ PrefabInstance:
     - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_Name
       value: sptp_stone_02 (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 452202, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_RootOrder
@@ -38421,6 +38901,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_02 (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 128726, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 413820, guid: 0f87996433fed0f4da76dbc5eec9f4fb, type: 3}
       propertyPath: m_RootOrder
       value: 86
@@ -38563,6 +39047,10 @@ PrefabInstance:
     - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
@@ -38920,6 +39408,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
       value: 121
@@ -38969,6 +39461,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (61)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -39315,6 +39811,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (33)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -39752,6 +40252,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (63)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -40386,6 +40890,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (31)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 73
@@ -40697,6 +41205,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_stone_01 (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 402438, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_RootOrder
       value: 147
@@ -40746,6 +41258,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (39)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -40831,6 +41347,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (51)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -40942,6 +41462,10 @@ PrefabInstance:
     - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_Name
       value: sptp_stone_02 (6)
+      objectReference: {fileID: 0}
+    - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 452202, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_RootOrder
@@ -41203,6 +41727,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
       value: 125
@@ -41307,6 +41835,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (16)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -43633,6 +44165,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (18)
       objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
       value: 135
@@ -44006,6 +44542,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (60)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 108
@@ -44129,6 +44669,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_stone_01 (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 402438, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_RootOrder
       value: 3
@@ -44239,6 +44783,10 @@ PrefabInstance:
     - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_Name
       value: sptp_stone_01 (24)
+      objectReference: {fileID: 0}
+    - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 402438, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_RootOrder
@@ -44412,6 +44960,10 @@ PrefabInstance:
     - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (21)
+      objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
@@ -44726,6 +45278,10 @@ PrefabInstance:
     - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_Name
       value: sptp_stone_02 (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 452202, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_RootOrder
@@ -45079,6 +45635,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (27)
       objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
       value: 144
@@ -45203,6 +45763,10 @@ PrefabInstance:
     - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_Name
       value: sptp_stone_02 (23)
+      objectReference: {fileID: 0}
+    - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 452202, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_RootOrder
@@ -45574,6 +46138,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (22)
       objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
       value: 139
@@ -45942,6 +46510,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_stone_02 (18)
       objectReference: {fileID: 0}
+    - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 452202, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_RootOrder
       value: 167
@@ -46044,6 +46616,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_grass_01 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 130656, guid: a93a4058bd3225b4fb6d6b59fa5bc871, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 427188, guid: a93a4058bd3225b4fb6d6b59fa5bc871, type: 3}
       propertyPath: m_RootOrder
       value: 50
@@ -46096,6 +46672,10 @@ PrefabInstance:
     - target: {fileID: 130656, guid: a93a4058bd3225b4fb6d6b59fa5bc871, type: 3}
       propertyPath: m_Name
       value: sptp_grass_01 (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 130656, guid: a93a4058bd3225b4fb6d6b59fa5bc871, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 427188, guid: a93a4058bd3225b4fb6d6b59fa5bc871, type: 3}
       propertyPath: m_RootOrder
@@ -47154,6 +47734,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (20)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 62
@@ -48007,6 +48591,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_grass_01 (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 130656, guid: a93a4058bd3225b4fb6d6b59fa5bc871, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 427188, guid: a93a4058bd3225b4fb6d6b59fa5bc871, type: 3}
       propertyPath: m_RootOrder
       value: 58
@@ -48462,6 +49050,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (54)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 99
@@ -48506,6 +49098,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (27)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
@@ -48556,6 +49152,10 @@ PrefabInstance:
     - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_Name
       value: sptp_stone_01 (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 402438, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_RootOrder
@@ -49501,6 +50101,10 @@ PrefabInstance:
     - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_Name
       value: sptp_stone_01 (19)
+      objectReference: {fileID: 0}
+    - target: {fileID: 143578, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 402438, guid: bb3c6fcb21a1e4b4faa80734a481448b, type: 3}
       propertyPath: m_RootOrder
@@ -50754,6 +51358,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_fire_hydrant_01 (17)
       objectReference: {fileID: 0}
+    - target: {fileID: 199176, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489846, guid: 43a5f581e928d1c40af75bbf1ab0dc19, type: 3}
       propertyPath: m_RootOrder
       value: 134
@@ -50857,6 +51465,10 @@ PrefabInstance:
     - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_Name
       value: sptp_stone_02 (10)
+      objectReference: {fileID: 0}
+    - target: {fileID: 181268, guid: a31d75f154921304794bf1d122281cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 452202, guid: a31d75f154921304794bf1d122281cac, type: 3}
       propertyPath: m_RootOrder
@@ -52503,6 +53115,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (38)
       objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder
       value: 82
@@ -52596,6 +53212,10 @@ PrefabInstance:
     - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_Name
       value: sptp_sidewalk_segment_03 (42)
+      objectReference: {fileID: 0}
+    - target: {fileID: 186562, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 489578, guid: d59da3d7b9c463c478d64b0722fd1ff5, type: 3}
       propertyPath: m_RootOrder

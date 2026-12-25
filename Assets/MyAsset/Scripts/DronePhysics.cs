@@ -149,7 +149,7 @@ public class DronePhysics : MonoBehaviour
         Quaternion rot = Quaternion.AngleAxis(15f * yaw, tf.up);
         tf.rotation *= rot;
 
-        if (Input.GetKey(KeyCode.X)) { rbody.AddTorque(-1000f * tf.right); }
+        if (Input.GetKey(KeyCode.X) || VirtualInput.Barrier) { rbody.AddTorque(-1000f * tf.right); }
 
         targetHeight += 0.01f * (tf.position.y - targetHeight); //目標高さを、自分の高さに少し近づける（安定化のため）
 

@@ -120,10 +120,10 @@ public class PlayerCamera : MonoBehaviour
         }
         else
         {
-            float dphi = -0.01f * frameScale * speed * Input.GetAxis("Horizontal");
+            float dphi = -0.01f * frameScale * speed * Input.GetAxis("Horizontal") - 0.01f * speed * VirtualInput.CameraX;
             if (!isFPS && reverce) dphi *= -1f;
 
-            float dtheta = -0.01f * frameScale * speed * Input.GetAxis("Vertical");
+            float dtheta = -0.01f * frameScale * speed * Input.GetAxis("Vertical") + 0.01f * speed * VirtualInput.CameraY;
 
             float dr;
             float inputZoom = Input.GetAxis("Ctrl-Shift_Right");
@@ -147,7 +147,7 @@ public class PlayerCamera : MonoBehaviour
 
         }
 
-        if (Input.GetKeyDown(KeyCode.Return)) SwitchFPS();  //Return:EnterKey
+        if (Input.GetKeyDown(KeyCode.Return) || VirtualInput.ViewPressed) SwitchFPS();  //Return:EnterKey
 
         //if (Input.GetKeyDown(KeyCode.RightShift))
         //{

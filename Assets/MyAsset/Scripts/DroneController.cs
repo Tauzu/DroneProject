@@ -22,8 +22,8 @@ public class DroneController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        float inputForward = Input.GetAxis("W-S");
-        float inputSide = Input.GetAxis("D-A");
+        float inputForward = Input.GetAxis("W-S") + VirtualInput.MoveForward;
+        float inputSide = Input.GetAxis("D-A") + VirtualInput.MoveSide;
         Vector3 cameraFwd = cameraTf.forward;
         Vector3 cameraRgt = cameraTf.right;
         Vector2 cameraFwdXZ = new Vector2(cameraFwd.x, cameraFwd.z).normalized;
@@ -33,15 +33,15 @@ public class DroneController : MonoBehaviour
         drone.SetTargetVector(targetVector);
         //Debug.Log(drone.targetVector);
 
-        drone.SetBoosting(Input.GetKey(KeyCode.Q));
+        drone.SetBoosting(Input.GetKey(KeyCode.Q) || VirtualInput.Boost);
 
-        drone.SetTargetVeritical(Input.GetAxis("Ctrl-Shift_Left"));
+        drone.SetTargetVeritical(Input.GetAxis("Ctrl-Shift_Left") + VirtualInput.Vertical);
 
-        if (Input.GetKeyDown(KeyCode.C)) drone.SwitchHovering(!drone.IsHovering());
+        if (Input.GetKeyDown(KeyCode.C) || VirtualInput.HoverPressed) drone.SwitchHovering(!drone.IsHovering());
 
-        if (Input.GetKeyDown(KeyCode.E)) drone.magnetObj.SetActive(!drone.magnetObj.activeSelf);
+        if (Input.GetKeyDown(KeyCode.E) || VirtualInput.MagnetPressed) drone.magnetObj.SetActive(!drone.magnetObj.activeSelf);
 
-        drone.barrierObj.SetActive(Input.GetKey(KeyCode.X));
+        drone.barrierObj.SetActive(Input.GetKey(KeyCode.X) || VirtualInput.Barrier);
 
     }
 

@@ -32,4 +32,12 @@ Actions タブ → WebGL Build → Run workflow。初回は Library キャッシ
 
 以降は master に push するたびに自動でビルドされます。
 
+## 4. ブラウザで動作確認する
+
+master のビルドが成功すると、GitHub Pages に自動で公開されます（常に最新版に置き換わります）。
+
+https://tauzu.github.io/DroneProject/
+
+URL を知っていれば誰でも開けます。過去のビルドを試したいときは、Artifacts の zip を使ってください。
+
 参考: https://game.ci/docs/github/builder/ / https://game.ci/docs/github/activation/

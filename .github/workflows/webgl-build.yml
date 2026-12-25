@@ -18,6 +18,8 @@ jobs:
   build-webgl:
     name: Build WebGL (Unity 2020.3.14f1)
     runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.secrets.outputs.ready }}
     steps:
       - name: Check Unity license secrets
         id: secrets
@@ -60,10 +62,12 @@ jobs:
           buildName: Drothy
 
       - name: Zip build for itch.io / unityroom
+        id: package
         if: steps.secrets.outputs.ready == 'true'
         run: |
           INDEX_DIR="$(dirname "$(find build -name index.html | head -n 1)")"
           echo "Build output: $INDEX_DIR"
+          echo "dir=$INDEX_DIR" >> "$GITHUB_OUTPUT"
           ls -la "$INDEX_DIR"
           (cd "$INDEX_DIR" && zip -r "$GITHUB_WORKSPACE/Drothy-WebGL.zip" .)
           ls -lh Drothy-WebGL.zip
@@ -75,3 +79,25 @@ jobs:
           name: Drothy-WebGL
           path: Drothy-WebGL.zip
           retention-days: 30
+
+      - name: Upload GitHub Pages artifact
+        if: steps.secrets.outputs.ready == 'true' && github.ref == 'refs/heads/master'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ steps.package.outputs.dir }}
+
+  deploy-pages:
+    name: Deploy to GitHub Pages
+    needs: build-webgl
+    if: needs.build-webgl.outputs.ready == 'true' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

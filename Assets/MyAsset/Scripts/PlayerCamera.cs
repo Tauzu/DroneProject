@@ -80,6 +80,8 @@ public class PlayerCamera : MonoBehaviour
         // SunShaftsは全画面ポストエフェクトで重く、sunTransformも未設定のためWebGLでは無効化する
         var sunShafts = GetComponent<UnityStandardAssets.ImageEffects.SunShafts>();
         if (sunShafts != null) sunShafts.enabled = false;
+        // SunShaftsが残す深度テクスチャの要求も消す（残ると町全体が毎フレーム二重に描画される）
+        cam.depthTextureMode = DepthTextureMode.None;
 #endif
 
         Vector3 relation = this.transform.position - playerTf.position;

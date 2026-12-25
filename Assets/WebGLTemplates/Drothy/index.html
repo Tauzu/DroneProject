@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>{{{ PRODUCT_NAME }}}</title>
+    <style>
+      html, body {
+        margin: 0; padding: 0; height: 100%; overflow: hidden;
+        background: #0b1622; color: #e8f4f8;
+        font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+        touch-action: none; -webkit-user-select: none; user-select: none;
+      }
+      #unity-container { position: fixed; inset: 0; }
+      #unity-canvas { width: 100%; height: 100%; display: block; background: #0b1622; }
+      #loading {
+        position: fixed; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 18px;
+        background: radial-gradient(ellipse at center, #12304a 0%, #0b1622 70%);
+        z-index: 10; transition: opacity .4s;
+      }
+      #loading h1 { margin: 0; font-size: 34px; letter-spacing: .12em; font-weight: 700; }
+      #loading h1 span { color: #35c4e8; }
+      #loading p { margin: 0; font-size: 13px; color: #9fc3d4; text-align: center; line-height: 1.9; }
+      #bar-wrap { width: min(420px, 80vw); height: 8px; border-radius: 4px; background: #1d3a52; overflow: hidden; }
+      #bar { width: 0%; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #35c4e8, #7fe3c3); transition: width .2s; }
+      #pct { font-size: 13px; color: #9fc3d4; }
+      #fullscreen {
+        position: fixed; right: 12px; bottom: 12px; z-index: 5;
+        border: 1px solid rgba(127,227,195,.5); border-radius: 999px;
+        background: rgba(11,22,34,.55); color: #e8f4f8;
+        padding: 8px 16px; font-size: 13px; cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="unity-container">
+      <canvas id="unity-canvas" width={{{ WIDTH }}} height={{{ HEIGHT }}}></canvas>
+    </div>
+    <div id="loading">
+      <h1>DRO<span>THY</span></h1>
+      <div id="bar-wrap"><div id="bar"></div></div>
+      <div id="pct">読み込み中… 0%</div>
+      <p>WASD: 移動 / Shift・Ctrl: 上昇・下降 / Space長押し: 射撃<br>E: 磁場 / X: バリア / Q: ブースト / C: ホバリング切替</p>
+    </div>
+    <button id="fullscreen" type="button">全画面</button>
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+      var loading = document.querySelector("#loading");
+      var bar = document.querySelector("#bar");
+      var pct = document.querySelector("#pct");
+
+      // 描画解像度の上限（スマホのDPR 2〜3でピクセル数が膨らむのを防ぐ）
+      var MAX_LONG_SIDE = 1280;
+      var MAX_DPR = 1.5;
+      function fitCanvas() {
+        var w = window.innerWidth, h = window.innerHeight;
+        var dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+        var scale = Math.min(dpr, MAX_LONG_SIDE / Math.max(w, h));
+        canvas.width = Math.max(1, Math.round(w * scale));
+        canvas.height = Math.max(1, Math.round(h * scale));
+      }
+      fitCanvas();
+      window.addEventListener("resize", fitCanvas);
+
+      document.querySelector("#fullscreen").addEventListener("click", function () {
+        var el = document.documentElement;
+        if (document.fullscreenElement) { document.exitFullscreen(); }
+        else if (el.requestFullscreen) { el.requestFullscreen(); }
+      });
+
+      var buildUrl = "Build";
+      var loaderUrl = buildUrl + "/{{{ LOADER_FILENAME }}}";
+      var config = {
+        dataUrl: buildUrl + "/{{{ DATA_FILENAME }}}",
+        frameworkUrl: buildUrl + "/{{{ FRAMEWORK_FILENAME }}}",
+        codeUrl: buildUrl + "/{{{ CODE_FILENAME }}}",
+        #if MEMORY_FILENAME
+        memoryUrl: buildUrl + "/{{{ MEMORY_FILENAME }}}",
+        #endif
+        #if SYMBOLS_FILENAME
+        symbolsUrl: buildUrl + "/{{{ SYMBOLS_FILENAME }}}",
+        #endif
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "{{{ COMPANY_NAME }}}",
+        productName: "{{{ PRODUCT_NAME }}}",
+        productVersion: "{{{ PRODUCT_VERSION }}}",
+        matchWebGLToCanvasSize: false
+      };
+
+      var script = document.createElement("script");
+      script.src = loaderUrl;
+      script.onload = function () {
+        createUnityInstance(canvas, config, function (progress) {
+          var p = Math.round(progress * 100);
+          bar.style.width = p + "%";
+          pct.textContent = "読み込み中… " + p + "%";
+        }).then(function () {
+          loading.style.opacity = "0";
+          setTimeout(function () { loading.style.display = "none"; }, 450);
+          fitCanvas();
+        }).catch(function (message) {
+          pct.textContent = "読み込みに失敗しました: " + message;
+        });
+      };
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>

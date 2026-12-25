@@ -8,7 +8,7 @@
 | タスク | 担当 | ブランチ | 状態・メモ |
 |---|---|---|---|
 | 項目9 FPS依存処理のdeltaTime化（Shooting/PlayerCamera/DropBomb） | Claude | frame-rate-independent | ビルド確認済み（Run #8成功）、master未反映 |
-| S3 解像度/DPR上限＋U4 WebGLテンプレート | ごま | （未着手） | 井田さんの着手判断待ち |
+| S3 解像度/DPR上限＋U4 WebGLテンプレート | ごま | webgl-template | 着手（2026-12-26、井田さん了承） |
 
 ## 完了
 

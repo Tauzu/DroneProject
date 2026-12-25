@@ -1,0 +1,35 @@
+# GitHub Actions で WebGL 自動ビルドする手順
+
+`master` への push（Assets / Packages / ProjectSettings の変更時）と、手動実行（Actions タブ → WebGL Build → Run workflow）で、Unity 2020.3.14f1 の WebGL ビルドが走り、`Drothy-WebGL.zip`（index.html がルートにある、itch.io / unityroom にそのまま上げられる形）が Artifacts に出ます。
+
+初回だけ、Unity ライセンスを GitHub Secrets に登録する必要があります。未登録の間はワークフローが自動でスキップされます。
+
+## 1. Unity Personal ライセンスファイル（.ulf）を用意する
+
+1. 自分の PC で Unity Hub を開き、Unity アカウントでログインする
+2. Preferences（歯車）→ Licenses → Add → **Get a free personal license** を選ぶ
+   - Hub にライセンスが表示されていても、.ulf ファイルが作られていないことがあります。必ず Add の手順を踏んでください
+3. .ulf ファイルを開く（テキストエディタで開けます）
+   - Windows: `C:\ProgramData\Unity\Unity_lic.ulf`
+   - macOS: `/Library/Application Support/Unity/Unity_lic.ulf`
+   - Linux: `~/.local/share/unity3d/Unity/Unity_lic.ulf`
+
+## 2. GitHub Secrets に3つ登録する
+
+リポジトリの Settings → Secrets and variables → Actions → New repository secret で、以下を1つずつ登録します。
+
+| Secret 名 | 値 |
+|---|---|
+| `UNITY_LICENSE` | .ulf ファイルの中身すべて |
+| `UNITY_EMAIL` | Unity アカウントのメールアドレス |
+| `UNITY_PASSWORD` | Unity アカウントのパスワード |
+
+注意: パスワードに特殊文字が含まれるとアクティベーションに失敗する事例が報告されています。その場合は英数字のみのパスワードへの変更を検討してください。
+
+## 3. ビルドを実行する
+
+Actions タブ → WebGL Build → Run workflow。初回は Library キャッシュがないため時間がかかります（目安20〜40分）。成功すると Artifacts に `Drothy-WebGL` が出ます。
+
+以降は master に push するたびに自動でビルドされます。
+
+参考: https://game.ci/docs/github/builder/ / https://game.ci/docs/github/activation/

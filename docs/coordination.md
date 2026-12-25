@@ -7,7 +7,6 @@
 
 | タスク | 担当 | ブランチ | 状態・メモ |
 |---|---|---|---|
-| 項目9 FPS依存処理のdeltaTime化（Shooting/PlayerCamera/DropBomb） | Claude | frame-rate-independent | ビルド確認済み（Run #8成功）、master未反映 |
 | S3 解像度/DPR上限＋U4 WebGLテンプレート | ごま | webgl-template | 着手（2026-12-26、井田さん了承） |
 
 ## 完了
@@ -21,10 +20,13 @@
 | 項目7 UI文字更新削減、Gzip圧縮 | ごま | 20d9297、転送量約30.8MB |
 | 静的フラグ追加155個 | ごま | 342ad2b、Static Batching対象721個 |
 | 追加改善案（モダン化・スマホ） | ごま | docs/modernization-plan.md |
+| 項目9 FPS依存処理のdeltaTime化（Shooting/PlayerCamera/DropBomb） | Claude | fdaafc4、60FPS時と同じ速さに統一。S1に着手可能 |
+| 深度テクスチャの二重描画をなくす（影は維持） | Claude | 0dd20bb、地上の描画命令641→266回・31→44FPS、タイトル731→74回・39→57FPS（内蔵GPU、交互3回平均） |
+| バリア・磁場の影による網目模様の修正 | Claude | 6d87bef |
 
 ## 未着手（優先順）
 
-1. S1 入力抽象化 → S2 タッチUI（項目9がmasterに入ってから）
+1. S1 入力抽象化 → S2 タッチUI（項目9は反映済み、着手可能）
 2. U1/U3 UI統一・タイトル作り直し
 3. E1/E2 フォグ・色味、E4 ドローン演出
 4. U2 フォントサブセット化

@@ -12,6 +12,8 @@ public class ScoreManager : MonoBehaviour
 
     public GameObject gameOverObj;
 
+    float checkTimer = 0f;
+
     //ReloadScene reload;
 
     // Start is called before the first frame update
@@ -23,6 +25,11 @@ public class ScoreManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // 毎フレームの全体検索は重いので0.5秒間隔で確認する
+        checkTimer += Time.deltaTime;
+        if (checkTimer < 0.5f) return;
+        checkTimer = 0f;
+
         numBuilding = GameObject.FindGameObjectsWithTag("Building").Length;
         if (numBuilding == 0)
         {

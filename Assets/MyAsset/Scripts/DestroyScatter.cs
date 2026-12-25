@@ -51,8 +51,15 @@ public class DestroyScatter : MonoBehaviour
 
     public void ScatterAndDestroy()
     {
-        float delta = range / numObj;
-        for (int i=0; i<numObj; i++)
+        // WebGLでは破片の数と寿命を減らし、同時破壊時の負荷を抑える
+        int count = numObj;
+        float lifeTime = 5.0f;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        count = Mathf.Min(numObj, 4);
+        lifeTime = 2.0f;
+#endif
+        float delta = range / count;
+        for (int i=0; i<count; i++)
         {
             GameObject clone = Instantiate(Obj);
             clone.transform.position = this.transform.position + new Vector3(Random.Range(-1f, 1f), delta*i, Random.Range(-1f, 1f));
@@ -62,7 +69,7 @@ public class DestroyScatter : MonoBehaviour
             rbody.AddForce(10f*vect, ForceMode.VelocityChange);
             rbody.AddTorque(1000f*vect, ForceMode.VelocityChange);
 
-            Destroy(clone, 5.0f);
+            Destroy(clone, lifeTime);
         }
 
         GameObject audioObj = Instantiate((GameObject)Resources.Load("ExplosionAudio"));

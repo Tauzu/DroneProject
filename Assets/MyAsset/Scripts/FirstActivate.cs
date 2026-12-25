@@ -17,6 +17,10 @@ public class FirstActivate : MonoBehaviour
     public AudioSource audioSrc;
     public AudioClip titleBGM;
 
+    // FPSが基準に届かない環境でも開始できるよう、待機に上限を設ける
+    float elapsed = 0f;
+    const float waitLimit = 15f;
+
 
     void Start()
     {
@@ -29,8 +33,17 @@ public class FirstActivate : MonoBehaviour
 
     void Update()
     {
-        if(fps_counter.get_FPS() > 30f && !startButton.activeSelf)
+        if(startButton.activeSelf) return;
+
+        elapsed += Time.deltaTime;
+        bool fpsReady = fps_counter.get_FPS() > 30f;
+        if(fpsReady || elapsed > waitLimit)
         {
+            if(!fpsReady)
+            {
+                // 重い環境では品質を最低まで落としてから開始させる
+                QualitySettings.SetQualityLevel(0, true);
+            }
             startButton.SetActive(true);   //FPSが基準値を超えたらスタートボタン表示
 
             audioSrc.clip = titleBGM;

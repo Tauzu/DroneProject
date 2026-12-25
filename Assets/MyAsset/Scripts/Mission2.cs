@@ -7,6 +7,8 @@ using UnityEngine;
 
 public class Mission2 : Mission
 {
+    float checkTimer = 0f;
+
     // Start is called before the first frame update
     protected override void Start()
     {
@@ -20,6 +22,12 @@ public class Mission2 : Mission
     protected override void Update()
     {
         base.Update();
-        if (GameObject.FindGameObjectsWithTag("coin").Length == 0){ complete = true; }
+        // 毎フレームの全体検索は重いので0.5秒間隔で確認する
+        checkTimer += Time.deltaTime;
+        if (checkTimer >= 0.5f)
+        {
+            checkTimer = 0f;
+            if (GameObject.FindGameObjectsWithTag("coin").Length == 0){ complete = true; }
+        }
     }
 }

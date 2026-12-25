@@ -76,6 +76,12 @@ public class PlayerCamera : MonoBehaviour
         cam = GetComponent<Camera>();
         defaultFOV = cam.fieldOfView;
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        // SunShaftsは全画面ポストエフェクトで重く、sunTransformも未設定のためWebGLでは無効化する
+        var sunShafts = GetComponent<UnityStandardAssets.ImageEffects.SunShafts>();
+        if (sunShafts != null) sunShafts.enabled = false;
+#endif
+
         Vector3 relation = this.transform.position - playerTf.position;
         xzOffset = new Vector2(relation.x, relation.z).magnitude;
         yOffset = relation.y;

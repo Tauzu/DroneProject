@@ -13,7 +13,11 @@ public class FPS_counter : MonoBehaviour
     // 初期化処理
     void Start()
     {
+#if UNITY_WEBGL
+        Application.targetFrameRate = -1; //WebGLではブラウザの描画タイミング(requestAnimationFrame)に任せる
+#else
         Application.targetFrameRate = 60; //目標FPSを60に設定
+#endif
         frameCount = 0;
         prevTime = 0.0f;
     }

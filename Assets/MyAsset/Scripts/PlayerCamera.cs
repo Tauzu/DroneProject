@@ -94,6 +94,7 @@ public class PlayerCamera : MonoBehaviour
     void Update()
     {
         Vector3 relation;
+        float frameScale = 60f * Time.deltaTime;   //60FPSを基準とした補正。FPSによらず同じ速さで動かす
 
         if (Input.GetKey(KeyCode.L))
         {
@@ -117,16 +118,16 @@ public class PlayerCamera : MonoBehaviour
         }
         else
         {
-            float dphi = -0.01f * speed * Input.GetAxis("Horizontal");
+            float dphi = -0.01f * frameScale * speed * Input.GetAxis("Horizontal");
             if (!isFPS && reverce) dphi *= -1f;
 
-            float dtheta = -0.01f * speed * Input.GetAxis("Vertical");
+            float dtheta = -0.01f * frameScale * speed * Input.GetAxis("Vertical");
 
             float dr;
             float inputZoom = Input.GetAxis("Ctrl-Shift_Right");
             if (isFPS)
             {
-                float view = cam.fieldOfView - 0.5f * inputZoom;
+                float view = cam.fieldOfView - 0.5f * frameScale * inputZoom;
                 cam.fieldOfView = Mathf.Clamp(value: view, min: 1f, max: 90f);
 
                 shooting.direction = this.transform.forward;
@@ -135,7 +136,7 @@ public class PlayerCamera : MonoBehaviour
             }
             else
             {
-                dr = -0.5f * inputZoom;
+                dr = -0.5f * frameScale * inputZoom;
             }
 
             PCDN = PCDN.Delta(dtheta, dphi, dr);

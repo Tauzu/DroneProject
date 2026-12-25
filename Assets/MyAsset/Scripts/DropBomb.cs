@@ -11,7 +11,7 @@ public class DropBomb : MonoBehaviour
     Vector3 targetVelocity;
 
     private GameObject targetObj;
-    private int dropCounter;
+    private float dropTimer;   //次の投下までの残り秒数
 
     Rigidbody rbody;
 
@@ -24,7 +24,6 @@ public class DropBomb : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // Debug.Log("DropFlag=" + dropCounter);
         if(targetObj == null)
         {
             // targetObj = GameObject.FindWithTag("Building");
@@ -35,7 +34,7 @@ public class DropBomb : MonoBehaviour
                 targetObj = Buildings[Random.Range(0, Buildings.Length)];
             }
             
-            dropCounter = 0;
+            dropTimer = 0f;
 
         }
         else
@@ -46,17 +45,17 @@ public class DropBomb : MonoBehaviour
             float targetSpeed = Mathf.Clamp(direction.magnitude, 0f, speed);
             targetVelocity = targetSpeed * direction.normalized;
             
-            if((direction.magnitude < 2f) && (dropCounter <= 0))
+            if((direction.magnitude < 2f) && (dropTimer <= 0f))
             {
                 GameObject bomb = Instantiate(BombPrefab);
                 bomb.transform.position = this.transform.position + 3f*Vector3.down;
                 Destroy(bomb, 3.0f);
-                dropCounter = 120;
+                dropTimer = 2f;
             }
 
             this.transform.rotation = Quaternion.LookRotation(direction);    //向きベクトルを与えて回転
 
-            dropCounter -= 1;
+            dropTimer -= Time.deltaTime;
         }
 
     }

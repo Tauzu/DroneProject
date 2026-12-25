@@ -13,6 +13,7 @@ public class Shooting : MonoBehaviour
     // 弾丸の速度
     public float defaultSpeed = 50;
     public float maxSpeed = 300;
+    const float chargeRate = 60f;   //1秒あたりのチャージ量
     float targetSpeed;
 
     [System.NonSerialized]  //publicだがインスペクター上には表示しない
@@ -88,7 +89,7 @@ public class Shooting : MonoBehaviour
             rend.material.color = grad.Evaluate(gradLocation);
             ballSimurator.Simulate(this.transform.position + direction, shotVelocity, gradLocation);
 
-            targetSpeed += 1f;
+            targetSpeed += chargeRate * Time.deltaTime;
             targetSpeed = Mathf.Min(targetSpeed, maxSpeed);
 
         }

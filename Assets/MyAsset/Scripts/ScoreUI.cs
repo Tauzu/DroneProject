@@ -7,6 +7,7 @@ public class ScoreUI : MonoBehaviour
 {
     Text scoreText;
     public ScoreManager scoreManager;
+    int lastScore = int.MinValue;
 
     // Start is called before the first frame update
     void Start()
@@ -17,6 +18,8 @@ public class ScoreUI : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        scoreText.text = "SCORE:" + scoreManager.score.ToString().PadLeft(8);
+        if (scoreManager.score == lastScore) return;
+        lastScore = scoreManager.score;
+        scoreText.text = "SCORE:" + lastScore.ToString().PadLeft(8);
     }
 }

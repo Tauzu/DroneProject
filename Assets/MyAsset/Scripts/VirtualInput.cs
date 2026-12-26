@@ -17,6 +17,7 @@ public static class VirtualInput
     public static bool TouchMode;      // タッチ操作中（案内文の切り替えに使う）
     public static bool HowTo;          // 操作説明を表示中
     public static bool GameOver;
+    public static bool OutOfFuel;      // 燃料切れで動けない
 
     static int shootReleasedFrame = -1;
     static int magnetFrame = -1;

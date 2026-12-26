@@ -29,6 +29,7 @@ public class DroneEnergy : MonoBehaviour
         slider.value = energy / maxEnergy;
 
         drone.enabled = (energy > 0f);
+        VirtualInput.OutOfFuel = (energy <= 0f);
     }
 
     private void FixedUpdate()

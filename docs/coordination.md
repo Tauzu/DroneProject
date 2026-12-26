@@ -7,7 +7,7 @@
 
 | タスク | 担当 | ブランチ | 状態・メモ |
 |---|---|---|---|
-| （なし） | | | |
+| スマホのボタンが効かない不具合の修正、案内文のタッチ操作表記（TouchControls/VirtualInput/MainCanvas/GameOver/Mission1〜4/テンプレート） | Claude（対話セッション） | touch-buttons-fix | 着手。井田さんの指摘。スマホ相当の環境で8個のボタンすべてが無反応と確認 |
 
 ## 完了
 

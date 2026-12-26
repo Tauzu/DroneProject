@@ -25,6 +25,9 @@ public class Drone : DronePhysics
 
     Color defaultColor;
 
+    bool faceInitialized;   //顔文字を現在の状態に合わせ済みか否か
+    bool faceBoosting;      //顔文字に反映済みの加速状態
+
     AudioSource audioSource;
 
     // Start is called before the first frame update
@@ -62,21 +65,18 @@ public class Drone : DronePhysics
     /// </summary>
     void BoostingChange()
     {
-        if (IsBoosting())    //加速時色変化
-        {
-            bodyRenderer.material.color = Color.red;
+        bool boosting = IsBoosting();
 
-            faceText.text = "`^´";
-            faceText.color = Color.yellow;
+        //機体の色はShooting.csもチャージ中に書き換えるため、毎フレーム設定する
+        bodyRenderer.material.color = boosting ? Color.red : defaultColor;    //加速時色変化
 
-        }
-        else
-        {
-            bodyRenderer.material.color = defaultColor;
+        //顔文字は文字メッシュの作り直しを避けるため、状態が変わったときだけ書き換える
+        if (faceInitialized && boosting == faceBoosting) return;
+        faceInitialized = true;
+        faceBoosting = boosting;
 
-            faceText.text = "'~'";
-            faceText.color = Color.blue;
-        }
+        faceText.text = boosting ? "`^´" : "'~'";
+        faceText.color = boosting ? Color.yellow : Color.blue;
     }
 
     /// <summary>
@@ -102,6 +102,7 @@ public class Drone : DronePhysics
         bodyRenderer.material.color = Color.gray;
         faceText.text = "´^`";
         faceText.color = Color.black;
+        faceInitialized = false;    //再び有効になったら顔文字を設定し直す
 
         SwitchHovering(false);
     }

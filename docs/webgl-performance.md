@@ -73,6 +73,7 @@ Actions の Run 51918620729(`touch-buttons-fix`)のビルドログにある Buil
 | 毎フレームの全検索を0.5秒間隔に、破片を4個・2秒に | `ScoreManager.cs`、`Mission2.cs`、`DestroyScatter.cs` |
 | タッチしていない間は全検索をしない(効果は未計測) | `TouchControls.cs` |
 | UI の文字更新を削減 | `ScoreUI.cs`、`StatusText.cs` |
+| ドローンの顔文字を、加速状態が変わったときだけ書き換える(効果は未計測) | `Drone.cs` |
 | 30 FPS 未満でも15秒で開始可能(画質は最低になり、影も消える) | `FirstActivate.cs` |
 | BGM のストリーミングと品質50%、テクスチャ1024 | インポート設定 |
 | Gzip 圧縮と Decompression Fallback | Player Settings(WebGL) |

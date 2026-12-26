@@ -60,15 +60,17 @@
       }
       var MAX_LONG_SIDE = isTouchDevice ? 1280 : 1920;
       var MAX_DPR = isTouchDevice ? 1.5 : 2;
+      var unity = null;
       function fitCanvas() {
         var w = window.innerWidth, h = window.innerHeight;
         var dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
         var scale = Math.min(dpr, MAX_LONG_SIDE / Math.max(w, h));
         canvas.width = Math.max(1, Math.round(w * scale));
         canvas.height = Math.max(1, Math.round(h * scale));
+        // Unityはこの倍率でタッチとマウスの位置を計算する。実際の描画倍率を渡さないと、上限が効いたときに位置がずれる
+        config.devicePixelRatio = scale;
+        if (unity) unity.Module.devicePixelRatio = scale;
       }
-      fitCanvas();
-      window.addEventListener("resize", fitCanvas);
 
       document.querySelector("#fullscreen").addEventListener("click", function () {
         var el = document.documentElement;
@@ -94,6 +96,8 @@
         productVersion: "{{{ PRODUCT_VERSION }}}",
         matchWebGLToCanvasSize: false
       };
+      fitCanvas();
+      window.addEventListener("resize", fitCanvas);
 
       var script = document.createElement("script");
       script.src = loaderUrl;
@@ -102,7 +106,8 @@
           var p = Math.round(progress * 100);
           bar.style.width = p + "%";
           pct.textContent = "読み込み中… " + p + "%";
-        }).then(function () {
+        }).then(function (instance) {
+          unity = instance;
           loading.style.opacity = "0";
           setTimeout(function () { loading.style.display = "none"; }, 450);
           fitCanvas();

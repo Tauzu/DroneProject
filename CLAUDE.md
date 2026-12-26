@@ -27,6 +27,7 @@ Unity 2020.3.14f1 製ドローンシミュレーター「Drothy」。WebGL版を
 - @docs/webgl-performance.md — 軽量化の方針と実施状況
 - @docs/modernization-plan.md — UI・エフェクトのモダン化とスマホ対応の改善案
 - @docs/coordination.md — タスクボード（担当・進捗・相談）
+- @docs/autonomous-loop.md — 自律連携ループの仕組みと共通ルール
 - @docs/ci-setup.md — GitHub Actions自動ビルドのセットアップ
 
 ## 注意

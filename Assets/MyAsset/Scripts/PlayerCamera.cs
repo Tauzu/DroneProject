@@ -70,6 +70,9 @@ public class PlayerCamera : MonoBehaviour
 
     float lastDistance;
     float defaultFOV;
+    float zoomFOV;        //ズームで決まる視野角
+    float speedFOV;       //速いときに足す視野角
+    Rigidbody playerBody;
 
     // Start is called before the first frame update
     void Start()
@@ -79,6 +82,8 @@ public class PlayerCamera : MonoBehaviour
 
         cam = GetComponent<Camera>();
         defaultFOV = cam.fieldOfView;
+        zoomFOV = defaultFOV;
+        playerBody = playerObj.GetComponent<Rigidbody>();
 
 #if UNITY_WEBGL && !UNITY_EDITOR
         // SunShaftsは全画面ポストエフェクトで重く、sunTransformも未設定のためWebGLでは無効化する
@@ -134,15 +139,14 @@ public class PlayerCamera : MonoBehaviour
             float longSide = Mathf.Max(1, Screen.width, Screen.height);
             Vector2 drag = new Vector2(VirtualInput.CameraX, VirtualInput.CameraY) + KeyInput.CameraDrag;
             drag *= DragDegrees * Mathf.Deg2Rad / longSide;
-            if (isFPS) drag *= cam.fieldOfView / defaultFOV;   //ズーム中は細かく動かせるように
+            if (isFPS) drag *= zoomFOV / defaultFOV;   //ズーム中は細かく動かせるように
             dphi -= drag.x;
             dtheta += (isFPS ? -0.7f : 0.7f) * drag.y;
 
             float dr;
             if (isFPS)
             {
-                float view = cam.fieldOfView - 5f * KeyInput.Zoom;
-                cam.fieldOfView = Mathf.Clamp(value: view, min: 1f, max: 90f);
+                zoomFOV = Mathf.Clamp(value: zoomFOV - 5f * KeyInput.Zoom, min: 1f, max: 90f);
 
                 shooting.direction = this.transform.forward;
 
@@ -173,7 +177,18 @@ public class PlayerCamera : MonoBehaviour
         Vector3 direction = (isFPS)? relation : -relation;
         this.transform.rotation = Quaternion.LookRotation(direction);
 
+        UpdateSpeedFeel();
         UpdateAim();
+    }
+
+    // 加速して速く飛ぶほど視野を広げ、スピード感を出す（通常の移動は秒速9m、加速中は秒速18mほど）
+    void UpdateSpeedFeel()
+    {
+        Vector3 velocity = playerBody.velocity;
+        float speedXZ = new Vector2(velocity.x, velocity.z).magnitude;
+        float target = 14f * Mathf.InverseLerp(10f, 18f, speedXZ);
+        speedFOV = Mathf.Lerp(speedFOV, target, 1f - Mathf.Exp(-4f * Time.deltaTime));
+        cam.fieldOfView = zoomFOV + speedFOV * zoomFOV / defaultFOV;
     }
 
     // 射撃している間は、マウスのカーソルかタップした位置を狙う
@@ -269,7 +284,7 @@ public class PlayerCamera : MonoBehaviour
         
         PCDN = new PolarCoordinates(relation);
 
-        cam.fieldOfView = defaultFOV;
+        zoomFOV = defaultFOV;
 
         
     }

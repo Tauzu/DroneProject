@@ -19926,7 +19926,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ae237fdcaad6004885b504d3fb0ae86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  missionBGM: {fileID: 8300000, guid: 4f8a3849ab0d788438d35d29aba97a4c, type: 3}
+  missionBGM: {fileID: 0}
+  missionBGMName: Rage_Out_of_Control_Area03
   nextMission: {fileID: 0}
   specialAmezonPrefab: {fileID: 3362484732859677592, guid: c744ba9a5feb3a14787cca8416375696, type: 3}
   nightSky: {fileID: 2100000, guid: d4454f71d85928744be7771e2143dab7, type: 2}
@@ -33029,7 +33030,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca27df90011bf5648ad2f2ee38797a97, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  missionBGM: {fileID: 8300000, guid: e75751b3bc0df3d4f9f91d07bdb05c43, type: 3}
+  missionBGM: {fileID: 0}
+  missionBGMName: Sky_High
   nextMission: {fileID: 6975908956344574844}
 --- !u!4 &1279821972 stripped
 Transform:

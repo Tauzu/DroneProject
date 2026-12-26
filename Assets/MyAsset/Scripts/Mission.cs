@@ -10,6 +10,7 @@ using UnityEngine.UI; // <--これがないとTextクラスを扱えない
 public abstract class Mission : MonoBehaviour
 {
     public AudioClip missionBGM;
+    public string missionBGMName;   //起動後に裏で読み込む曲の名前（BgmLoader.Names）
     public GameObject nextMission;
 
     protected bool complete = false;    //ミッション達成フラグ
@@ -33,6 +34,11 @@ public abstract class Mission : MonoBehaviour
         {
             audioSrc.clip = missionBGM;
             audioSrc.Play();
+            BgmLoader.Cancel();
+        }
+        else if (!string.IsNullOrEmpty(missionBGMName))
+        {
+            BgmLoader.Play(missionBGMName, audioSrc);
         }
 
         GameObject compEffectObj = (GameObject)Resources.Load("CompleteEffect");

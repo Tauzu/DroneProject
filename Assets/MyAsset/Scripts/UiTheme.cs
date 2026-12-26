@@ -150,11 +150,11 @@ public static class UiTheme
         Stretch(score.rectTransform, 14f, 2f, 10f, 2f);
     }
 
-    /// <summary>建物が壊れたときの警告。右上のボタンと重ならないよう、上の中央に出す。表示を切り替える背景を返す</summary>
+    /// <summary>建物が壊れたときの警告。ボタン・操作説明・クリアの文字と重ならないよう、下の中央に出す。表示を切り替える背景を返す</summary>
     public static Image StyleWarning(Text warning)
     {
         RectTransform panel = AddPanel(warning.transform.parent, "WarningPanel", warning.transform.GetSiblingIndex());
-        Place(panel, new Vector2(0.5f, 1f), new Vector2(0f, -52f), new Vector2(190f, 48f), new Vector2(0.5f, 1f));
+        Place(panel, new Vector2(0.5f, 0f), new Vector2(0f, 10f), new Vector2(190f, 46f), new Vector2(0.5f, 0f));
         warning.transform.SetParent(panel, false);
         Label(warning, 14, new Color(1f, 0.62f, 0.62f, 1f), TextAnchor.MiddleCenter);
         Stretch(warning.rectTransform, 8f, 4f, 8f, 4f);

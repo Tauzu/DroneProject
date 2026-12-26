@@ -190,6 +190,13 @@ public class TouchControls : MonoBehaviour
         return null;
     }
 
+    bool IsAssigned(int touchId)
+    {
+        if (touchId == stickTouchId || touchId == cameraTouchId) return true;
+        foreach (var b in buttons) if (b.touchId == touchId) return true;
+        return false;
+    }
+
     void HandleTouches()
     {
         VirtualInput.CameraX = 0f;
@@ -209,8 +216,11 @@ public class TouchControls : MonoBehaviour
         for (int i = 0; i < Input.touchCount; i++)
         {
             Touch t = Input.GetTouch(i);
-            if (t.phase == TouchPhase.Began)
+            if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled) continue;
+            // WebGLでは、指を止めている間ずっとBeganのままのことがある。担当が決まった指は新しいタッチとして扱わない
+            if (!IsAssigned(t.fingerId))
             {
+                if (t.phase != TouchPhase.Began) continue;
                 var button = FindButton(t.position);
                 if (button != null) Press(button, t.fingerId);
                 else if (t.position.x < Screen.width * 0.45f && stickTouchId < 0)
@@ -231,7 +241,7 @@ public class TouchControls : MonoBehaviour
                     lookMode = LookMode.Pending;
                 }
             }
-            else if (t.phase == TouchPhase.Moved || t.phase == TouchPhase.Stationary)
+            else
             {
                 if (t.fingerId == stickTouchId)
                 {

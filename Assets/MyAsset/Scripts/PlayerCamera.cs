@@ -5,6 +5,8 @@ using UnityEngine;
 //プレーヤー追従カメラの挙動。
 //極座標を用いてプレーヤーの周囲の座標を決定する。
 
+// 射撃（Shooting）が同じフレームで狙いを読めるよう、先に実行する
+[DefaultExecutionOrder(-50)]
 public class PlayerCamera : MonoBehaviour
 {
     public GameObject playerObj;
@@ -163,42 +165,65 @@ public class PlayerCamera : MonoBehaviour
         UpdateAim();
     }
 
-    // マウスで射撃している間は、カーソルの位置を狙う（スマホの射撃ボタンは従来どおり機体の正面）
+    // 射撃している間は、マウスのカーソルかタップした位置を狙う
     void UpdateAim()
     {
-        bool aiming = KeyInput.ShootHeld || KeyInput.ShootReleased;
-        if (aiming) shooting.direction = AimDirection();
+        bool touchAim = VirtualInput.Shoot || VirtualInput.ShootReleased;
+        bool aiming = touchAim || KeyInput.ShootHeld || KeyInput.ShootReleased;
+        Vector3 aimPoint = touchAim ? (Vector3)VirtualInput.AimPoint : Input.mousePosition;
+        if (aiming) shooting.direction = AimDirection(aimPoint);
         shooting.freeDirection = !aiming && !isFPS;
 
-        // 照準の印は、PCではカーソルに重ねる
+        // 照準の印は狙う位置に重ねる（スマホの一人称視点では、触れていない間は中央）
         if (AimObj.activeSelf != (isFPS || aiming)) AimObj.SetActive(isFPS || aiming);
         if (!AimObj.activeSelf) return;
         var aimRect = (RectTransform)AimObj.transform;
-        if (VirtualInput.TouchMode)
+        if (VirtualInput.TouchMode && !aiming)
         {
             aimRect.anchoredPosition = Vector2.zero;
             return;
         }
         Canvas canvas = AimObj.GetComponentInParent<Canvas>();
         Vector2 point;
-        if (RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)canvas.transform, Input.mousePosition,
+        if (RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)canvas.transform, aimPoint,
             canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera, out point))
             aimRect.anchoredPosition = point;
     }
 
+    // 自機と、飛んでいる弾は狙わない
+    bool CanAimAt(Transform t)
+    {
+        return !t.IsChildOf(playerTf) && !t.name.Contains("Bullet");
+    }
+
     static readonly RaycastHit[] aimHits = new RaycastHit[32];
 
-    // カーソルの先にある物に当たる向き。弾は重力で落ちるので、その分だけ上を向く
-    Vector3 AimDirection()
+    // 狙った位置にある物に当たる向き。弾は重力で落ちるので、その分だけ上を向く
+    Vector3 AimDirection(Vector3 aimPoint)
     {
-        Ray ray = cam.ScreenPointToRay(Input.mousePosition);
+        Ray ray = cam.ScreenPointToRay(aimPoint);
         int count = Physics.RaycastNonAlloc(ray, aimHits, 500f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
         float nearest = float.MaxValue;
         for (int i = 0; i < count; i++)
-            if (aimHits[i].distance < nearest && !aimHits[i].transform.IsChildOf(playerTf)) nearest = aimHits[i].distance;
+            if (aimHits[i].distance < nearest && CanAimAt(aimHits[i].transform)) nearest = aimHits[i].distance;
 
         bool found = nearest < float.MaxValue;
-        Vector3 toTarget = ray.GetPoint(found ? nearest : 300f) - playerTf.position;
+        Vector3 target = ray.GetPoint(found ? nearest : 300f);
+        if (!found)
+        {
+            // 空を狙ったときは、近くを飛ぶ敵に合わせる（指では正確に触れにくいため、タッチは広めに探す）
+            count = Physics.SphereCastNonAlloc(ray, VirtualInput.TouchMode ? 3f : 1f, aimHits, 500f,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < count; i++)
+            {
+                RaycastHit hit = aimHits[i];
+                if (hit.distance <= 0f || hit.distance >= nearest || hit.rigidbody == null || !CanAimAt(hit.transform)) continue;
+                nearest = hit.distance;
+                target = hit.collider.bounds.center;
+                found = true;
+            }
+        }
+        Vector3 toTarget = target - playerTf.position;
         Vector3 flat = new Vector3(toTarget.x, 0f, toTarget.z);
         float x = flat.magnitude;
         if (!found || x < 0.5f) return toTarget.normalized;

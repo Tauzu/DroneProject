@@ -13,6 +13,7 @@ public static class VirtualInput
     public static bool Boost;
     public static bool Barrier;
     public static bool Shoot;          // 長押し中
+    public static Vector2 AimPoint;    // 射撃で狙う画面上の位置
 
     public static bool TouchMode;      // タッチ操作中（案内文の切り替えに使う）
     public static bool HowTo;          // 操作説明を表示中

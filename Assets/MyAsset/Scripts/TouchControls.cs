@@ -29,6 +29,16 @@ public class TouchControls : MonoBehaviour
     int stickTouchId = -1;
     int cameraTouchId = -1;
     Vector2 cameraLastPos;
+
+    // 右側に触れた指の使い分け: 動かせばカメラ、短く触れればその場所へ射撃、止めて押し続ければ溜め
+    enum LookMode { Pending, Drag, Charge }
+    LookMode lookMode;
+    Vector2 touchStartPos;
+    float touchStartTime;
+    Vector2 stickStartPos;
+    float stickStartTime;
+    bool stickMayTap;
+    const float TapTime = 0.25f;
     readonly List<TouchButton> buttons = new List<TouchButton>();
     FirstActivate title;
     float gameOverTime;
@@ -131,8 +141,36 @@ public class TouchControls : MonoBehaviour
         foreach (var b in buttons) Release(b);
         ReleaseStick();
         cameraTouchId = -1;
+        VirtualInput.Shoot = false;
         VirtualInput.CameraX = 0f;
         VirtualInput.CameraY = 0f;
+    }
+
+    // 指が離れたか。画面切り替えなどで通知なしに消えた場合はfalse
+    static bool IsEnded(int touchId)
+    {
+        for (int i = 0; i < Input.touchCount; i++)
+        {
+            Touch t = Input.GetTouch(i);
+            if (t.fingerId == touchId && t.phase == TouchPhase.Ended) return true;
+        }
+        return false;
+    }
+
+    static float DragThreshold() { return Screen.height * 0.03f; }
+
+    void ShootAt(Vector2 position)
+    {
+        VirtualInput.AimPoint = position;
+        VirtualInput.Shoot = false;
+        VirtualInput.PressShootReleased();
+    }
+
+    void ReleaseLook()
+    {
+        if (lookMode == LookMode.Charge) ShootAt(cameraLastPos);
+        else if (lookMode == LookMode.Pending && IsEnded(cameraTouchId)) ShootAt(cameraLastPos);
+        cameraTouchId = -1;
     }
 
     static bool IsTouching(int touchId)
@@ -160,8 +198,13 @@ public class TouchControls : MonoBehaviour
         // 離れた指の分を戻す（画面切り替えなどで「離した」通知が来なかった場合も含む）
         foreach (var b in buttons)
             if (b.touchId >= 0 && !IsTouching(b.touchId)) Release(b);
-        if (stickTouchId >= 0 && !IsTouching(stickTouchId)) ReleaseStick();
-        if (cameraTouchId >= 0 && !IsTouching(cameraTouchId)) cameraTouchId = -1;
+        if (stickTouchId >= 0 && !IsTouching(stickTouchId))
+        {
+            // 左側でも、短く触れただけならその場所へ射撃する
+            if (stickMayTap && Time.unscaledTime - stickStartTime < TapTime && IsEnded(stickTouchId)) ShootAt(stickStartPos);
+            ReleaseStick();
+        }
+        if (cameraTouchId >= 0 && !IsTouching(cameraTouchId)) ReleaseLook();
 
         for (int i = 0; i < Input.touchCount; i++)
         {
@@ -173,18 +216,26 @@ public class TouchControls : MonoBehaviour
                 else if (t.position.x < Screen.width * 0.45f && stickTouchId < 0)
                 {
                     stickTouchId = t.fingerId;
+                    stickStartPos = t.position;
+                    stickStartTime = Time.unscaledTime;
+                    // スティックの絵に触れたときは、操作の始まりとみなして撃たない
+                    stickMayTap = !RectTransformUtility.RectangleContainsScreenPoint(stickBase, t.position, null);
                     stickBase.position = t.position;
                 }
                 else if (cameraTouchId < 0)
                 {
                     cameraTouchId = t.fingerId;
                     cameraLastPos = t.position;
+                    touchStartPos = t.position;
+                    touchStartTime = Time.unscaledTime;
+                    lookMode = LookMode.Pending;
                 }
             }
             else if (t.phase == TouchPhase.Moved || t.phase == TouchPhase.Stationary)
             {
                 if (t.fingerId == stickTouchId)
                 {
+                    if (Vector2.Distance(t.position, stickStartPos) > DragThreshold()) stickMayTap = false;
                     Vector2 delta = t.position - (Vector2)stickBase.position;
                     float radius = 90f * UiScale();
                     Vector2 clamped = Vector2.ClampMagnitude(delta, radius);
@@ -196,8 +247,21 @@ public class TouchControls : MonoBehaviour
                 {
                     Vector2 delta = t.position - cameraLastPos;
                     cameraLastPos = t.position;
-                    VirtualInput.CameraX = delta.x * 0.12f;
-                    VirtualInput.CameraY = delta.y * 0.12f;
+                    if (lookMode == LookMode.Pending)
+                    {
+                        if (Vector2.Distance(t.position, touchStartPos) > DragThreshold()) lookMode = LookMode.Drag;
+                        else if (Time.unscaledTime - touchStartTime > TapTime) lookMode = LookMode.Charge;
+                    }
+                    if (lookMode == LookMode.Drag)
+                    {
+                        VirtualInput.CameraX = delta.x * 0.12f;
+                        VirtualInput.CameraY = delta.y * 0.12f;
+                    }
+                    else if (lookMode == LookMode.Charge)
+                    {
+                        VirtualInput.Shoot = true;
+                        VirtualInput.AimPoint = t.position;
+                    }
                 }
             }
         }
@@ -322,30 +386,25 @@ public class TouchControls : MonoBehaviour
         stickKnob = knobGo.GetComponent<RectTransform>();
 
         // 右側ボタン群
-        HoldButton("Shoot", "射撃", new Vector2(-130f, 220f), 150f, delegate (bool held)
-        {
-            VirtualInput.Shoot = held;
-            if (!held) VirtualInput.PressShootReleased();
-        });
-        HoldButton("Up", "上昇", new Vector2(-280f, 310f), 100f, delegate (bool held)
+        HoldButton("Up", "上昇", new Vector2(-130f, 335f), 115f, delegate (bool held)
         {
             VirtualInput.Vertical = held ? 1f : 0f;
         });
-        HoldButton("Down", "下降", new Vector2(-280f, 180f), 100f, delegate (bool held)
+        HoldButton("Down", "下降", new Vector2(-130f, 205f), 115f, delegate (bool held)
         {
             VirtualInput.Vertical = held ? -1f : 0f;
         });
-        HoldButton("Boost", "加速", new Vector2(-130f, 390f), 90f, delegate (bool held)
+        HoldButton("Boost", "加速", new Vector2(-265f, 215f), 90f, delegate (bool held)
         {
             VirtualInput.Boost = held;
         });
-        HoldButton("Barrier", "バリア", new Vector2(-280f, 440f), 90f, delegate (bool held)
+        HoldButton("Barrier", "バリア", new Vector2(-265f, 335f), 90f, delegate (bool held)
         {
             VirtualInput.Barrier = held;
         });
-        TapButton("Magnet", "磁場", new Vector2(-420f, 220f), 90f, delegate { VirtualInput.PressMagnet(); });
-        TapButton("Hover", "ホバー", new Vector2(-420f, 340f), 90f, delegate { VirtualInput.PressHover(); });
-        TapButton("View", "視点", new Vector2(-90f, 530f), 80f, delegate { VirtualInput.PressView(); });
+        TapButton("Magnet", "磁場", new Vector2(-385f, 215f), 90f, delegate { VirtualInput.PressMagnet(); });
+        TapButton("Hover", "ホバー", new Vector2(-385f, 335f), 90f, delegate { VirtualInput.PressHover(); });
+        TapButton("View", "視点", new Vector2(-130f, 460f), 80f, delegate { VirtualInput.PressView(); });
         // 右上の全画面ボタン（テンプレート側）の左隣
         AddButton("HowTo", "説明", new Vector2(1f, 1f), new Vector2(-230f, -50f), 76f, null, delegate { VirtualInput.HowTo = !VirtualInput.HowTo; });
     }

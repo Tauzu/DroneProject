@@ -84,7 +84,7 @@ Actions の Run 51918620729(`touch-buttons-fix`)のビルドログにある Buil
 
 ### 元に戻さないための注意
 
-- ミッション用BGMは `BgmBundleBuilder.cs` が本体のビルド前に別ファイル（`StreamingAssets/bgm`）へ分けます。エディタの Build ボタンと GitHub Actions（`buildMethod`）が対応しています。別の方法でビルドすると、曲がないためエラーで止まります。公開先には `StreamingAssets` フォルダも必ず置いてください。ないとミッション中もタイトル曲のままになります。
+- ミッション用BGMは `BgmBundleBuilder.cs` が本体のビルド前に別ファイル（`StreamingAssets/bgm`）へ分けます。エディタの Build ボタンと GitHub Actions（`buildMethod`）が対応しています。別の方法でビルドすると、曲がないためエラーで止まります。公開先には `StreamingAssets` フォルダも必ず置いてください。ないとミッション中もタイトル曲のままになります。unityroom向けのビルドだけは曲を本体に入れるため、不要です。
 - `missionBGM` に曲を直接設定すると、最初の読み込みに戻ります。曲は `missionBGMName` で指定してください。
 - WebGL で深度テクスチャを使う効果(SunShafts、被写界深度、ソフトパーティクルなど)を1つでも足すと、町全体が毎フレームもう一度描画されます。
 - Tier Settings の Cascaded Shadows をオンに戻しても、同じことが起きます。

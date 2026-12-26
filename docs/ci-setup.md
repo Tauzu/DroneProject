@@ -41,3 +41,11 @@ https://tauzu.github.io/DroneProject/
 URL を知っていれば誰でも開けます。過去のビルドを試したいときは、Artifacts の zip を使ってください。
 
 参考: https://game.ci/docs/github/builder/ / https://game.ci/docs/github/activation/
+
+## 5. unityroom 向けに作る
+
+unityroom は Build フォルダの4ファイルだけを受け付けるため、専用の設定で作ります（ファイル名の固定、Gzip、BGMを本体に内蔵）。Pages には公開されません。
+
+1. Actions タブ → WebGL Build → Run workflow で「unityroom向けに作る」にチェックを入れて実行する
+   - コマンドなら `gh workflow run webgl-build.yml --ref master -f unityroom=true`
+2. 成果物 `Drothy-unityroom` を展開し、4ファイルを unityroom にアップロードする（`.gz` は展開しない）

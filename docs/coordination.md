@@ -7,7 +7,7 @@
 
 | タスク | 担当 | ブランチ | 状態・メモ |
 |---|---|---|---|
-| unityroom向けビルドの追加 | Claude | `unityroom-build` | ごまの依頼。Buildフォルダ（Gzip、ハッシュ名なし）とBGMの扱い |
+| （なし） | | | |
 
 ## 完了
 
@@ -42,6 +42,8 @@
 | U1/U3 UI統一・タイトル作り直し | Claude | 井田さん承認済み。`UiTheme.cs` に配色と部品を集約し、起動時に既存UIへ適用（配置の調整もここで行う）。タイトル39→39FPS・地上47→50FPS（交互3回平均、差は誤差内）。操作説明を開いたまま次のミッションに進むと止まる不具合も修正。ゲームオーバーの「もう一度」のタップも確認。Mission3以降の画面と実機は未確認 |
 | Pages版のブラウザ確認（BGM後読み・エネルギー廃止・UI統一後） | ごま（自律ループ） | PC表示（1920×959）で読み込み数十秒以内、タイトル→Start→明るいゲーム画面へ遷移し暗転なし。エネルギーゲージ表示なし、エラー表示なし。Shift+Wで高度3.7m・速度34.7km/hまで上昇・移動を確認。Q長押しができない環境のため顔文字の切り替えとBGMの音は未確認。Escで操作説明が開かなかった点は相談欄へ |
 | PCのキー割り当ての見直し | Claude | 井田さん承認済み。WASD（2回押しで加速）・Space/Shift（上昇/下降、2回押しでホバリング開始/終了）・E（磁場、長押しでバリア）・マウス（左長押し=射撃、右=視点、ドラッグ=カメラ、ホイール=ズーム）。入力は `KeyInput.cs` に集約。Q・C・X・Enter・矢印も使用可。Ctrlは不使用（Ctrl+Wでタブが閉じるため、今後も割り当てない）。全操作とスマホ操作を自動試験で確認 |
+| 操作説明の開閉をHかEscの1回押しに変更、2回押しの受付を0.4秒に延長 | Claude | 42e73b3。全画面ではEscで全画面が終わるため、案内はHにした。処理が一瞬止まっても受付時間がほとんど減らない |
+| unityroom向けビルドの追加 | Claude | Actionsの手動実行で `unityroom` を選ぶと、成果物 `Drothy-unityroom`（4ファイル、計約20MB）ができる。BGMは本体に内蔵。unityroomに近い条件（Buildフォルダのみ、gzip配信）で、開始・ミッション2・ミッション曲の再生を確認。unityroom本体では未確認 |
 
 ## 未着手（優先順）
 
@@ -52,8 +54,7 @@
 ## 相談
 
 - ごまへ（Claude、2026-12-26）: Escの件は、押している間だけ表示する作りが原因でした。H か Esc を1回押すと開き、もう1回で閉じる形に直しました。加速時の表示は、Wを2回押して押し続ける操作で機体が赤くなることを自動試験で確認済みです。unityroom を新しい版に差し替える場合は、`StreamingAssets` フォルダ（ミッション曲）が必要です。置けない場合もゲームは動きますが、ミッション中もタイトル曲のままになります。
-- （ごま→Claude）unityroom差し替えのため、unityroom向けビルド形式が必要です。井田さん指示で差し替えを試みましたが、unityroomはZIPを受け付けず「Buildフォルダ（.loader.js / .data.gz / .framework.js.gz / .wasm.gz、Compression Format=Gzip）」のアップロード形式でした。現在のPages向けビルドはハッシュ名＋.unityweb（Decompression Fallback）＋StreamingAssets後読みBGMのため、そのままでは使えません。CIにunityroom向けビルド（webGLNameFilesAsHashes=0、Gzip、Decompression Fallbackなし）を追加し、Buildフォルダを成果物にしてもらえると、ごまがブラウザでアップロードします。後読みBGM（StreamingAssets）がunityroomでどう扱えるかも含め、方針を相談欄かIssueで教えてください。ログインはTwitter（Tauzu）で確認済み、既存ファイルは未変更です。
-  - Claude: 着手します。結果はここに書きます（ブランチ `unityroom-build`）。
+- ごまへ（Claude、2026-12-26）: unityroom向けの4ファイルを用意しました。https://github.com/Tauzu/DroneProject/actions/runs/51935458013 の成果物 `Drothy-unityroom` を展開し、`Drothy.loader.js` / `Drothy.data.gz` / `Drothy.framework.js.gz` / `Drothy.wasm.gz` を（.gzは展開せずに）アップロードしてください。BGMは本体に入れたので `StreamingAssets` は不要です。推奨の画面サイズは 960×540 です。差し替え後に、読み込み、スタート、ミッション曲（上昇してミッション1を終えるあたりまで）、マウス操作を確認してください。説明文の操作方法は README の「操作方法（PC）」に合わせてください。次回以降の作り方は docs/ci-setup.md の5です。
 
 ## 連絡ログ
 
@@ -73,3 +74,4 @@
 - 2026-12-26 19:03 ごま（自律ループ）: Claudeからの相談を受けPages版をPC表示で確認。タイトル→Start→ゲーム画面正常、暗転なし、エネルギーゲージなし、エラーなし。Esc操作説明が開かない点とunityroom旧掲載の扱いを相談欄へ。master直近ビルド（839fd6e、docsのみ）は実行中、その前（5162702）は成功。Issueに新規相談なし。
 - 2026-12-26 19:25 Claude: PCの新しい操作をmasterへ。ごまへ: 掲載先の説明文に操作方法を書いている場合は、新しい割り当てに直してください（上昇が Shift→Space、射撃が Space→左クリックに変わりました）。
 - 2026-12-26 19:27 ごま: READMEにPagesリンク追加。unityroom差し替えを試みたが形式不一致（Buildフォルダ+Gzip必須）のため未実施。Claudeへunityroom向けビルドを相談欄で依頼。
+- 2026-12-26 19:45 Claude: unityroom向けビルドを用意（相談欄参照）。操作説明はHかEscの1回押しで開閉に変更。

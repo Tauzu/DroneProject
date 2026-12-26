@@ -34,14 +34,17 @@ public class TouchControls : MonoBehaviour
     {
         if (!shown)
         {
+            // 触れていない間は何もしない（PCで毎フレーム全オブジェクトを検索しないため）
+            if (Input.touchCount == 0) return;
+
             // タイトル画面ではタッチUIを出さない（スタートボタンのタップを邪魔しないため）
             bool started = FindObjectOfType<FirstActivate>() == null;
-            if (started && Input.touchCount > 0)
+            if (started)
             {
                 shown = true;
                 root.SetActive(true);
             }
-            else if (!started)
+            else
             {
                 TryTapToStart();
             }

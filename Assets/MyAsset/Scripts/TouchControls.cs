@@ -39,6 +39,7 @@ public class TouchControls : MonoBehaviour
     float stickStartTime;
     bool stickMayTap;
     const float TapTime = 0.25f;
+    const float DragGraceTime = 0.7f;   // 溜め始めても、触れてからこの時間内に指を動かしたら視点操作とみなす
     readonly List<TouchButton> buttons = new List<TouchButton>();
     FirstActivate title;
     float gameOverTime;
@@ -166,8 +167,26 @@ public class TouchControls : MonoBehaviour
         VirtualInput.PressShootReleased();
     }
 
+    // 溜め始めたあとでも、ゆっくり動かし始めた視点操作なら射撃を取り消す
+    void TurnToDragIfMoved(Vector2 position)
+    {
+        if (lookMode == LookMode.Drag) return;
+        if (Vector2.Distance(position, touchStartPos) <= DragThreshold()) return;
+        if (lookMode == LookMode.Charge)
+        {
+            if (Time.unscaledTime - touchStartTime > DragGraceTime) return;
+            VirtualInput.Shoot = false;
+            VirtualInput.PressShootCanceled();
+        }
+        lookMode = LookMode.Drag;
+    }
+
     void ReleaseLook()
     {
+        // 処理が重いと、動かして離すまでが1フレームに収まることがあるため、離した位置でも確かめる
+        for (int i = 0; i < Input.touchCount; i++)
+            if (Input.GetTouch(i).fingerId == cameraTouchId) TurnToDragIfMoved(Input.GetTouch(i).position);
+
         if (lookMode == LookMode.Charge) ShootAt(cameraLastPos);
         else if (lookMode == LookMode.Pending && IsEnded(cameraTouchId)) ShootAt(cameraLastPos);
         cameraTouchId = -1;
@@ -264,11 +283,8 @@ public class TouchControls : MonoBehaviour
                 {
                     Vector2 delta = t.position - cameraLastPos;
                     cameraLastPos = t.position;
-                    if (lookMode == LookMode.Pending)
-                    {
-                        if (Vector2.Distance(t.position, touchStartPos) > DragThreshold()) lookMode = LookMode.Drag;
-                        else if (Time.unscaledTime - touchStartTime > TapTime) lookMode = LookMode.Charge;
-                    }
+                    TurnToDragIfMoved(t.position);
+                    if (lookMode == LookMode.Pending && Time.unscaledTime - touchStartTime > TapTime) lookMode = LookMode.Charge;
                     if (lookMode == LookMode.Drag)
                     {
                         VirtualInput.CameraX = delta.x;

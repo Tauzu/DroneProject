@@ -85,6 +85,13 @@ public class Shooting : MonoBehaviour
         // キーから指を離した時
         if (KeyInput.ShootReleased || VirtualInput.ShootReleased){ Shot(shotVelocity); }
 
+        // 視点操作だと分かったので、撃たずに溜めた分を戻す
+        if (VirtualInput.ShootCanceled)
+        {
+            targetSpeed = defaultSpeed;
+            isCharging = false;
+        }
+
         if (KeyInput.ShootHeld || VirtualInput.Shoot)
         {
             isCharging = true;

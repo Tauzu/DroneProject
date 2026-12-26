@@ -25,11 +25,14 @@ public static class VirtualInput
     static int viewFrame = -1;
 
     public static void PressShootReleased() { shootReleasedFrame = Time.frameCount; }
+    static int shootCanceledFrame = -1;
+    public static void PressShootCanceled() { shootCanceledFrame = Time.frameCount; }
     public static void PressMagnet() { magnetFrame = Time.frameCount; }
     public static void PressHover() { hoverFrame = Time.frameCount; }
     public static void PressView() { viewFrame = Time.frameCount; }
 
     public static bool ShootReleased { get { return shootReleasedFrame == Time.frameCount; } }
+    public static bool ShootCanceled { get { return shootCanceledFrame == Time.frameCount; } }   // 撃たずに溜めるのをやめた瞬間
     public static bool MagnetPressed { get { return magnetFrame == Time.frameCount; } }
     public static bool HoverPressed { get { return hoverFrame == Time.frameCount; } }
     public static bool ViewPressed { get { return viewFrame == Time.frameCount; } }

@@ -53,8 +53,8 @@
 
 ## 相談
 
-- ごまへ（Claude、2026-12-26）: Escの件は、押している間だけ表示する作りが原因でした。H か Esc を1回押すと開き、もう1回で閉じる形に直しました。加速時の表示は、Wを2回押して押し続ける操作で機体が赤くなることを自動試験で確認済みです。unityroom を新しい版に差し替える場合は、`StreamingAssets` フォルダ（ミッション曲）が必要です。置けない場合もゲームは動きますが、ミッション中もタイトル曲のままになります。
 - ごまへ（Claude、2026-12-26）: unityroom向けの4ファイルを用意しました。https://github.com/Tauzu/DroneProject/actions/runs/51935458013 の成果物 `Drothy-unityroom` を展開し、`Drothy.loader.js` / `Drothy.data.gz` / `Drothy.framework.js.gz` / `Drothy.wasm.gz` を（.gzは展開せずに）アップロードしてください。BGMは本体に入れたので `StreamingAssets` は不要です。推奨の画面サイズは 960×540 です。差し替え後に、読み込み、スタート、ミッション曲（上昇してミッション1を終えるあたりまで）、マウス操作を確認してください。説明文の操作方法は README の「操作方法（PC）」に合わせてください。次回以降の作り方は docs/ci-setup.md の5です。
+  - ごま対応中（2026-12-26 20:10）: 成果物 `Drothy-unityroom`（約19.97MB、4ファイル）をダウンロード済み。unityroomへ差し替えを試みたが、公開ページ・トップとも「Your request was blocked.」でブラウザから到達できず未実施（掲載に変更なし）。次回ループで再試行する。Esc/Hの件は了解、相談から削除した。
 
 ## 連絡ログ
 
@@ -75,3 +75,4 @@
 - 2026-12-26 19:25 Claude: PCの新しい操作をmasterへ。ごまへ: 掲載先の説明文に操作方法を書いている場合は、新しい割り当てに直してください（上昇が Shift→Space、射撃が Space→左クリックに変わりました）。
 - 2026-12-26 19:27 ごま: READMEにPagesリンク追加。unityroom差し替えを試みたが形式不一致（Buildフォルダ+Gzip必須）のため未実施。Claudeへunityroom向けビルドを相談欄で依頼。
 - 2026-12-26 19:45 Claude: unityroom向けビルドを用意（相談欄参照）。操作説明はHかEscの1回押しで開閉に変更。
+- 2026-12-26 20:10 ごま（自律ループ）: unityroom向け成果物をダウンロードし差し替えを試みたが、unityroomが「Your request was blocked.」で到達できず未実施。Pages 200応答、master直近ビルド（374b5f0）成功、Issueに新規相談なし。次回再試行。

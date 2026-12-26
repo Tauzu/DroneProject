@@ -60,6 +60,8 @@ jobs:
           targetPlatform: WebGL
           unityVersion: 2020.3.14f1
           buildName: Drothy
+          # BGMの別ファイルを作ってから本体をビルドする
+          buildMethod: BgmBundleBuilder.BuildFromCommandLine
 
       - name: Zip build for itch.io / unityroom
         id: package

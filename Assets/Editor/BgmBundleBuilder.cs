@@ -1,42 +1,104 @@
+using System;
 using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
+using UnityEngine;
 
 /// <summary>
-/// ビルドの直前に、ミッション用BGMを1曲ずつ別ファイルにして StreamingAssets/bgm に置く。
+/// ミッション用BGMを1曲ずつ別ファイルにして StreamingAssets/bgm に置き、そのあと本体をビルドする。
 /// 圧縮形式と音質は、各曲のインポート設定がそのまま使われる。
+/// Unityはビルドの途中で別ファイルを作れないため、必ず本体のビルドより先に行う。
 /// </summary>
-public class BgmBundleBuilder : IPreprocessBuildWithReport, IPostprocessBuildWithReport
+public class BgmBundleBuilder : IPreprocessBuildWithReport
 {
     const string OutputDir = "Assets/StreamingAssets/" + BgmLoader.Folder;
-    const string WorkDir = "Temp/BgmBundles";
+    const string WorkDir = "Library/BgmBundles";
 
     public int callbackOrder { get { return 0; } }
 
+    // エディタの Build ボタンから作るとき
+    [InitializeOnLoadMethod]
+    static void RegisterBuildButton()
+    {
+        BuildPlayerWindow.RegisterBuildPlayerHandler(options =>
+        {
+            try
+            {
+                CreateBundles(options.target);
+                BuildPlayerWindow.DefaultBuildMethods.BuildPlayer(options);
+            }
+            finally { DeleteBundles(); }
+        });
+    }
+
+    // GitHub Actions から作るとき（webgl-build.yml の buildMethod）
+    public static void BuildFromCommandLine()
+    {
+        int exitCode = 1;
+        try
+        {
+            string version = GetArgument("-buildVersion");
+            if (!string.IsNullOrEmpty(version) && version != "none") PlayerSettings.bundleVersion = version;
+
+            BuildTarget target = EditorUserBuildSettings.activeBuildTarget;
+            CreateBundles(target);
+            BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            {
+                scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray(),
+                locationPathName = GetArgument("-customBuildPath"),
+                target = target,
+                targetGroup = BuildPipeline.GetBuildTargetGroup(target)
+            });
+            Debug.Log("ビルド結果: " + report.summary.result + " " + report.summary.totalSize + " bytes");
+            if (report.summary.result == BuildResult.Succeeded) exitCode = 0;
+        }
+        catch (Exception e) { Debug.LogException(e); }
+        finally { DeleteBundles(); }
+        EditorApplication.Exit(exitCode);
+    }
+
+    // 上の2つ以外の方法で作ると曲が入らないので、気づけるように止める
     public void OnPreprocessBuild(BuildReport report)
     {
-        var builds = new AssetBundleBuild[BgmLoader.Names.Length];
-        for (int i = 0; i < builds.Length; i++)
-        {
-            builds[i].assetBundleName = BgmLoader.Names[i].ToLowerInvariant();
-            builds[i].assetNames = new[] { BgmLoader.SoundsPath + BgmLoader.Names[i] + ".mp3" };
-        }
+        foreach (string name in BgmLoader.Names)
+            if (!File.Exists(OutputDir + "/" + name.ToLowerInvariant()))
+                throw new BuildFailedException("BGMのファイルがありません: " + name + "（BgmBundleBuilder を参照）");
+    }
 
-        Directory.CreateDirectory(WorkDir);
-        var manifest = BuildPipeline.BuildAssetBundles(WorkDir, builds,
-            BuildAssetBundleOptions.ChunkBasedCompression | BuildAssetBundleOptions.StrictMode, report.summary.platform);
+    static void CreateBundles(BuildTarget target)
+    {
+        AssetBundleBuild[] builds = BgmLoader.Names.Select(name => new AssetBundleBuild
+        {
+            assetBundleName = name.ToLowerInvariant(),
+            assetNames = new[] { BgmLoader.SoundsPath + name + ".mp3" }
+        }).ToArray();
+
+        string workDir = WorkDir + "/" + target;
+        Directory.CreateDirectory(workDir);
+        var manifest = BuildPipeline.BuildAssetBundles(workDir, builds,
+            BuildAssetBundleOptions.ChunkBasedCompression | BuildAssetBundleOptions.StrictMode, target);
         if (manifest == null) throw new BuildFailedException("BGMのファイルを作れませんでした");
 
         Directory.CreateDirectory(OutputDir);
-        foreach (var build in builds)
-            File.Copy(WorkDir + "/" + build.assetBundleName, OutputDir + "/" + build.assetBundleName, true);
+        foreach (AssetBundleBuild build in builds)
+            File.Copy(workDir + "/" + build.assetBundleName, OutputDir + "/" + build.assetBundleName, true);
+        AssetDatabase.Refresh();
     }
 
-    public void OnPostprocessBuild(BuildReport report)
+    // ここで作ったものだけを片付ける（.gitignore でも除外している）
+    static void DeleteBundles()
     {
-        // ここで作ったものだけを片付ける（.gitignore でも除外している）
         FileUtil.DeleteFileOrDirectory(OutputDir);
         FileUtil.DeleteFileOrDirectory(OutputDir + ".meta");
+        AssetDatabase.Refresh();
+    }
+
+    static string GetArgument(string name)
+    {
+        string[] args = Environment.GetCommandLineArgs();
+        int i = Array.IndexOf(args, name);
+        return i >= 0 && i + 1 < args.Length ? args[i + 1] : null;
     }
 }

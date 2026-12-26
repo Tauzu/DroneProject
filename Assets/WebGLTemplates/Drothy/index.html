@@ -104,7 +104,24 @@
           pct.textContent = "読み込みに失敗しました: " + message;
         });
       };
-      document.body.appendChild(script);
+      function startGame() { document.body.appendChild(script); }
+
+      // GitHub Pagesは10分間キャッシュされるため、更新直後は古いページが残り、消えた旧ファイルを探して止まる。
+      // 起動前に最新のページと見比べ、ビルドが変わっていれば開き直す（連続の開き直しは防ぐ）。
+      var lastReload = Number(new URLSearchParams(location.search).get("r")) || 0;
+      if (Date.now() - lastReload < 60000) {
+        startGame();
+      } else {
+        fetch(location.pathname, { cache: "no-store" }).then(function (res) {
+          return res.ok ? res.text() : "";
+        }).then(function (html) {
+          var latest = [loaderUrl, config.dataUrl, config.frameworkUrl, config.codeUrl].every(function (url) {
+            return html.indexOf(url.slice(buildUrl.length)) >= 0;
+          });
+          if (html && !latest) { location.replace(location.pathname + "?r=" + Date.now()); }
+          else { startGame(); }
+        }).catch(startGame);
+      }
     </script>
   </body>
 </html>

@@ -5,9 +5,10 @@
 https://user-images.githubusercontent.com/87505664/158532013-4edd8f36-20cc-439c-805c-b595b95ea691.mp4
 
 ## ブラウザゲームとして公開中
-https://unityroom.com/games/dronesimulator
+- GitHub Pages（最新版）: https://tauzu.github.io/DroneProject/
+- unityroom: https://unityroom.com/games/dronesimulator
 
-※フレームレートが不足しているとゲームを開始できません。ご注意ください。
+PCでのプレイを推奨します。スマホでもタッチ操作で遊べます（初回読み込みに時間がかかる場合があります）。
 
 ## 概要
 - ドローンを操縦して、ミッションクリアを目指すゲームです

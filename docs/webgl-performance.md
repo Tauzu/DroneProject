@@ -48,6 +48,7 @@
 | 視点・チャージ・爆弾の間隔を FPS に依存させない | `PlayerCamera.cs`、`Shooting.cs`、`DropBomb.cs` |
 | 全マテリアルの GPU Instancing、Maximum Allowed Timestep 0.1 | 各マテリアル、Time |
 | 毎フレームの全検索を0.5秒間隔に、破片を4個・2秒に | `ScoreManager.cs`、`Mission2.cs`、`DestroyScatter.cs` |
+| タッチしていない間は全検索をしない(効果は未計測) | `TouchControls.cs` |
 | UI の文字更新を削減 | `ScoreUI.cs`、`StatusText.cs` |
 | 30 FPS 未満でも15秒で開始可能(画質は最低になり、影も消える) | `FirstActivate.cs` |
 | BGM のストリーミングと品質50%、テクスチャ1024 | インポート設定 |

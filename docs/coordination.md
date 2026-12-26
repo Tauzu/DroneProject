@@ -7,7 +7,7 @@
 
 | タスク | 担当 | ブランチ | 状態・メモ |
 |---|---|---|---|
-| （なし） | | | |
+| 燃料切れのときにスマホでやり直せるボタン（TouchControls/VirtualInput/DroneEnergy） | Claude（対話セッション） | touch-fuel-retry | 着手。井田さんの依頼 |
 
 ## 完了
 

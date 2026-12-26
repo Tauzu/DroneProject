@@ -19,6 +19,8 @@ public class MagneticField : MonoBehaviour
     void Start()
     {
         rbody = this.transform.parent.GetComponent<Rigidbody>();
+
+        this.gameObject.AddComponent<MagnetRing>();     //磁場の端から機体へ縮むリング
     }
 
     // Update is called once per frame

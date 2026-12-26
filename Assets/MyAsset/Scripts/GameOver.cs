@@ -15,7 +15,9 @@ public class GameOver : MonoBehaviour
         VirtualInput.GameOver = true;
         directionalLight.color = Color.red;
         Destroy(missionObj);
-        Camera.main.enabled = false;
+        // クリア演出中はメインカメラが非アクティブなので、nullになる
+        Camera mainCamera = Camera.main;
+        if (mainCamera != null) mainCamera.enabled = false;
         audioSrc.Stop();
     }
 

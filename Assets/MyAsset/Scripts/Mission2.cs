@@ -14,7 +14,9 @@ public class Mission2 : Mission
     {
         base.Start();
 
-        message.text = "空中で[C]を押し、ホバリング。\n [WASD]で移動してコインを\n集めよう！";
+        message.text = VirtualInput.TouchMode ?
+            "空中で[ホバー]を押す。\n左側をドラッグで移動して\nコインを集めよう！" :
+            "空中で[C]を押し、ホバリング。\n [WASD]で移動してコインを\n集めよう！";
 
     }
 

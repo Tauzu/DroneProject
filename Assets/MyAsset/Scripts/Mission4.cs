@@ -18,7 +18,9 @@ public class Mission4 : Mission
     {
         base.Start();
 
-        message.text = "上空に敵出現！\n[Enter]で視点切替。\n[Space]で弾丸発射。";
+        message.text = VirtualInput.TouchMode ?
+            "上空に敵出現！\n[視点]で視点切替。\n[射撃]で弾丸発射。" :
+            "上空に敵出現！\n[Enter]で視点切替。\n[Space]で弾丸発射。";
 
         firstEnemy = transform.Find("FirstEnemy").gameObject;
         firstEnemy.SetActive(true);

@@ -20,7 +20,9 @@ public class Mission3 : Mission
     {
         base.Start();
 
-        message.text = "[E]を押すと磁場発生。\n 宅配物を届けよう！\n目標SCORE:6000";
+        message.text = VirtualInput.TouchMode ?
+            "[磁場]を押すと磁場発生。\n 宅配物を届けよう！\n目標SCORE:6000" :
+            "[E]を押すと磁場発生。\n 宅配物を届けよう！\n目標SCORE:6000";
 
         playerTf = GameObject.Find("PlayerDrone").transform;
 

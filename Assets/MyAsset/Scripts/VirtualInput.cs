@@ -14,6 +14,10 @@ public static class VirtualInput
     public static bool Barrier;
     public static bool Shoot;          // 長押し中
 
+    public static bool TouchMode;      // タッチ操作中（案内文の切り替えに使う）
+    public static bool HowTo;          // 操作説明を表示中
+    public static bool GameOver;
+
     static int shootReleasedFrame = -1;
     static int magnetFrame = -1;
     static int hoverFrame = -1;

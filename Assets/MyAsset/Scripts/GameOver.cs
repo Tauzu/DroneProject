@@ -12,6 +12,7 @@ public class GameOver : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        VirtualInput.GameOver = true;
         directionalLight.color = Color.red;
         Destroy(missionObj);
         Camera.main.enabled = false;

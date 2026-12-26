@@ -14,7 +14,9 @@ public class Mission1 : Mission
     {
         base.Start();
         
-        message.text = "[Shit(左)]長押しで上昇せよ！";
+        message.text = VirtualInput.TouchMode ?
+            "[上昇]長押しで上昇せよ！" :
+            "[Shift(左)]長押しで上昇せよ！";
 
         coinObj = this.transform.Find("Coin").gameObject;
 

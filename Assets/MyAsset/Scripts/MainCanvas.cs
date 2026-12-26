@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class MainCanvas : MonoBehaviour
 {
@@ -10,13 +11,20 @@ public class MainCanvas : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        if (!VirtualInput.TouchMode) return;
+
+        // タッチ操作ではキーボードの説明の代わりに、画面のボタンの説明を出す
+        howToUI.GetComponentInChildren<Text>(true).text =
+            "左側をドラッグ:移動\n右側をドラッグ:カメラ操作\n\n[上昇][下降]:高度を変える\n[ホバー]:ホバリング切替\n[加速]:加速\n[射撃]:長押しして離すと弾丸発射\n[磁場]:磁場発生\n[バリア]:周囲破壊(※使用中制御不能)\n[視点]:視点切替";
+        Transform howToKey = mainUI.transform.Find("HowToKey");
+        if (howToKey != null) howToKey.gameObject.SetActive(false);
     }
 
     // Update is called once per frame
     void Update()
     {
-        mainUI.SetActive(!Input.GetKey(KeyCode.Escape));
-        howToUI.SetActive(Input.GetKey(KeyCode.Escape));
+        bool howTo = Input.GetKey(KeyCode.Escape) || VirtualInput.HowTo;
+        mainUI.SetActive(!howTo);
+        howToUI.SetActive(howTo);
     }
 }

@@ -42,7 +42,7 @@
       <h1>DRO<span>THY</span></h1>
       <div id="bar-wrap"><div id="bar"></div></div>
       <div id="pct">読み込み中… 0%</div>
-      <p>WASD: 移動 / Shift・Ctrl: 上昇・下降 / Space長押し: 射撃<br>E: 磁場 / X: バリア / Q: ブースト / C: ホバリング切替</p>
+      <p id="help">WASD: 移動 / Shift・Ctrl: 上昇・下降 / Space長押し: 射撃<br>E: 磁場 / X: バリア / Q: ブースト / C: ホバリング切替</p>
     </div>
     <button id="fullscreen" type="button">全画面</button>
     <script>
@@ -54,6 +54,10 @@
       // 描画解像度の上限。スマホはDPR 2〜3でピクセル数が膨らむため抑えるが、
       // PCの画質を損なわないよう、タッチ主体の端末にだけ厳しい上限をかける
       var isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
+      if (isTouchDevice) {
+        document.querySelector("#help").innerHTML =
+          "左側をドラッグ: 移動 / 右側をドラッグ: カメラ<br>上昇・下降・射撃などは画面のボタンで操作<br>横画面がおすすめです";
+      }
       var MAX_LONG_SIDE = isTouchDevice ? 1280 : 1920;
       var MAX_DPR = isTouchDevice ? 1.5 : 2;
       function fitCanvas() {

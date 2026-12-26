@@ -27,7 +27,7 @@
       #bar { width: 0%; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #35c4e8, #7fe3c3); transition: width .2s; }
       #pct { font-size: 13px; color: #9fc3d4; }
       #fullscreen {
-        position: fixed; right: 12px; bottom: 12px; z-index: 5;
+        position: fixed; right: 12px; top: 12px; z-index: 5;
         border: 1px solid rgba(127,227,195,.5); border-radius: 999px;
         background: rgba(11,22,34,.55); color: #e8f4f8;
         padding: 8px 16px; font-size: 13px; cursor: pointer;
@@ -51,11 +51,9 @@
       var bar = document.querySelector("#bar");
       var pct = document.querySelector("#pct");
 
-      // 描画解像度の上限。スマホはDPR 2〜3でピクセル数が膨らむため抑えるが、
-      // PCの画質を損なわないよう、タッチ主体の端末にだけ厳しい上限をかける
-      var isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
-      var MAX_LONG_SIDE = isTouchDevice ? 1280 : 1920;
-      var MAX_DPR = isTouchDevice ? 1.5 : 2;
+      // 描画解像度の上限（スマホのDPR 2〜3でピクセル数が膨らむのを防ぐ）
+      var MAX_LONG_SIDE = 1280;
+      var MAX_DPR = 1.5;
       function fitCanvas() {
         var w = window.innerWidth, h = window.innerHeight;
         var dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);

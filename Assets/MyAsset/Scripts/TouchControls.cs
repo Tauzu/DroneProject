@@ -182,7 +182,8 @@ public class TouchControls : MonoBehaviour
         t.fontSize = fontSize;
         t.alignment = TextAnchor.MiddleCenter;
         t.color = Color.white;
-        t.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        var jpFont = Resources.Load<Font>("NotoSansJP-Regular");
+        t.font = jpFont != null ? jpFont : Resources.GetBuiltinResource<Font>("Arial.ttf");
         t.raycastTarget = false;
     }
 

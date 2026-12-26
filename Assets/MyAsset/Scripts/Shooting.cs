@@ -16,6 +16,9 @@ public class Shooting : MonoBehaviour
     const float chargeRate = 60f;   //1秒あたりのチャージ量
     float targetSpeed;
 
+    /// <summary>いま離したときの弾の速さ</summary>
+    public float ShotSpeed { get { return isSpecial ? targetSpeed * 2f : targetSpeed; } }
+
     [System.NonSerialized]  //publicだがインスペクター上には表示しない
     public bool isCharging;
     [System.NonSerialized]  //publicだがインスペクター上には表示しない

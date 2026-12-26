@@ -160,6 +160,54 @@ public class PlayerCamera : MonoBehaviour
         Vector3 direction = (isFPS)? relation : -relation;
         this.transform.rotation = Quaternion.LookRotation(direction);
 
+        UpdateAim();
+    }
+
+    // マウスで射撃している間は、カーソルの位置を狙う（スマホの射撃ボタンは従来どおり機体の正面）
+    void UpdateAim()
+    {
+        bool aiming = KeyInput.ShootHeld || KeyInput.ShootReleased;
+        if (aiming) shooting.direction = AimDirection();
+        shooting.freeDirection = !aiming && !isFPS;
+
+        // 照準の印は、PCではカーソルに重ねる
+        if (AimObj.activeSelf != (isFPS || aiming)) AimObj.SetActive(isFPS || aiming);
+        if (!AimObj.activeSelf) return;
+        var aimRect = (RectTransform)AimObj.transform;
+        if (VirtualInput.TouchMode)
+        {
+            aimRect.anchoredPosition = Vector2.zero;
+            return;
+        }
+        Canvas canvas = AimObj.GetComponentInParent<Canvas>();
+        Vector2 point;
+        if (RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)canvas.transform, Input.mousePosition,
+            canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera, out point))
+            aimRect.anchoredPosition = point;
+    }
+
+    static readonly RaycastHit[] aimHits = new RaycastHit[32];
+
+    // カーソルの先にある物に当たる向き。弾は重力で落ちるので、その分だけ上を向く
+    Vector3 AimDirection()
+    {
+        Ray ray = cam.ScreenPointToRay(Input.mousePosition);
+        int count = Physics.RaycastNonAlloc(ray, aimHits, 500f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        float nearest = float.MaxValue;
+        for (int i = 0; i < count; i++)
+            if (aimHits[i].distance < nearest && !aimHits[i].transform.IsChildOf(playerTf)) nearest = aimHits[i].distance;
+
+        bool found = nearest < float.MaxValue;
+        Vector3 toTarget = ray.GetPoint(found ? nearest : 300f) - playerTf.position;
+        Vector3 flat = new Vector3(toTarget.x, 0f, toTarget.z);
+        float x = flat.magnitude;
+        if (!found || x < 0.5f) return toTarget.normalized;
+
+        float g = -Physics.gravity.y;
+        float v2 = shooting.ShotSpeed * shooting.ShotSpeed;
+        float d = v2 * v2 - g * (g * x * x + 2f * toTarget.y * v2);
+        if (d < 0f) return toTarget.normalized;   //今の速さでは届かない
+        return (flat / x + Vector3.up * ((v2 - Mathf.Sqrt(d)) / (g * x))).normalized;
     }
 
 
@@ -177,14 +225,10 @@ public class PlayerCamera : MonoBehaviour
         {
             relation = - lastRelation.normalized;
             lastDistance = lastRelation.magnitude;//FPS切替時、切替前の距離を記憶しておく
-            shooting.freeDirection = false;
-            AimObj.SetActive(true);
         }
         else
         {
             relation = - lastDistance * lastRelation;
-            shooting.freeDirection = true;
-            AimObj.SetActive(false);
         }
         
         PCDN = new PolarCoordinates(relation);

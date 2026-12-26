@@ -20,7 +20,7 @@ public class Mission4 : Mission
 
         Show(VirtualInput.TouchMode ?
             "上空に敵出現！\n[視点]で視点切替。\n[射撃]で弾丸発射。" :
-            "上空に敵出現！\n[右クリック]で視点切替。\n[左クリック]長押しで射撃。");
+            "上空に敵出現！\n敵にマウスを合わせ、\n[左クリック]長押しで射撃。");
 
         firstEnemy = transform.Find("FirstEnemy").gameObject;
         firstEnemy.SetActive(true);

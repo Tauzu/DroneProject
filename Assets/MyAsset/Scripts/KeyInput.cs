@@ -5,7 +5,7 @@ using UnityEngine;
 ///   WASD: 移動（2回押して押し続けると加速）
 ///   Space / Shift: 上昇 / 下降（2回押しでホバリング開始 / 解除）
 ///   E: 磁場の切替（長押しでバリア）
-///   左ボタン: 長押しして離すと射撃　右ボタン: 視点切替　どちらもドラッグでカメラ　ホイール: ズーム
+///   左ボタン: 長押しして離すと、マウスの位置へ射撃　右ボタン: 視点切替、ドラッグでカメラ　ホイール: ズーム
 /// Ctrlは使わない（前進のWと同時に押すと、ブラウザのタブが閉じてしまう）。
 /// 以前のキーのうち重ならないもの（C・Q・X・Enter・矢印）も、そのまま使える。
 /// </summary>
@@ -138,7 +138,7 @@ public class KeyInput : MonoBehaviour
         }
 
         Vector3 mouse = Input.mousePosition;
-        if (Input.GetMouseButtonDown(0)) { leftDown = true; lastMouse = mouse; }
+        if (Input.GetMouseButtonDown(0)) leftDown = true;
         if (Input.GetMouseButtonDown(1))
         {
             rightDown = true;
@@ -147,7 +147,7 @@ public class KeyInput : MonoBehaviour
             lastMouse = mouse;
         }
 
-        if (leftDown || rightDown)
+        if (rightDown)
         {
             CameraDrag = (Vector2)(mouse - lastMouse) * (100f / Mathf.Max(1, Screen.height));
             rightMoved += CameraDrag.magnitude;

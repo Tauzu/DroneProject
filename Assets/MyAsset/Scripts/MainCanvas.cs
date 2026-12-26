@@ -17,7 +17,7 @@ public class MainCanvas : MonoBehaviour
         if (!VirtualInput.TouchMode)
         {
             howToUI.GetComponentInChildren<Text>(true).text = UiTheme.HighlightKeys(
-                "[WASD]:移動\n   2回押して長押し:加速\n[Space]:上昇\n   2回押し:ホバリング\n[Shift]:下降\n   2回押し:ホバリング終了\n[E]:磁場発生\n   長押し:周囲破壊(※使用中制御不能)\n\n[左クリック]長押しして離す:射撃\n[右クリック]:視点切替\nドラッグ:カメラ操作\nホイール:ズーム");
+                "[WASD]:移動\n   2回押して長押し:加速\n[Space]:上昇\n   2回押し:ホバリング\n[Shift]:下降\n   2回押し:ホバリング終了\n[E]:磁場発生\n   長押し:周囲破壊(※使用中制御不能)\n[左クリック]長押しして離す:射撃\n   マウスの位置に発射\n[右クリック]:視点切替\n   ドラッグ:カメラ操作\nホイール:ズーム");
             mainUI.transform.Find("HowToKey").GetComponent<Text>().text = "[H]:操作説明";
             return;
         }

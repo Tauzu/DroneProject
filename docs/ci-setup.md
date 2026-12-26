@@ -1,6 +1,6 @@
 # GitHub Actions で WebGL 自動ビルドする手順
 
-`master` への push（Assets / Packages / ProjectSettings の変更時）と、手動実行（Actions タブ → WebGL Build → Run workflow）で、Unity 2020.3.14f1 の WebGL ビルドが走り、`Drothy-WebGL.zip`（index.html がルートにある、itch.io / unityroom にそのまま上げられる形）が Artifacts に出ます。
+`master` への push（Assets / Packages / ProjectSettings の変更時）と、手動実行（Actions タブ → WebGL Build → Run workflow）で、Unity 2020.3.14f1 の WebGL ビルドが走り、`Drothy-WebGL.zip`（index.html がルートにある、itch.io にそのまま上げられる形。unityroom 向けは5を参照）が Artifacts に出ます。
 
 初回だけ、Unity ライセンスを GitHub Secrets に登録する必要があります。未登録の間はワークフローが自動でスキップされます。
 

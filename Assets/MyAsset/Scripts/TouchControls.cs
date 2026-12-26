@@ -34,14 +34,36 @@ public class TouchControls : MonoBehaviour
     {
         if (!shown)
         {
-            if (Input.touchCount > 0)
+            // タイトル画面ではタッチUIを出さない（スタートボタンのタップを邪魔しないため）
+            bool started = FindObjectOfType<FirstActivate>() == null;
+            if (started && Input.touchCount > 0)
             {
                 shown = true;
                 root.SetActive(true);
             }
+            else if (!started)
+            {
+                TryTapToStart();
+            }
             return;
         }
         HandleTouches();
+    }
+
+    // スタートボタンが表示されている間、画面タップで開始できるようにする
+    // （端末によってはuGUIボタンのタッチ判定が効かない場合があるため）
+    void TryTapToStart()
+    {
+        for (int i = 0; i < Input.touchCount; i++)
+        {
+            if (Input.GetTouch(i).phase != TouchPhase.Ended) continue;
+            var buttonGo = GameObject.Find("TitleCanvas/StartButton");
+            if (buttonGo != null && buttonGo.activeInHierarchy)
+            {
+                var button = buttonGo.GetComponent<Button>();
+                if (button != null) button.onClick.Invoke();
+            }
+        }
     }
 
     // スティックとカメラドラッグは生タッチで処理する（ボタンはuGUIのイベント）

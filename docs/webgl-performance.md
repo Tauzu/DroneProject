@@ -74,6 +74,7 @@ Actions の Run 51918620729(`touch-buttons-fix`)のビルドログにある Buil
 | タッチしていない間は全検索をしない(効果は未計測) | `TouchControls.cs` |
 | UI の文字更新を削減 | `ScoreUI.cs`、`StatusText.cs` |
 | ドローンの顔文字を、加速状態が変わったときだけ書き換える(効果は未計測) | `Drone.cs` |
+| 建物・木など393個に付くスクリプトの空の `Update` を削除(効果は未計測) | `DestroyScatter.cs`、`DestroyEnemy.cs`、`GetCoin.cs` |
 | 30 FPS 未満でも15秒で開始可能(画質は最低になり、影も消える) | `FirstActivate.cs` |
 | BGM のストリーミングと品質50%、テクスチャ1024 | インポート設定 |
 | Gzip 圧縮と Decompression Fallback | Player Settings(WebGL) |

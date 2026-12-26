@@ -65,7 +65,7 @@ public class BallSimulator : MonoBehaviour {
         // lineRenderer.startWidth = speed * 0.01f;
         // lineRenderer.endWidth = speed*speed * 0.0001f;
 
-        timer = 10f;
+        timer = 1f;
 
     }
 }

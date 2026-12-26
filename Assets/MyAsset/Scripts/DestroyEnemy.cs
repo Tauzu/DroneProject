@@ -15,12 +15,6 @@ public class DestroyEnemy : DestroyScatter
 
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     void OnCollisionEnter(Collision other)//  他のオブジェクトに触れた時の処理
     {
         foreach(string tag in destroyTag)

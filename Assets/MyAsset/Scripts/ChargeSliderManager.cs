@@ -10,8 +10,7 @@ public class ChargeSliderManager : MonoBehaviour
     Shooting shootingScript;
 
     public GameObject chargeSlider;
-    Image backgroundImg;
-    Color defaultColor;
+    Image fill;
     Slider slider;
 
     // Start is called before the first frame update
@@ -19,9 +18,8 @@ public class ChargeSliderManager : MonoBehaviour
     {
         shootingScript = GameObject.Find("PlayerDrone").GetComponent<Shooting>();
         slider = chargeSlider.GetComponent<Slider>();
-
-        backgroundImg = chargeSlider.transform.Find("Background").gameObject.GetComponent<Image>();
-        defaultColor = backgroundImg.color;
+        fill = slider.fillRect.GetComponent<Image>();
+        UiTheme.StyleCharge(slider);
     }
 
     // Update is called once per frame
@@ -30,6 +28,6 @@ public class ChargeSliderManager : MonoBehaviour
         chargeSlider.SetActive(shootingScript.isCharging);
         slider.value = shootingScript.gradLocation;
 
-        backgroundImg.color = (shootingScript.isSpecial) ? Color.magenta : defaultColor;
+        fill.color = UiTheme.ChargeColor(shootingScript.gradLocation, shootingScript.isSpecial);
     }
 }

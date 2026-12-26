@@ -47,6 +47,7 @@ public class DragonBehavior : MonoBehaviour
 
         HPSlider.SetActive(true);
         slider = HPSlider.GetComponent<Slider>();
+        UiTheme.StyleBossHp(slider);
 
         dragonRend = this.transform.Find("DragonSoulEater").GetComponent<SkinnedMeshRenderer>();
         defaultColor = dragonRend.material.color;

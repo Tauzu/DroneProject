@@ -30,7 +30,7 @@ public class Mission5 : Mission
     {
         base.Start();
 
-        message.text = "ドラゴン襲来！\nどうにかして倒そう！";
+        Show("ドラゴン襲来！\nどうにかして倒そう！");
 
         playerTf = GameObject.Find("PlayerDrone").transform;
 

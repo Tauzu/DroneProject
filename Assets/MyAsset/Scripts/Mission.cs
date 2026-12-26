@@ -48,6 +48,14 @@ public abstract class Mission : MonoBehaviour
     }
 
     /// <summary>
+    /// 指示文を出す。[ ]で囲んだ操作の名前は色で目立たせる。
+    /// </summary>
+    protected void Show(string text)
+    {
+        message.text = UiTheme.HighlightKeys(text);
+    }
+
+    /// <summary>
     /// クミッション達成フラグをチェックし、フラグが立っていればクリア時演出を行う。
     /// クリア時演出が完了すれば、ミッション終了メソッドを呼び出す。。
     /// </summary>

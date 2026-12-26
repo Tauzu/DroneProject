@@ -18,9 +18,9 @@ public class Mission4 : Mission
     {
         base.Start();
 
-        message.text = VirtualInput.TouchMode ?
+        Show(VirtualInput.TouchMode ?
             "上空に敵出現！\n[視点]で視点切替。\n[射撃]で弾丸発射。" :
-            "上空に敵出現！\n[右クリック]で視点切替。\n[左クリック]長押しで射撃。";
+            "上空に敵出現！\n[右クリック]で視点切替。\n[左クリック]長押しで射撃。");
 
         firstEnemy = transform.Find("FirstEnemy").gameObject;
         firstEnemy.SetActive(true);
@@ -40,7 +40,7 @@ public class Mission4 : Mission
         if (firstEnemy == null && phase == 1)
         {
             enemyShip.SetActive(true);
-            message.text = "敵発生装置出現！\n発見し破壊せよ！\n敵も駆逐せよ！";
+            Show("敵発生装置出現！\n発見し破壊せよ！\n敵も駆逐せよ！");
             phase = 2;
 
         }

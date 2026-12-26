@@ -6,6 +6,7 @@ using UnityEngine.UI; // <--忘れがち
 public class WarningUI : MonoBehaviour
 {
     Text warningText;
+    Image panel;
     public ScoreManager scoreManager;
     int[] numBuilding = new int[2];
     float timeCounter;
@@ -14,6 +15,9 @@ public class WarningUI : MonoBehaviour
     void Start()
     {
         warningText = GetComponent<Text>();
+        panel = UiTheme.StyleWarning(warningText);
+        warningText.text = "";
+        panel.enabled = false;
         numBuilding[1] = scoreManager.numBuilding;
         numBuilding[0] = numBuilding[1];
     }
@@ -26,10 +30,18 @@ public class WarningUI : MonoBehaviour
         {
             warningText.text = "建物が破壊された！\n残り：" + numBuilding[1].ToString();
             timeCounter = 5f;
+            panel.enabled = true;
         }
 
-        if (timeCounter <= 0f) warningText.text = "";
-        timeCounter -= Time.deltaTime;
+        if (panel.enabled)
+        {
+            timeCounter -= Time.deltaTime;
+            if (timeCounter <= 0f)
+            {
+                warningText.text = "";
+                panel.enabled = false;
+            }
+        }
 
         numBuilding[0] = numBuilding[1];
 

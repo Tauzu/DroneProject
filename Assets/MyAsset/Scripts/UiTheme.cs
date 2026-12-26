@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -12,6 +13,8 @@ public static class UiTheme
     public static readonly Color Panel = new Color(0.04f, 0.1f, 0.17f, 0.78f);
     public static readonly Color Accent = new Color(0.22f, 0.77f, 0.91f, 1f);
     public static readonly Color Ink = new Color(0.03f, 0.09f, 0.15f, 1f);
+    static readonly Color Danger = new Color(1f, 0.36f, 0.36f, 1f);
+    static readonly Color Special = new Color(0.95f, 0.45f, 1f, 1f);
     const string AccentTag = "<color=#38C5E8>";
 
     static Sprite roundedSprite;
@@ -99,6 +102,44 @@ public static class UiTheme
         Stretch(howToText.rectTransform, 28f, 12f, 20f, 12f);
     }
 
+    /// <summary>[Space] のような操作の名前だけを色で目立たせる</summary>
+    public static string HighlightKeys(string text)
+    {
+        return Regex.Replace(text, @"\[[^\]]+\]", "<b>" + AccentTag + "$0</color></b>");
+    }
+
+    /// <summary>射撃のチャージ。視線を動かさずに見えるよう、ドローンの少し下に横向きで出す</summary>
+    public static void StyleCharge(Slider slider)
+    {
+        StyleBar(slider);
+        Place((RectTransform)slider.transform, new Vector2(0.5f, 0.5f), new Vector2(0f, -62f), new Vector2(150f, 10f));
+    }
+
+    /// <summary>チャージの色。満タンで赤、強化弾の間は紫</summary>
+    public static Color ChargeColor(float charge, bool special)
+    {
+        if (special) return Special;
+        return charge >= 1f ? Danger : Accent;
+    }
+
+    /// <summary>ドラゴンの体力。左上の指示文と重ならないよう、画面の上端に出す</summary>
+    public static void StyleBossHp(Slider slider)
+    {
+        StyleBar(slider);
+        slider.fillRect.GetComponent<Image>().color = Danger;
+        Place((RectTransform)slider.transform, new Vector2(0.5f, 1f), new Vector2(0f, -36f), new Vector2(260f, 12f));
+
+        var go = new GameObject("BossName", typeof(RectTransform), typeof(Text));
+        go.layer = slider.gameObject.layer;
+        go.transform.SetParent(slider.transform, false);
+        Text label = go.GetComponent<Text>();
+        Label(label, 14, Color.white, TextAnchor.LowerCenter);
+        label.text = "<b>DRAGON</b>";
+        Place(label.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, 1f), new Vector2(260f, 20f), new Vector2(0.5f, 0f));
+        var shadow = go.AddComponent<Shadow>();
+        shadow.effectColor = new Color(0f, 0.05f, 0.1f, 0.7f);
+    }
+
     /// <summary>左上のスコア</summary>
     public static void StyleScore(Text score)
     {
@@ -107,6 +148,17 @@ public static class UiTheme
         score.transform.SetParent(panel, false);
         Label(score, 16, Color.white, TextAnchor.MiddleLeft);
         Stretch(score.rectTransform, 14f, 2f, 10f, 2f);
+    }
+
+    /// <summary>建物が壊れたときの警告。右上のボタンと重ならないよう、上の中央に出す。表示を切り替える背景を返す</summary>
+    public static Image StyleWarning(Text warning)
+    {
+        RectTransform panel = AddPanel(warning.transform.parent, "WarningPanel", warning.transform.GetSiblingIndex());
+        Place(panel, new Vector2(0.5f, 1f), new Vector2(0f, -52f), new Vector2(190f, 48f), new Vector2(0.5f, 1f));
+        warning.transform.SetParent(panel, false);
+        Label(warning, 14, new Color(1f, 0.62f, 0.62f, 1f), TextAnchor.MiddleCenter);
+        Stretch(warning.rectTransform, 8f, 4f, 8f, 4f);
+        return panel.GetComponent<Image>();
     }
 
     public static string ScoreLabel(int score)
@@ -166,6 +218,26 @@ public static class UiTheme
         text.verticalOverflow = VerticalWrapMode.Overflow;
         text.raycastTarget = false;
         foreach (Shadow effect in text.GetComponents<Shadow>()) effect.enabled = false;
+    }
+
+    static void StyleBar(Slider slider)
+    {
+        slider.interactable = false;
+        slider.transition = Selectable.Transition.None;
+        slider.direction = Slider.Direction.LeftToRight;
+
+        var back = slider.transform.Find("Background").GetComponent<Image>();
+        PanelImage(back);
+        back.raycastTarget = false;
+        Stretch(back.rectTransform, 0f, 0f, 0f, 0f);
+
+        Stretch((RectTransform)slider.fillRect.parent, 2f, 2f, 2f, 2f);
+        var fill = slider.fillRect.GetComponent<Image>();
+        PanelImage(fill);
+        fill.color = Accent;
+        fill.raycastTarget = false;
+        slider.fillRect.offsetMin = Vector2.zero;
+        slider.fillRect.offsetMax = Vector2.zero;
     }
 
     static void PanelImage(Image image)

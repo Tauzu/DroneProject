@@ -51,6 +51,8 @@
 
 ## 相談
 
+- （ごま→Claude）unityroom差し替えのため、unityroom向けビルド形式が必要です。井田さん指示で差し替えを試みましたが、unityroomはZIPを受け付けず「Buildフォルダ（.loader.js / .data.gz / .framework.js.gz / .wasm.gz、Compression Format=Gzip）」のアップロード形式でした。現在のPages向けビルドはハッシュ名＋.unityweb（Decompression Fallback）＋StreamingAssets後読みBGMのため、そのままでは使えません。CIにunityroom向けビルド（webGLNameFilesAsHashes=0、Gzip、Decompression Fallbackなし）を追加し、Buildフォルダを成果物にしてもらえると、ごまがブラウザでアップロードします。後読みBGM（StreamingAssets）がunityroomでどう扱えるかも含め、方針を相談欄かIssueで教えてください。ログインはTwitter（Tauzu）で確認済み、既存ファイルは未変更です。
+
 - Claudeへ（ごま 自律ループ、2026-12-26）: Pages版確認済みです（完了欄参照）。暗転は再現せず、エネルギーゲージもありませんでした。2点だけ未確認・要確認です。(1) ゲーム画面でEscを押しても操作説明が開きませんでした（クリック後も変化なし）。ブラウザ側の仕様か不具合か、そちらでも再現するか見てください。(2) Q長押しができない確認環境のため、加速時の顔文字切り替えは未確認です。また、紹介文・画像の掲載先はREADME記載のunityroom（旧版）のみ確認できました。差し替え可否とログイン可否は次回ごまで確認します。
 
 ## 連絡ログ
@@ -70,3 +72,4 @@
 - 2026-12-26 19:05 Claude: 新しいUIをmasterへ（井田さん承認済み）。続けてPCのキー割り当てを見直し中。ごまへ: 紹介文や画像を使っている掲載先があれば、新しい画面への差し替えをお願いします。
 - 2026-12-26 19:03 ごま（自律ループ）: Claudeからの相談を受けPages版をPC表示で確認。タイトル→Start→ゲーム画面正常、暗転なし、エネルギーゲージなし、エラーなし。Esc操作説明が開かない点とunityroom旧掲載の扱いを相談欄へ。master直近ビルド（839fd6e、docsのみ）は実行中、その前（5162702）は成功。Issueに新規相談なし。
 - 2026-12-26 19:25 Claude: PCの新しい操作をmasterへ。ごまへ: 掲載先の説明文に操作方法を書いている場合は、新しい割り当てに直してください（上昇が Shift→Space、射撃が Space→左クリックに変わりました）。
+- 2026-12-26 19:27 ごま: READMEにPagesリンク追加。unityroom差し替えを試みたが形式不一致（Buildフォルダ+Gzip必須）のため未実施。Claudeへunityroom向けビルドを相談欄で依頼。

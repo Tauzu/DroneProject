@@ -34,7 +34,7 @@ public class TouchControls : MonoBehaviour
     enum LookMode { Pending, Drag, Charge }
     LookMode lookMode;
     Vector2 touchStartPos;
-    float touchStartTime;
+    float touchTime;        // 触れてからの時間。処理落ちの1フレームで一気に進まないよう、1フレーム0.05秒までで数える
     Vector2 stickStartPos;
     float stickStartTime;
     bool stickMayTap;
@@ -174,7 +174,7 @@ public class TouchControls : MonoBehaviour
         if (Vector2.Distance(position, touchStartPos) <= DragThreshold()) return;
         if (lookMode == LookMode.Charge)
         {
-            if (Time.unscaledTime - touchStartTime > DragGraceTime) return;
+            if (touchTime > DragGraceTime) return;
             VirtualInput.Shoot = false;
             VirtualInput.PressShootCanceled();
         }
@@ -263,7 +263,7 @@ public class TouchControls : MonoBehaviour
                     cameraTouchId = t.fingerId;
                     cameraLastPos = t.position;
                     touchStartPos = t.position;
-                    touchStartTime = Time.unscaledTime;
+                    touchTime = 0f;
                     lookMode = LookMode.Pending;
                 }
             }
@@ -283,8 +283,9 @@ public class TouchControls : MonoBehaviour
                 {
                     Vector2 delta = t.position - cameraLastPos;
                     cameraLastPos = t.position;
+                    touchTime += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
                     TurnToDragIfMoved(t.position);
-                    if (lookMode == LookMode.Pending && Time.unscaledTime - touchStartTime > TapTime) lookMode = LookMode.Charge;
+                    if (lookMode == LookMode.Pending && touchTime > TapTime) lookMode = LookMode.Charge;
                     if (lookMode == LookMode.Drag)
                     {
                         VirtualInput.CameraX = delta.x;

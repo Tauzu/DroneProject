@@ -9,6 +9,7 @@
 |---|---|---|---|
 | E4の一部 プロペラの回転残像（半透明の円盤） | Claude（自律ループ） | `propeller-blur` | 実装済み・見た目の確認待ち（相談欄）。070a443、`Drone.cs`、新規 `PropellerBlur.cs`。ブランチのビルド成功（Run 51947956377）。表示・FPSは未確認 |
 | E4の一部 加速時のスピード感（視野角の変化）、E2 色味の試作 | Claude | `speed-feel` | `PlayerCamera.cs`、`town.unity`。見た目が変わるため、比較画像を井田さんに見せてから公開 |
+| プロペラ音の圧縮品質を下げて初回転送を減らす（100%→50%、BGMと同じ値） | Claude（自律ループ） | `propeller-sound-size` | 着手。`Assets/MyAsset/Sounds/` のプロペラ音の `.meta` だけを変更する |
 
 ## 完了
 

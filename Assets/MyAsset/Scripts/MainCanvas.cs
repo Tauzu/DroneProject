@@ -18,6 +18,7 @@ public class MainCanvas : MonoBehaviour
         {
             howToUI.GetComponentInChildren<Text>(true).text =
                 "[WASD]:移動\n   2回押して長押し:加速\n[Space]:上昇\n   2回押し:ホバリング\n[Shift]:下降\n   2回押し:ホバリング終了\n[E]:磁場発生\n   長押し:周囲破壊(※使用中制御不能)\n\n[左クリック]長押しして離す:射撃\n[右クリック]:視点切替\nドラッグ:カメラ操作\nホイール:ズーム";
+            mainUI.transform.Find("HowToKey").GetComponent<Text>().text = "[H]:操作説明";
             return;
         }
 
@@ -31,7 +32,9 @@ public class MainCanvas : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        bool howTo = Input.GetKey(KeyCode.Escape) || VirtualInput.HowTo;
+        // 全画面ではEscがブラウザに使われる（全画面の終了）ため、Hでも開閉できる
+        if (Input.GetKeyDown(KeyCode.H) || Input.GetKeyDown(KeyCode.Escape)) VirtualInput.HowTo = !VirtualInput.HowTo;
+        bool howTo = VirtualInput.HowTo;
         // 表示だけを消す。オブジェクトごと無効にすると、説明を開いたまま次のミッションに進んだとき、
         // ミッション側が指示文の欄を見つけられず止まる
         mainCanvas.enabled = !howTo;

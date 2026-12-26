@@ -12,7 +12,7 @@ using UnityEngine;
 [DefaultExecutionOrder(-90)]
 public class KeyInput : MonoBehaviour
 {
-    const float DoubleTapTime = 0.3f;
+    const float DoubleTapTime = 0.4f;
     const float HoldTime = 0.25f;
 
     public static float Forward { get; private set; }
@@ -36,6 +36,7 @@ public class KeyInput : MonoBehaviour
     static readonly KeyCode[] moveKeys = { KeyCode.W, KeyCode.A, KeyCode.S, KeyCode.D };
     readonly float[] moveTapTime = { -1f, -1f, -1f, -1f };
     int boostKey = -1;
+    static float clock;     // 2回押しと長押しの判定用。処理が一瞬止まっても、その間は少ししか進めない
     float spaceTapTime = -1f;
     float shiftTapTime = -1f;
     float actionDownTime = -1f;
@@ -58,6 +59,7 @@ public class KeyInput : MonoBehaviour
 
     void Update()
     {
+        clock += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
         ShootReleased = HoverOn = HoverOff = HoverToggled = MagnetPressed = ViewPressed = false;
         CameraDrag = Vector2.zero;
         Zoom = 0f;
@@ -85,8 +87,8 @@ public class KeyInput : MonoBehaviour
     static bool DoubleTap(bool down, ref float lastTime)
     {
         if (!down) return false;
-        bool result = lastTime >= 0f && Time.unscaledTime - lastTime < DoubleTapTime;
-        lastTime = result ? -1f : Time.unscaledTime;
+        bool result = lastTime >= 0f && clock - lastTime < DoubleTapTime;
+        lastTime = result ? -1f : clock;
         return result;
     }
 
@@ -114,9 +116,9 @@ public class KeyInput : MonoBehaviour
 
     void UpdateAction()
     {
-        if (Input.GetKeyDown(KeyCode.E)) actionDownTime = Time.unscaledTime;
+        if (Input.GetKeyDown(KeyCode.E)) actionDownTime = clock;
         bool held = actionDownTime >= 0f && Input.GetKey(KeyCode.E);
-        bool longPress = actionDownTime >= 0f && Time.unscaledTime - actionDownTime >= HoldTime;
+        bool longPress = actionDownTime >= 0f && clock - actionDownTime >= HoldTime;
         if (actionDownTime >= 0f && !held)
         {
             if (!longPress) MagnetPressed = true;

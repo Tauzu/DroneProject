@@ -41,8 +41,10 @@ public class DestroyEnemy : DestroyScatter
 
     void PopupScore()
     {
-        Vector3 camPosition = Camera.main.transform.position;
-        Vector3 direction = this.transform.position - camPosition;
+        // クリア演出中はメインカメラが無効でnullになるため、機体の位置からの距離で得点を決める
+        Camera mainCamera = Camera.main;
+        Transform viewTf = (mainCamera != null) ? mainCamera.transform : GameObject.Find("PlayerDrone").transform;
+        Vector3 direction = this.transform.position - viewTf.position;
         float distance = direction.magnitude;
         int score = (int)(distance * distance / 1000f) * 100;
         score = Mathf.Clamp(score, 100, score);

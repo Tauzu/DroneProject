@@ -32,8 +32,6 @@ public class TouchControls : MonoBehaviour
     readonly List<TouchButton> buttons = new List<TouchButton>();
     FirstActivate title;
     float gameOverTime;
-    GameObject retryButton;
-    float outOfFuelTime;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Boot()
@@ -59,10 +57,7 @@ public class TouchControls : MonoBehaviour
         ReleaseAll();
         VirtualInput.HowTo = false;
         VirtualInput.GameOver = false;
-        VirtualInput.OutOfFuel = false;
         gameOverTime = 0f;
-        outOfFuelTime = 0f;
-        retryButton.SetActive(false);
         title = FindObjectOfType<FirstActivate>();
     }
 
@@ -78,11 +73,6 @@ public class TouchControls : MonoBehaviour
             ReleaseAll();
             root.SetActive(playing);
         }
-
-        // 燃料切れで動けなくなったら、やり直すボタンを出す（PCはF5でやり直せる）。燃料が戻れば消す
-        outOfFuelTime = playing && VirtualInput.OutOfFuel ? outOfFuelTime + Time.deltaTime : 0f;
-        bool showRetry = outOfFuelTime > 1.5f;
-        if (retryButton.activeSelf != showRetry) retryButton.SetActive(showRetry);
 
         if (playing) HandleTouches();
         else if (title != null) TapButtonObject("TitleCanvas/StartButton", false);
@@ -158,7 +148,7 @@ public class TouchControls : MonoBehaviour
     TouchButton FindButton(Vector2 position)
     {
         foreach (var b in buttons)
-            if (b.touchId < 0 && b.rect.gameObject.activeSelf && RectTransformUtility.RectangleContainsScreenPoint(b.rect, position, null)) return b;
+            if (b.touchId < 0 && RectTransformUtility.RectangleContainsScreenPoint(b.rect, position, null)) return b;
         return null;
     }
 
@@ -358,9 +348,5 @@ public class TouchControls : MonoBehaviour
         TapButton("View", "視点", new Vector2(-90f, 530f), 80f, delegate { VirtualInput.PressView(); });
         // 右上の全画面ボタン（テンプレート側）の左隣
         AddButton("HowTo", "説明", new Vector2(1f, 1f), new Vector2(-230f, -50f), 76f, null, delegate { VirtualInput.HowTo = !VirtualInput.HowTo; });
-        // 燃料切れのときだけ画面中央に出す
-        AddButton("Retry", "エネルギー切れ\nやり直す", new Vector2(0.5f, 0.5f), new Vector2(0f, -140f), 170f, null,
-            delegate { SceneManager.LoadScene(SceneManager.GetActiveScene().name); });
-        retryButton = buttons[buttons.Count - 1].rect.gameObject;
     }
 }

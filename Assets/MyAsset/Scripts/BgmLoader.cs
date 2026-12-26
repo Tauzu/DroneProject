@@ -93,6 +93,14 @@ public class BgmLoader : MonoBehaviour
 #else
     IEnumerator Load(string name)
     {
+        // unityroom向けのビルドでは、曲が本体に入っている
+        var embedded = Resources.Load<AudioClip>(Folder + "/" + name);
+        if (embedded != null)
+        {
+            clips[name] = embedded;
+            yield break;
+        }
+
         string url = Application.streamingAssetsPath + "/" + Folder + "/" + name.ToLowerInvariant();
         if (!url.Contains("://")) url = new System.Uri(url).AbsoluteUri;
 

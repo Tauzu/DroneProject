@@ -2,6 +2,11 @@ name: WebGL Build
 
 on:
   workflow_dispatch:
+    inputs:
+      unityroom:
+        description: "unityroom向けに作る（Pagesには公開しない）"
+        type: boolean
+        default: false
   push:
     branches: [master]
     paths:
@@ -11,7 +16,7 @@ on:
       - ".github/workflows/webgl-build.yml"
 
 concurrency:
-  group: webgl-build-${{ github.ref }}
+  group: webgl-build-${{ github.ref }}-${{ inputs.unityroom && 'unityroom' || 'pages' }}
   cancel-in-progress: true
 
 jobs:
@@ -61,11 +66,20 @@ jobs:
           unityVersion: 2020.3.14f1
           buildName: Drothy
           # BGMの別ファイルを作ってから本体をビルドする
-          buildMethod: BgmBundleBuilder.BuildFromCommandLine
+          buildMethod: ${{ inputs.unityroom && 'BgmBundleBuilder.BuildForUnityroom' || 'BgmBundleBuilder.BuildFromCommandLine' }}
 
-      - name: Zip build for itch.io / unityroom
+      - name: Upload unityroom Build folder
+        if: steps.secrets.outputs.ready == 'true' && inputs.unityroom
+        uses: actions/upload-artifact@v4
+        with:
+          name: Drothy-unityroom
+          path: build/WebGL/Drothy/Build
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Zip build for itch.io
         id: package
-        if: steps.secrets.outputs.ready == 'true'
+        if: steps.secrets.outputs.ready == 'true' && !inputs.unityroom
         run: |
           INDEX_DIR="$(dirname "$(find build -name index.html | head -n 1)")"
           echo "Build output: $INDEX_DIR"
@@ -75,7 +89,7 @@ jobs:
           ls -lh Drothy-WebGL.zip
 
       - name: Upload build artifact
-        if: steps.secrets.outputs.ready == 'true'
+        if: steps.secrets.outputs.ready == 'true' && !inputs.unityroom
         uses: actions/upload-artifact@v4
         with:
           name: Drothy-WebGL
@@ -83,7 +97,7 @@ jobs:
           retention-days: 30
 
       - name: Upload GitHub Pages artifact
-        if: steps.secrets.outputs.ready == 'true' && github.ref == 'refs/heads/master'
+        if: steps.secrets.outputs.ready == 'true' && !inputs.unityroom && github.ref == 'refs/heads/master'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ steps.package.outputs.dir }}
@@ -91,7 +105,7 @@ jobs:
   deploy-pages:
     name: Deploy to GitHub Pages
     needs: build-webgl
-    if: needs.build-webgl.outputs.ready == 'true' && github.ref == 'refs/heads/master'
+    if: needs.build-webgl.outputs.ready == 'true' && !inputs.unityroom && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
       pages: write

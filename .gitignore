@@ -70,3 +70,5 @@ crashlytics-build.properties
 # ビルド時に BgmBundleBuilder が作るBGM
 /[Aa]ssets/StreamingAssets/bgm/
 /[Aa]ssets/StreamingAssets/bgm.meta
+/[Aa]ssets/MyAsset/Resources/bgm/
+/[Aa]ssets/MyAsset/Resources/bgm.meta

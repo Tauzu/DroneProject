@@ -15,6 +15,9 @@ public class BgmBundleBuilder : IPreprocessBuildWithReport
 {
     const string OutputDir = "Assets/StreamingAssets/" + BgmLoader.Folder;
     const string WorkDir = "Library/BgmBundles";
+    const string EmbedDir = "Assets/MyAsset/Resources/" + BgmLoader.Folder;
+
+    static bool embedBgm;
 
     public int callbackOrder { get { return 0; } }
 
@@ -36,6 +39,21 @@ public class BgmBundleBuilder : IPreprocessBuildWithReport
     // GitHub Actions から作るとき（webgl-build.yml の buildMethod）
     public static void BuildFromCommandLine()
     {
+        Build();
+    }
+
+    // unityroom向け。Buildフォルダの4ファイルしか置けないので、曲も本体に入れる
+    public static void BuildForUnityroom()
+    {
+        embedBgm = true;
+        PlayerSettings.WebGL.nameFilesAsHashes = false;
+        PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
+        PlayerSettings.WebGL.decompressionFallback = false;
+        Build();
+    }
+
+    static void Build()
+    {
         int exitCode = 1;
         try
         {
@@ -43,7 +61,8 @@ public class BgmBundleBuilder : IPreprocessBuildWithReport
             if (!string.IsNullOrEmpty(version) && version != "none") PlayerSettings.bundleVersion = version;
 
             BuildTarget target = EditorUserBuildSettings.activeBuildTarget;
-            CreateBundles(target);
+            if (embedBgm) CopyIntoResources();
+            else CreateBundles(target);
             BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
                 scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray(),
@@ -62,9 +81,19 @@ public class BgmBundleBuilder : IPreprocessBuildWithReport
     // 上の2つ以外の方法で作ると曲が入らないので、気づけるように止める
     public void OnPreprocessBuild(BuildReport report)
     {
+        if (embedBgm) return;
         foreach (string name in BgmLoader.Names)
             if (!File.Exists(OutputDir + "/" + name.ToLowerInvariant()))
                 throw new BuildFailedException("BGMのファイルがありません: " + name + "（BgmBundleBuilder を参照）");
+    }
+
+    static void CopyIntoResources()
+    {
+        Directory.CreateDirectory(EmbedDir);
+        AssetDatabase.Refresh();
+        foreach (string name in BgmLoader.Names)
+            if (!AssetDatabase.CopyAsset(BgmLoader.SoundsPath + name + ".mp3", EmbedDir + "/" + name + ".mp3"))
+                throw new BuildFailedException("BGMを本体に入れられませんでした: " + name);
     }
 
     static void CreateBundles(BuildTarget target)
@@ -92,6 +121,8 @@ public class BgmBundleBuilder : IPreprocessBuildWithReport
     {
         FileUtil.DeleteFileOrDirectory(OutputDir);
         FileUtil.DeleteFileOrDirectory(OutputDir + ".meta");
+        FileUtil.DeleteFileOrDirectory(EmbedDir);
+        FileUtil.DeleteFileOrDirectory(EmbedDir + ".meta");
         AssetDatabase.Refresh();
     }
 

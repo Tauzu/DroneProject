@@ -19,11 +19,7 @@ public class DestroyScatter : MonoBehaviour
         
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    // 建物や木など約400個に付くため、空のUpdateは置かない（空でも毎フレーム呼ばれる）
 
     void OnCollisionEnter(Collision other)//  他のオブジェクトに触れた時の処理
     {

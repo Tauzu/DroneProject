@@ -29,6 +29,7 @@ public class CompleteEffect : MonoBehaviour
         mainCameraObj = Camera.main.gameObject;
 
         clearText = this.transform.Find("SubCamCanvas/ClearText").GetComponent<Text>();
+        UiTheme.StyleClear(clearText);
     }
 
     // Update is called once per frame
@@ -130,11 +131,9 @@ public class CompleteEffect : MonoBehaviour
 
     IEnumerator ClearMessage()
     {
-        string message = "Mission CLEAR!";
-
-        for (int i = 0; i < message.Length; i++)
+        for (int i = 0; i <= UiTheme.ClearLength; i++)
         {
-            clearText.text = "<i>" + message.Substring(0, i) + "</i>";
+            clearText.text = UiTheme.ClearLabel(i);
             yield return new WaitForSeconds(0.05f);                    //待機
         }
 

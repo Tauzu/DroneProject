@@ -33,8 +33,13 @@ public class ScoreManager : MonoBehaviour
         numBuilding = GameObject.FindGameObjectsWithTag("Building").Length;
         if (numBuilding == 0)
         {
-            gameOverObj.SetActive(true);
-            Destroy(this);
+            ShowGameOver();
         }
+    }
+
+    public void ShowGameOver()
+    {
+        gameOverObj.SetActive(true);
+        Destroy(this);
     }
 }

@@ -32,8 +32,8 @@ public class StatusText : MonoBehaviour
 
         height = gameOB.transform.position.y;
         speed = 3.6f * rbody.velocity.magnitude;
-        statusText.text = height.ToString("0.0") + "  m  \n"
-            + speed.ToString("0.0") + " km/h\n";
+        statusText.text = height.ToString("0.0") + " m\n"
+            + speed.ToString("0.0") + " km/h";
         // statusText.text += "時速" + string.Format("{0,6D1}", speed) + " km/h\n";
 
         // for(int i=0; i<drone.BladeNum; i++)

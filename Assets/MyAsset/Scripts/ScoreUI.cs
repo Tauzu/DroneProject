@@ -13,6 +13,7 @@ public class ScoreUI : MonoBehaviour
     void Start()
     {
         scoreText = GetComponent<Text>();
+        UiTheme.StyleScore(scoreText);
     }
 
     // Update is called once per frame
@@ -20,6 +21,6 @@ public class ScoreUI : MonoBehaviour
     {
         if (scoreManager.score == lastScore) return;
         lastScore = scoreManager.score;
-        scoreText.text = "SCORE:" + lastScore.ToString().PadLeft(8);
+        scoreText.text = UiTheme.ScoreLabel(lastScore);
     }
 }

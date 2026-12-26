@@ -11,6 +11,7 @@ public class MainCanvas : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        UiTheme.StyleHud(mainUI.transform, howToUI.transform);
         if (!VirtualInput.TouchMode) return;
 
         // タッチ操作ではキーボードの説明の代わりに、画面のボタンの説明を出す

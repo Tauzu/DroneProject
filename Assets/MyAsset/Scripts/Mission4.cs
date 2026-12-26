@@ -29,6 +29,7 @@ public class Mission4 : Mission
         enemyShip = transform.Find("EnemyShip").gameObject;
 
         audioSrc.Stop();
+        BgmLoader.Cancel();
 
     }
 

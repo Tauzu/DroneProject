@@ -29,7 +29,7 @@ public class BgmLoader : MonoBehaviour
     }
 
     /// <summary>
-    /// 曲を流す。まだ読み込み中なら今の曲を続け、終わりしだい切り替える。
+    /// 曲を流す。まだ準備中なら今の曲を続け、終わりしだい切り替える（無音の時間を作らない）。
     /// </summary>
     public static void Play(string name, AudioSource source)
     {
@@ -49,6 +49,10 @@ public class BgmLoader : MonoBehaviour
         AudioClip clip;
         if (pendingName == null || !clips.TryGetValue(pendingName, out clip)) return;
 
+        // 再生できる形への変換に数秒かかるので、終わるまで待つ（待つ間はUpdateから呼ばれ続ける）
+        if (clip.loadState == AudioDataLoadState.Unloaded) clip.LoadAudioData();
+        if (clip.loadState == AudioDataLoadState.Unloaded || clip.loadState == AudioDataLoadState.Loading) return;
+
         // やり直しで音源が消えた場合と、ゲームオーバーで止めた場合は流さない
         if (pendingSource != null && !VirtualInput.GameOver)
         {
@@ -56,6 +60,11 @@ public class BgmLoader : MonoBehaviour
             pendingSource.Play();
         }
         Cancel();
+    }
+
+    void Update()
+    {
+        if (pendingName != null) TryPlayPending();
     }
 
     IEnumerator Start()
@@ -67,9 +76,11 @@ public class BgmLoader : MonoBehaviour
                 if (attempt > 0) yield return new WaitForSecondsRealtime(5f);
                 yield return Load(name);
             }
-            TryPlayPending();
+
+            // 最初のミッションの曲は、タイトルの間に準備まで済ませておく
+            AudioClip clip;
+            if (name == Names[0] && clips.TryGetValue(name, out clip)) clip.LoadAudioData();
         }
-        Destroy(gameObject);
     }
 
 #if UNITY_EDITOR

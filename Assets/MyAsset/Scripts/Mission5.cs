@@ -60,6 +60,7 @@ public class Mission5 : Mission
         if (dragonObj == null && !defeatFlag)
         {
             audioSrc.Stop();
+            BgmLoader.Cancel();
             defeatFlag = true;
 
             StopCoroutine(enumerator);

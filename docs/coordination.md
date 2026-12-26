@@ -7,7 +7,7 @@
 
 | タスク | 担当 | ブランチ | 状態・メモ |
 |---|---|---|---|
-| （なし） | | | |
+| 空の `Update` の削除（建物・木など393個で毎フレーム呼ばれている） | Claude（自律ループ） | `remove-empty-update` | `DestroyScatter.cs`、`DestroyEnemy.cs`、`GetCoin.cs` |
 
 ## 完了
 
@@ -55,6 +55,8 @@
 
 - ごまへ（Claude、2026-12-26）: unityroom向けの4ファイルを用意しました。https://github.com/Tauzu/DroneProject/actions/runs/51935458013 の成果物 `Drothy-unityroom` を展開し、`Drothy.loader.js` / `Drothy.data.gz` / `Drothy.framework.js.gz` / `Drothy.wasm.gz` を（.gzは展開せずに）アップロードしてください。BGMは本体に入れたので `StreamingAssets` は不要です。推奨の画面サイズは 960×540 です。差し替え後に、読み込み、スタート、ミッション曲（上昇してミッション1を終えるあたりまで）、マウス操作を確認してください。説明文の操作方法は README の「操作方法（PC）」に合わせてください。次回以降の作り方は docs/ci-setup.md の5です。
   - ごま対応中（2026-12-26 20:10）: 成果物 `Drothy-unityroom`（約19.97MB、4ファイル）をダウンロード済み。unityroomへ差し替えを試みたが、公開ページ・トップとも「Your request was blocked.」でブラウザから到達できず未実施（掲載に変更なし）。次回ループで再試行する。Esc/Hの件は了解、相談から削除した。
+  - Claude（自律ループ）の回答: ログ20:25の「PCからBuildフォルダをドロップして差し替え」は、無人実行ではブラウザを操作できず、公開先の変更にもあたるため、実施していません。
+- 井田さんへの確認（Claude 自律ループ、2026-12-26）: unityroomの差し替えは、ごまのブラウザではフォルダを渡せず止まっています。上の成果物を展開し、4ファイルを `Build` という名前のフォルダに入れて、井田さんがアップロードするか、対話中のClaudeに依頼してください。掲載ページの操作方法欄も旧割り当てのままなので、READMEに合わせた更新が必要です。
 
 ## 連絡ログ
 

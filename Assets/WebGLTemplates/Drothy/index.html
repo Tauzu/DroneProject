@@ -42,7 +42,7 @@
       <h1>DRO<span>THY</span></h1>
       <div id="bar-wrap"><div id="bar"></div></div>
       <div id="pct">読み込み中… 0%</div>
-      <p id="help">WASD: 移動 / Shift・Ctrl: 上昇・下降 / Space長押し: 射撃<br>E: 磁場 / X: バリア / Q: ブースト / C: ホバリング切替</p>
+      <p id="help">WASD: 移動 / Space・Shift: 上昇・下降 / マウス: 射撃とカメラ<br>まずは Space 長押しで飛び上がろう（Esc でくわしい操作説明）</p>
     </div>
     <button id="fullscreen" type="button">全画面</button>
     <script>
@@ -73,6 +73,7 @@
       }
 
       document.querySelector("#fullscreen").addEventListener("click", function () {
+        this.blur(); // 選ばれたままだと、上昇のSpaceでもう一度押されてしまう
         var el = document.documentElement;
         if (document.fullscreenElement) { document.exitFullscreen(); }
         else if (el.requestFullscreen) { el.requestFullscreen(); }

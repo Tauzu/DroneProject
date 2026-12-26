@@ -14,7 +14,12 @@ public class MainCanvas : MonoBehaviour
     {
         mainCanvas = mainUI.GetComponent<Canvas>();
         UiTheme.StyleHud(mainUI.transform, howToUI.transform);
-        if (!VirtualInput.TouchMode) return;
+        if (!VirtualInput.TouchMode)
+        {
+            howToUI.GetComponentInChildren<Text>(true).text =
+                "[WASD]:移動\n   2回押して長押し:加速\n[Space]:上昇\n   2回押し:ホバリング\n[Shift]:下降\n   2回押し:ホバリング終了\n[E]:磁場発生\n   長押し:周囲破壊(※使用中制御不能)\n\n[左クリック]長押しして離す:射撃\n[右クリック]:視点切替\nドラッグ:カメラ操作\nホイール:ズーム";
+            return;
+        }
 
         // タッチ操作ではキーボードの説明の代わりに、画面のボタンの説明を出す
         howToUI.GetComponentInChildren<Text>(true).text =

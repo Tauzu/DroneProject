@@ -19,11 +19,14 @@ public class DroneController : MonoBehaviour
         cameraTf = Camera.main.transform;
     }
 
+    void OnEnable() { KeyInput.Playing = true; }
+    void OnDisable() { KeyInput.Playing = false; }
+
     // Update is called once per frame
     void Update()
     {
-        float inputForward = Input.GetAxis("W-S") + VirtualInput.MoveForward;
-        float inputSide = Input.GetAxis("D-A") + VirtualInput.MoveSide;
+        float inputForward = KeyInput.Forward + VirtualInput.MoveForward;
+        float inputSide = KeyInput.Side + VirtualInput.MoveSide;
         Vector3 cameraFwd = cameraTf.forward;
         Vector3 cameraRgt = cameraTf.right;
         Vector2 cameraFwdXZ = new Vector2(cameraFwd.x, cameraFwd.z).normalized;
@@ -33,15 +36,17 @@ public class DroneController : MonoBehaviour
         drone.SetTargetVector(targetVector);
         //Debug.Log(drone.targetVector);
 
-        drone.SetBoosting(Input.GetKey(KeyCode.Q) || VirtualInput.Boost);
+        drone.SetBoosting(KeyInput.Boost || VirtualInput.Boost);
 
-        drone.SetTargetVeritical(Input.GetAxis("Ctrl-Shift_Left") + VirtualInput.Vertical);
+        drone.SetTargetVeritical(KeyInput.Vertical + VirtualInput.Vertical);
 
-        if (Input.GetKeyDown(KeyCode.C) || VirtualInput.HoverPressed) drone.SwitchHovering(!drone.IsHovering());
+        if (KeyInput.HoverToggled || VirtualInput.HoverPressed) drone.SwitchHovering(!drone.IsHovering());
+        if (KeyInput.HoverOn && !drone.IsHovering()) drone.SwitchHovering(true);
+        if (KeyInput.HoverOff && drone.IsHovering()) drone.SwitchHovering(false);
 
-        if (Input.GetKeyDown(KeyCode.E) || VirtualInput.MagnetPressed) drone.magnetObj.SetActive(!drone.magnetObj.activeSelf);
+        if (KeyInput.MagnetPressed || VirtualInput.MagnetPressed) drone.magnetObj.SetActive(!drone.magnetObj.activeSelf);
 
-        drone.barrierObj.SetActive(Input.GetKey(KeyCode.X) || VirtualInput.Barrier);
+        drone.barrierObj.SetActive(KeyInput.Barrier || VirtualInput.Barrier);
 
     }
 

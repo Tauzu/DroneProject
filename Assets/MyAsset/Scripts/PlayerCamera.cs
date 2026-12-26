@@ -120,16 +120,15 @@ public class PlayerCamera : MonoBehaviour
         }
         else
         {
-            float dphi = -0.01f * frameScale * speed * Input.GetAxis("Horizontal") - 0.01f * speed * VirtualInput.CameraX;
+            float dphi = -0.01f * frameScale * speed * Input.GetAxis("Horizontal") - 0.01f * speed * (VirtualInput.CameraX + KeyInput.CameraDrag.x);
             if (!isFPS && reverce) dphi *= -1f;
 
-            float dtheta = -0.01f * frameScale * speed * Input.GetAxis("Vertical") + 0.01f * speed * VirtualInput.CameraY;
+            float dtheta = -0.01f * frameScale * speed * Input.GetAxis("Vertical") + 0.01f * speed * (VirtualInput.CameraY + KeyInput.CameraDrag.y);
 
             float dr;
-            float inputZoom = Input.GetAxis("Ctrl-Shift_Right");
             if (isFPS)
             {
-                float view = cam.fieldOfView - 0.5f * frameScale * inputZoom;
+                float view = cam.fieldOfView - 5f * KeyInput.Zoom;
                 cam.fieldOfView = Mathf.Clamp(value: view, min: 1f, max: 90f);
 
                 shooting.direction = this.transform.forward;
@@ -138,7 +137,7 @@ public class PlayerCamera : MonoBehaviour
             }
             else
             {
-                dr = -0.5f * frameScale * inputZoom;
+                dr = -2f * KeyInput.Zoom;
             }
 
             PCDN = PCDN.Delta(dtheta, dphi, dr);
@@ -147,7 +146,7 @@ public class PlayerCamera : MonoBehaviour
 
         }
 
-        if (Input.GetKeyDown(KeyCode.Return) || VirtualInput.ViewPressed) SwitchFPS();  //Return:EnterKey
+        if (KeyInput.ViewPressed || VirtualInput.ViewPressed) SwitchFPS();
 
         //if (Input.GetKeyDown(KeyCode.RightShift))
         //{

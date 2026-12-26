@@ -80,9 +80,9 @@ public class Shooting : MonoBehaviour
         // _ballSimurator.Simulate(this.transform.position , shotVelocity);
 
         // キーから指を離した時
-        if (Input.GetKeyUp(KeyCode.Space) || VirtualInput.ShootReleased){ Shot(shotVelocity); }
+        if (KeyInput.ShootReleased || VirtualInput.ShootReleased){ Shot(shotVelocity); }
 
-        if (Input.GetKey(KeyCode.Space) || VirtualInput.Shoot)
+        if (KeyInput.ShootHeld || VirtualInput.Shoot)
         {
             isCharging = true;
 

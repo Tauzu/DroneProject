@@ -41,8 +41,13 @@ public static class UiTheme
         AddDim(canvas, 0.45f);
         Text title = canvas.Find("TitleText").GetComponent<Text>();
         Label(title, 72, Color.white, TextAnchor.MiddleCenter);
-        title.text = "<b>DRO" + AccentTag + "THY</color></b>\n<size=18>DRONE SIMULATOR</size>";
-        Place(title.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, 45f), new Vector2(600f, 170f));
+        title.text = "<b>DRO" + AccentTag + "THY</color></b>";
+        Place(title.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, 50f), new Vector2(600f, 100f));
+        Text subtitle = Object.Instantiate(title, canvas);
+        subtitle.name = "Subtitle";
+        Label(subtitle, 16, Color.white, TextAnchor.MiddleCenter);
+        subtitle.text = "DRONE SIMULATOR";
+        Place(subtitle.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, -8f), new Vector2(600f, 30f));
         StyleButton(canvas.Find("StartButton"), "スタート");
     }
 
@@ -81,6 +86,10 @@ public static class UiTheme
         Label(values, 14, Color.white, TextAnchor.MiddleRight);
         Stretch(values.rectTransform, 14f, 4f, 14f, 4f);
 
+        Text howToKey = main.Find("HowToKey").GetComponent<Text>();
+        Label(howToKey, 12, Color.white, TextAnchor.LowerLeft);
+        Place(howToKey.rectTransform, Vector2.zero, new Vector2(14f, 10f), new Vector2(200f, 24f), Vector2.zero);
+
         Transform howToWindow = howTo.Find("HowToWindow");
         Image howToImage = howToWindow.GetComponent<Image>();
         PanelImage(howToImage);
@@ -116,7 +125,7 @@ public static class UiTheme
             scaler.referenceResolution = new Vector2(800f, 600f);
         }
         Label(clear, 52, Color.white, TextAnchor.MiddleCenter);
-        Place(clear.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(700f, 90f));
+        Place(clear.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, 95f), new Vector2(700f, 90f));
         var shadow = clear.gameObject.AddComponent<Shadow>();
         shadow.effectColor = new Color(0f, 0.05f, 0.1f, 0.7f);
         shadow.effectDistance = new Vector2(2f, -2f);

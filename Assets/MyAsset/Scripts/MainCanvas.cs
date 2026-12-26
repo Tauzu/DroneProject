@@ -7,10 +7,12 @@ public class MainCanvas : MonoBehaviour
 {
     public GameObject mainUI;
     public GameObject howToUI;
+    Canvas mainCanvas;
 
     // Start is called before the first frame update
     void Start()
     {
+        mainCanvas = mainUI.GetComponent<Canvas>();
         UiTheme.StyleHud(mainUI.transform, howToUI.transform);
         if (!VirtualInput.TouchMode) return;
 
@@ -25,7 +27,9 @@ public class MainCanvas : MonoBehaviour
     void Update()
     {
         bool howTo = Input.GetKey(KeyCode.Escape) || VirtualInput.HowTo;
-        mainUI.SetActive(!howTo);
+        // 表示だけを消す。オブジェクトごと無効にすると、説明を開いたまま次のミッションに進んだとき、
+        // ミッション側が指示文の欄を見つけられず止まる
+        mainCanvas.enabled = !howTo;
         howToUI.SetActive(howTo);
     }
 }

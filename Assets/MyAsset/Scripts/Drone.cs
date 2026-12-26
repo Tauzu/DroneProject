@@ -40,6 +40,8 @@ public class Drone : DronePhysics
 
         audioSource = this.GetComponent<AudioSource>();
 
+        this.gameObject.AddComponent<PropellerBlur>();  //プロペラの回転残像
+
     }
 
     // Update is called once per frame

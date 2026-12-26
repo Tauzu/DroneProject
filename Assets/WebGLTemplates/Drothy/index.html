@@ -56,7 +56,7 @@
       var isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
       if (isTouchDevice) {
         document.querySelector("#help").innerHTML =
-          "左側をドラッグ: 移動 / 右側をドラッグ: カメラ<br>タップした場所に射撃 / 上昇・下降などは画面のボタン<br>横画面がおすすめです";
+          "左下のスティック: 移動 / ほかの場所をドラッグ: カメラ<br>タップした場所に射撃 / 上昇・下降などは画面のボタン<br>横画面がおすすめです";
       }
       var MAX_LONG_SIDE = isTouchDevice ? 1280 : 1920;
       var MAX_DPR = isTouchDevice ? 1.5 : 2;

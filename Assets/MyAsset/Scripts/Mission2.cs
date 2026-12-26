@@ -15,7 +15,7 @@ public class Mission2 : Mission
         base.Start();
 
         Show(VirtualInput.TouchMode ?
-            "空中で[ホバー]を押す。\n左側をドラッグで移動して\nコインを集めよう！" :
+            "空中で[ホバー]を押す。\n左下のスティックで移動して\nコインを集めよう！" :
             "空中で[Space]を2回押し、\nホバリング。[WASD]で移動して\nコインを集めよう！");
 
     }

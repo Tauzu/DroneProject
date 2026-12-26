@@ -24,7 +24,7 @@ public class MainCanvas : MonoBehaviour
 
         // タッチ操作ではキーボードの説明の代わりに、画面のボタンの説明を出す
         howToUI.GetComponentInChildren<Text>(true).text = UiTheme.HighlightKeys(
-            "左側をドラッグ:移動\n右側をドラッグ:カメラ操作\nタップ:その場所に射撃\n右側を長押しして離す:強い射撃\n\n[上昇][下降]:高度を変える\n[ホバー]:ホバリング切替\n[加速]:加速\n[磁場]:磁場発生\n[バリア]:周囲破壊(※使用中制御不能)\n[視点]:視点切替");
+            "左下のスティック:移動\nほかの場所をドラッグ:カメラ操作\nタップ:その場所に射撃\n長押しして離す:強い射撃\n\n[上昇][下降]:高度を変える\n[ホバー]:ホバリング切替\n[加速]:加速\n[磁場]:磁場発生\n[バリア]:周囲破壊(※使用中制御不能)\n[視点]:視点切替");
         Transform howToKey = mainUI.transform.Find("HowToKey");
         if (howToKey != null) howToKey.gameObject.SetActive(false);
     }

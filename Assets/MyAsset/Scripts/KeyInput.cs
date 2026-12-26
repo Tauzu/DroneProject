@@ -27,7 +27,7 @@ public class KeyInput : MonoBehaviour
     public static bool HoverToggled { get; private set; }
     public static bool MagnetPressed { get; private set; }
     public static bool ViewPressed { get; private set; }
-    public static Vector2 CameraDrag { get; private set; }   // 画面の高さを100とした移動量
+    public static Vector2 CameraDrag { get; private set; }   // 移動量（ピクセル）
     public static float Zoom { get; private set; }           // ホイール（-1〜1）
 
     /// <summary>操縦できる間だけtrue。タイトルのクリックを射撃と取り違えないために使う。</summary>
@@ -149,8 +149,8 @@ public class KeyInput : MonoBehaviour
 
         if (rightDown)
         {
-            CameraDrag = (Vector2)(mouse - lastMouse) * (100f / Mathf.Max(1, Screen.height));
-            rightMoved += CameraDrag.magnitude;
+            CameraDrag = (Vector2)(mouse - lastMouse);
+            rightMoved += CameraDrag.magnitude * 100f / Mathf.Max(1, Screen.height);
             lastMouse = mouse;
         }
 

@@ -8,7 +8,7 @@ public static class VirtualInput
     public static float MoveForward;   // -1..1（スティック上下）
     public static float MoveSide;      // -1..1（スティック左右）
     public static float Vertical;      // -1..1（下降/上昇ボタン）
-    public static float CameraX;       // カメラ回転（ドラッグ量、毎フレーム消費）
+    public static float CameraX;       // カメラ回転（ドラッグのピクセル数、毎フレーム消費）
     public static float CameraY;
     public static bool Boost;
     public static bool Barrier;

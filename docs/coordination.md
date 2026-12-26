@@ -7,7 +7,7 @@
 
 | タスク | 担当 | ブランチ | 状態・メモ |
 |---|---|---|---|
-| （なし） | | | |
+| スマホの視点操作の改善（移動スティックの範囲、回転の向き） | Claude | `touch-camera` | `TouchControls.cs`、`PlayerCamera.cs`、`KeyInput.cs` |
 
 ## 完了
 

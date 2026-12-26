@@ -30,7 +30,7 @@ public class TouchControls : MonoBehaviour
     int cameraTouchId = -1;
     Vector2 cameraLastPos;
 
-    // 右側に触れた指の使い分け: 動かせばカメラ、短く触れればその場所へ射撃、止めて押し続ければ溜め
+    // スティックとボタン以外に触れた指の使い分け: 動かせばカメラ、短く触れればその場所へ射撃、止めて押し続ければ溜め
     enum LookMode { Pending, Drag, Charge }
     LookMode lookMode;
     Vector2 touchStartPos;
@@ -197,6 +197,13 @@ public class TouchControls : MonoBehaviour
         return false;
     }
 
+    // 移動スティックとして受け付けるのは左下だけ。ほかはカメラに使えるようにする
+    bool InStickArea(Vector2 position)
+    {
+        float scale = stickBase.lossyScale.x;
+        return position.x < 380f * scale && position.y < 400f * scale;
+    }
+
     void HandleTouches()
     {
         VirtualInput.CameraX = 0f;
@@ -207,7 +214,7 @@ public class TouchControls : MonoBehaviour
             if (b.touchId >= 0 && !IsTouching(b.touchId)) Release(b);
         if (stickTouchId >= 0 && !IsTouching(stickTouchId))
         {
-            // 左側でも、短く触れただけならその場所へ射撃する
+            // スティックの範囲でも、短く触れただけならその場所へ射撃する
             if (stickMayTap && Time.unscaledTime - stickStartTime < TapTime && IsEnded(stickTouchId)) ShootAt(stickStartPos);
             ReleaseStick();
         }
@@ -223,7 +230,7 @@ public class TouchControls : MonoBehaviour
                 if (t.phase != TouchPhase.Began) continue;
                 var button = FindButton(t.position);
                 if (button != null) Press(button, t.fingerId);
-                else if (t.position.x < Screen.width * 0.45f && stickTouchId < 0)
+                else if (stickTouchId < 0 && InStickArea(t.position))
                 {
                     stickTouchId = t.fingerId;
                     stickStartPos = t.position;
@@ -264,8 +271,8 @@ public class TouchControls : MonoBehaviour
                     }
                     if (lookMode == LookMode.Drag)
                     {
-                        VirtualInput.CameraX = delta.x * 0.12f;
-                        VirtualInput.CameraY = delta.y * 0.12f;
+                        VirtualInput.CameraX = delta.x;
+                        VirtualInput.CameraY = delta.y;
                     }
                     else if (lookMode == LookMode.Charge)
                     {

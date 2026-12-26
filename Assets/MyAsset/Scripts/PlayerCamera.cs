@@ -62,7 +62,9 @@ public class PlayerCamera : MonoBehaviour
     //private Vector3 axis;
     public float speed = 2;
 
-    public bool reverce = false;
+    public bool reverce = false;   //矢印キーの左右だけに効く
+
+    const float DragDegrees = 200f;
 
     bool isFPS = false;
 
@@ -122,10 +124,19 @@ public class PlayerCamera : MonoBehaviour
         }
         else
         {
-            float dphi = -0.01f * frameScale * speed * Input.GetAxis("Horizontal") - 0.01f * speed * (VirtualInput.CameraX + KeyInput.CameraDrag.x);
+            float dphi = -0.01f * frameScale * speed * Input.GetAxis("Horizontal");
             if (!isFPS && reverce) dphi *= -1f;
 
-            float dtheta = -0.01f * frameScale * speed * Input.GetAxis("Vertical") + 0.01f * speed * (VirtualInput.CameraY + KeyInput.CameraDrag.y);
+            float dtheta = -0.01f * frameScale * speed * Input.GetAxis("Vertical");
+
+            // ドラッグは、右へ動かすと右を、上へ動かすと上を向く（どちらの視点でも同じ）。
+            // 量は画面の大きさによらず、長い辺いっぱいで横に約200度。縦は酔いにくいよう控えめにする
+            float longSide = Mathf.Max(1, Screen.width, Screen.height);
+            Vector2 drag = new Vector2(VirtualInput.CameraX, VirtualInput.CameraY) + KeyInput.CameraDrag;
+            drag *= DragDegrees * Mathf.Deg2Rad / longSide;
+            if (isFPS) drag *= cam.fieldOfView / defaultFOV;   //ズーム中は細かく動かせるように
+            dphi -= drag.x;
+            dtheta += (isFPS ? -0.7f : 0.7f) * drag.y;
 
             float dr;
             if (isFPS)

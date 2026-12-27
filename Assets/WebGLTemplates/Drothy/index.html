@@ -65,15 +65,15 @@
   </head>
   <body>
     <div id="unity-container">
-      <canvas id="unity-canvas" width={{{ WIDTH }}} height={{{ HEIGHT }}}></canvas>
+      <canvas id="unity-canvas" width={{{ WIDTH }}} height={{{ HEIGHT }}} aria-label="Drothy ゲーム画面"></canvas>
     </div>
     <div id="loading">
       <h1>DRO<span>THY</span></h1>
-      <div id="bar-wrap"><div id="bar"></div></div>
+      <div id="bar-wrap" role="progressbar" aria-label="読み込み進捗" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div>
       <div id="pct">読み込み中… 0%</div>
       <p id="help">WASD: 移動 / Space・Shift: 上昇・下降 / マウス: 射撃とカメラ<br>まずは Space 長押しで飛び上がろう（H でくわしい操作説明）</p>
     </div>
-    <button id="fullscreen" type="button">全画面</button>
+    <button id="fullscreen" type="button" aria-label="全画面表示の切り替え">全画面</button>
     <noscript>
       <div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0b1622;color:#e8f4f8;font-size:15px;line-height:1.9;text-align:center;padding:24px;z-index:20">
         Drothyを遊ぶにはJavaScriptが必要です。<br>ブラウザの設定でJavaScriptを有効にして、ページを再読み込みしてください。
@@ -83,6 +83,7 @@
       var canvas = document.querySelector("#unity-canvas");
       var loading = document.querySelector("#loading");
       var bar = document.querySelector("#bar");
+      var barWrap = document.querySelector("#bar-wrap");
       var pct = document.querySelector("#pct");
 
       // 描画解像度の上限。スマホはDPR 2〜3でピクセル数が膨らむため抑えるが、
@@ -140,6 +141,7 @@
         createUnityInstance(canvas, config, function (progress) {
           var p = Math.round(progress * 100);
           bar.style.width = p + "%";
+          barWrap.setAttribute("aria-valuenow", p);
           pct.textContent = "読み込み中… " + p + "%";
         }).then(function (instance) {
           unity = instance;
@@ -147,11 +149,13 @@
           setTimeout(function () { loading.style.display = "none"; }, 450);
           fitCanvas();
         }).catch(function (message) {
+          pct.setAttribute("role", "alert");
           pct.textContent = "読み込みに失敗しました。通信環境を確認して、ページを再読み込みしてください。（" + message + "）";
         });
       };
       // 読み込み用スクリプト自体が取れないと、案内がないまま0%で止まってしまう
       script.onerror = function () {
+        pct.setAttribute("role", "alert");
         pct.textContent = "読み込みに失敗しました。通信環境を確認して、ページを再読み込みしてください。";
       };
       function startGame() {
@@ -160,6 +164,7 @@
         var testCanvas = document.createElement("canvas");
         var gl = testCanvas.getContext("webgl2") || testCanvas.getContext("webgl");
         if (!gl) {
+          pct.setAttribute("role", "alert");
           pct.textContent = "このブラウザではWebGLが使えないため、Drothyを起動できません。ブラウザの設定でハードウェアアクセラレーションを有効にするか、別のブラウザでお試しください。";
           return;
         }

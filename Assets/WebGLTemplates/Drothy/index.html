@@ -14,6 +14,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="favicon.png">
+    <meta name="theme-color" content="#0b1622">
     <style>
       html, body {
         margin: 0; padding: 0; height: 100%; overflow: hidden;
@@ -54,6 +55,11 @@
       <p id="help">WASD: 移動 / Space・Shift: 上昇・下降 / マウス: 射撃とカメラ<br>まずは Space 長押しで飛び上がろう（H でくわしい操作説明）</p>
     </div>
     <button id="fullscreen" type="button">全画面</button>
+    <noscript>
+      <div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0b1622;color:#e8f4f8;font-size:15px;line-height:1.9;text-align:center;padding:24px;z-index:20">
+        Drothyを遊ぶにはJavaScriptが必要です。<br>ブラウザの設定でJavaScriptを有効にして、ページを再読み込みしてください。
+      </div>
+    </noscript>
     <script>
       var canvas = document.querySelector("#unity-canvas");
       var loading = document.querySelector("#loading");

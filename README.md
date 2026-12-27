@@ -9,6 +9,7 @@ https://user-images.githubusercontent.com/87505664/158532013-4edd8f36-20cc-439c-
 ## ブラウザゲームとして公開中
 - GitHub Pages（最新版）: https://tauzu.github.io/DroneProject/
 - unityroom: https://unityroom.com/games/dronesimulator
+- ふりーむ！（Windows版）: https://freem.ne.jp/win/game/28518 ※配布ファイルは旧版です。最新版は上のブラウザ版で遊べます
 
 PCでのプレイを推奨します。スマホでもタッチ操作で遊べます（初回読み込みに時間がかかる場合があります）。
 

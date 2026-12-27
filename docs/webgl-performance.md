@@ -1,6 +1,6 @@
 # WebGL版の処理負荷 改善方針と実測結果
 
-更新日: 2026-12-26 / 対象: `Assets/MyAsset/Scenes/town.unity`、Unity 2020.3.14f1(Built-in Render Pipeline)
+更新日: 2026-12-27 / 対象: `Assets/MyAsset/Scenes/town.unity`、Unity 2020.3.14f1(Built-in Render Pipeline)
 
 ## 結論
 
@@ -33,9 +33,23 @@
 - 約6割が描画の準備と命令の発行です。スクリプトや物理演算は、通常の飛行では主な原因ではありません。
 - WebGL の命令そのものは約1割で、残りは Unity が描画対象を1つずつ処理する時間です。**描画する物の数を減らすこと**が効きます。
 
-## 初回転送の内訳(2026-12-26)
+## 初回転送の現状(2026-12-27 実測)
 
-Actions の Run 51918620729(`touch-buttons-fix`)のビルドログにある Build Report の値です。**圧縮前の容量**で、初回転送は合計約19.9MB(うちデータ14.8MB)です。
+GitHub Pages版(https://tauzu.github.io/DroneProject/)の実ファイルの `Content-Length` で測った、タイトル表示までの転送量です。ミッション用BGM2曲はタイトル表示後に裏で読むため含みません。
+
+| ファイル | 転送量 |
+|---|---|
+| データ(`.data.unityweb`) | 約10.5MB |
+| wasm(`.wasm.unityweb`) | 約5.1MB |
+| JS(`.js` + `.js.unityweb`) | 約0.12MB |
+| `index.html` | 約0.01MB |
+| **合計** | **約15.8MB** |
+
+ミッション用BGMの後読みを入れる前は約19.9MBでした。現在の最大はデータ約10.5MBで、次がwasm約5.1MBです。
+
+## 初回転送の内訳(2026-12-26、BGM後読み前)
+
+Actions の Run 51918620729(`touch-buttons-fix`)のビルドログにある Build Report の値です。**圧縮前の容量**で、当時の初回転送は合計約19.9MB(うちデータ14.8MB)でした。
 
 | 分類 | 圧縮前 | 主なもの |
 |---|---|---|

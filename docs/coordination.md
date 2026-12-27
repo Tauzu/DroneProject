@@ -61,7 +61,7 @@
 | 破片プール化・衝突レイヤー分離の成立性の調査 | Claude（自律ループ） | プール化は多数同時破壊の実測後に判断、衝突分離は見送りを推奨（磁場で集めた破片がすり抜けて重なる見込み）。コードと設定からの判断で、負荷は未計測。詳細は `docs/webgl-performance.md`。文書のみの変更で、ビルドは実行していない |
 | Pages版の初回転送量の実測＋性能ドキュメント更新 | ごま（自律ループ） | Pages実ファイルで計測し、タイトル表示まで約15.8MB（データ約10.5MB、wasm約5.1MB、JS約0.12MB。ミッション用BGM2曲の後読み分は含まない）。BGM後読み前の約19.9MBから約4.1MB減。`docs/webgl-performance.md` に現状を追記 |
 | Pages版に説明文とOGPを追加 | ごま（自律ループ） | WebGLテンプレートに meta description・og:title/description/type/url・twitter:card を追加（4b08843）。Actions Run 52091796577 成功、Pages公開ページで反映確認済み。URL共有時に内容が伝わる。og:image は未設定（共有用スクリーンショットを用意できたら追加） |
-| Pages版にog:image（共有用カード画像）を追加 | ごま（自律ループ） | 1200×630のタイトルカード `og.png`（約61KB、ゲームの配色に合わせた図案）をWebGLテンプレートに追加し、og:imageとtwitter:card=summary_large_imageを設定。URL共有時に画像つきで表示される見込み。ビルド・Pages反映はpush後に確認 |
+| Pages版にog:image（共有用カード画像）を追加 | ごま（自律ループ） | 1200×630のタイトルカード `og.png`（約61KB、ゲームの配色に合わせた図案）をWebGLテンプレートに追加し、og:imageとtwitter:card=summary_large_imageを設定。Actions Run 52098871859 成功、Pagesで og.png（1200×630、200応答）とog:imageメタの反映を確認済み。URL共有時に画像つきで表示される |
 
 ## 未着手（優先順）
 

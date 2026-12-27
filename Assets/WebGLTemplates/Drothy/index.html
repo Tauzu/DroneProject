@@ -154,7 +154,17 @@
       script.onerror = function () {
         pct.textContent = "読み込みに失敗しました。通信環境を確認して、ページを再読み込みしてください。";
       };
-      function startGame() { document.body.appendChild(script); }
+      function startGame() {
+        // WebGLが使えない環境では、約16MBを読み込んでも起動できない。
+        // 先に確認して、理由と対処を日本語で案内する
+        var testCanvas = document.createElement("canvas");
+        var gl = testCanvas.getContext("webgl2") || testCanvas.getContext("webgl");
+        if (!gl) {
+          pct.textContent = "このブラウザではWebGLが使えないため、Drothyを起動できません。ブラウザの設定でハードウェアアクセラレーションを有効にするか、別のブラウザでお試しください。";
+          return;
+        }
+        document.body.appendChild(script);
+      }
 
       // GitHub Pagesは10分間キャッシュされるため、更新直後は古いページが残り、消えた旧ファイルを探して止まる。
       // 起動前に最新のページと見比べ、ビルドが変わっていれば開き直す（連続の開き直しは防ぐ）。

@@ -147,7 +147,9 @@ public class DronePhysics : MonoBehaviour
 
         // 機体ヨー回転は、クオータニオンを直接操作
         Quaternion rot = Quaternion.AngleAxis(15f * yaw, tf.up);
-        tf.rotation *= rot;
+        // 補間中にTransformを直接書き換えると補間が切れるため、そのときはRigidbody側から回す
+        if (rbody.interpolation == RigidbodyInterpolation.None) tf.rotation *= rot;
+        else rbody.MoveRotation(tf.rotation * rot);
 
         if (KeyInput.Barrier || VirtualInput.Barrier) { rbody.AddTorque(-1000f * tf.right); }
 

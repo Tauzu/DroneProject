@@ -17,6 +17,10 @@ public class DroneController : MonoBehaviour
         drone = this.GetComponent<Drone>();
 
         cameraTf = Camera.main.transform;
+
+        // 物理演算は毎秒50回なので、そのままでは画面の更新とずれて、追従するカメラの景色がカクつく。
+        // 自機だけ、表示する位置と向きを物理演算の結果の間でなめらかにつなぐ（表示は最大0.02秒遅れる）
+        this.GetComponent<Rigidbody>().interpolation = RigidbodyInterpolation.Interpolate;
     }
 
     void OnEnable() { KeyInput.Playing = true; }

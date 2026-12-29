@@ -121,7 +121,8 @@ public class Shooting : MonoBehaviour
         // 弾丸の複製
         GameObject clone = (!isSpecial) ? Instantiate(bullet) : Instantiate(specialBullet);
 
-        clone.transform.position = this.transform.position + direction;
+        // 表示位置は補間で少し遅れるため、機体の当たり判定に重ならないよう物理演算上の位置から出す
+        clone.transform.position = thisRbody.position + direction;
 
         clone.GetComponent<Rigidbody>().velocity = shotVelocity;
 

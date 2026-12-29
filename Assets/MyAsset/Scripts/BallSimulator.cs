@@ -16,18 +16,28 @@ public class BallSimulator : MonoBehaviour {
 
     float timer = 0f;
 
+    const float WARM_UP_TIME = 0.5f;
+    const float WARM_UP_WIDTH = 0.0001f;
+    float defaultWidth;
+
     void Start () {
 
+        lineRenderer = this.GetComponent<LineRenderer>();
+        defaultWidth = lineRenderer.widthMultiplier;
+
+        // 線の描画の準備（シェーダーのコンパイル）が最初の射撃のときに起きないよう、
+        // 開始直後に、見えない細さで機体の位置に一度描いておく
         simuratePointArray = new Vector3[SIMULATE_COUNT];
         for (int i = 0; i < SIMULATE_COUNT; i++)
         {
-            simuratePointArray[i] = Vector3.down * 100f;
+            simuratePointArray[i] = this.transform.position + this.transform.forward * (0.05f * i);
         }
 
-        lineRenderer = this.GetComponent<LineRenderer>();
         // 点の数を指定する
         lineRenderer.positionCount = simuratePointArray.Length;
         lineRenderer.SetPositions(simuratePointArray);
+        lineRenderer.widthMultiplier = WARM_UP_WIDTH;
+        timer = WARM_UP_TIME;
     }
 	
     void Update () {
@@ -39,6 +49,7 @@ public class BallSimulator : MonoBehaviour {
     public void Simulate(Vector3 initialPosition , Vector3 initialVelocity, float gradLocation)
     {
         lineRenderer.enabled = true;
+        lineRenderer.widthMultiplier = defaultWidth;
 
         //軌道を2次曲線として描く。
         for (int i = 0; i < SIMULATE_COUNT; i++)

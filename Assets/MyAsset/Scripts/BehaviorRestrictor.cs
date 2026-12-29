@@ -10,14 +10,12 @@ public class BehaviorRestrictor : MonoBehaviour
     Vector3 positionMax = new Vector3(200f, 900f, 300f);  //行動範囲の上限
 
     Rigidbody rbody;
-    Transform tf;
     Drone drone;
 
     // Start is called before the first frame update
     void Start()
     {
         rbody = this.GetComponent<Rigidbody>();
-        tf = this.transform;
         drone = this.GetComponent<Drone>();
     }
 
@@ -38,14 +36,16 @@ public class BehaviorRestrictor : MonoBehaviour
     /// </summary>
     void PositionClamp()
     {
+        // 表示位置は補間で少し遅れ、直接書き換えると補間も切れるため、物理演算上の位置で判定して戻す
+        Vector3 position = rbody.position;
         Vector3 modifiedPosition;
-        modifiedPosition.x = Mathf.Clamp(tf.position.x, positionMin.x, positionMax.x);
-        modifiedPosition.y = Mathf.Clamp(tf.position.y, positionMin.y, positionMax.y);
-        modifiedPosition.z = Mathf.Clamp(tf.position.z, positionMin.z, positionMax.z);
+        modifiedPosition.x = Mathf.Clamp(position.x, positionMin.x, positionMax.x);
+        modifiedPosition.y = Mathf.Clamp(position.y, positionMin.y, positionMax.y);
+        modifiedPosition.z = Mathf.Clamp(position.z, positionMin.z, positionMax.z);
 
-        if (modifiedPosition != tf.position)
+        if (modifiedPosition != position)
         {
-            tf.position = modifiedPosition;
+            rbody.position = modifiedPosition;
             rbody.velocity = Vector3.zero;
         }
     }

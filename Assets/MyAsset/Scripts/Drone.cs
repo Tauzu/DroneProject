@@ -41,6 +41,7 @@ public class Drone : DronePhysics
         audioSource = this.GetComponent<AudioSource>();
 
         this.gameObject.AddComponent<PropellerBlur>();  //プロペラの回転残像
+        this.gameObject.AddComponent<HoverShadow>();    //ホバリング中の地面の影
 
     }
 

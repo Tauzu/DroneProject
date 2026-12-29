@@ -8,16 +8,16 @@ using UnityEngine;
 /// </summary>
 public class SpeedLines : MonoBehaviour
 {
-    const int Count = 26;               //線の本数
+    const int Count = 44;               //線の本数
     const float MinRadius = 2.2f;       //カメラを通る進行方向の軸から、線までの距離
-    const float MaxRadius = 7f;
+    const float MaxRadius = 6f;
     const float Front = 26f;            //線が現れる位置（カメラから前へ）
-    const float Back = -4f;             //線が消える位置
-    const float MinLength = 1.5f;
-    const float MaxLength = 3.5f;
-    const float HalfWidth = 0.012f;
+    const float Back = -5f;             //線が消える位置
+    const float MinLength = 3f;
+    const float MaxLength = 6f;
+    const float HalfWidth = 0.025f;
     const float FlowScale = 1.5f;       //機体の速さに対する、線の流れる速さ
-    const float MaxAlpha = 0.5f;        //最も濃いときの不透明度
+    const float MaxAlpha = 0.65f;       //最も濃いときの不透明度
 
     PlayerCamera playerCamera;
     Rigidbody playerBody;

@@ -74,6 +74,7 @@ public class PlayerCamera : MonoBehaviour
     float speedFOV;       //速いときに足す視野角
 
     const float MaxSpeedFOV = 14f;
+    public float SpeedFeel { get { return speedFOV / MaxSpeedFOV; } }   //スピード感の演出の強さ（0～1）
     Rigidbody playerBody;
 
     // Start is called before the first frame update
@@ -86,6 +87,7 @@ public class PlayerCamera : MonoBehaviour
         defaultFOV = cam.fieldOfView;
         zoomFOV = defaultFOV;
         playerBody = playerObj.GetComponent<Rigidbody>();
+        this.gameObject.AddComponent<SpeedLines>();     //加速中の風の線
 
 #if UNITY_WEBGL && !UNITY_EDITOR
         // SunShaftsは全画面ポストエフェクトで重く、sunTransformも未設定のためWebGLでは無効化する

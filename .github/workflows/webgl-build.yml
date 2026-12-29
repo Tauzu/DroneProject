@@ -7,6 +7,10 @@ on:
         description: "unityroom向けに作る（Pagesには公開しない）"
         type: boolean
         default: false
+      windows:
+        description: "ふりーむ！向けのWindows版を作る（Pagesには公開しない。上の選択より優先）"
+        type: boolean
+        default: false
   push:
     branches: [master]
     paths:
@@ -16,12 +20,12 @@ on:
       - ".github/workflows/webgl-build.yml"
 
 concurrency:
-  group: webgl-build-${{ github.ref }}-${{ inputs.unityroom && 'unityroom' || 'pages' }}
+  group: webgl-build-${{ github.ref }}-${{ inputs.windows && 'windows' || inputs.unityroom && 'unityroom' || 'pages' }}
   cancel-in-progress: true
 
 jobs:
   build-webgl:
-    name: Build WebGL (Unity 2020.3.14f1)
+    name: Build ${{ inputs.windows && 'Windows' || 'WebGL' }} (Unity 2020.3.14f1)
     runs-on: ubuntu-latest
     outputs:
       ready: ${{ steps.secrets.outputs.ready }}
@@ -49,12 +53,12 @@ jobs:
         uses: actions/cache@v4
         with:
           path: Library
-          key: Library-DroneProject-WebGL-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          key: Library-DroneProject-${{ inputs.windows && 'Windows' || 'WebGL' }}-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
           restore-keys: |
-            Library-DroneProject-WebGL-
+            Library-DroneProject-${{ inputs.windows && 'Windows' || 'WebGL' }}-
             Library-DroneProject-
 
-      - name: Build WebGL
+      - name: Build
         if: steps.secrets.outputs.ready == 'true'
         uses: game-ci/unity-builder@v4
         env:
@@ -62,14 +66,14 @@ jobs:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
-          targetPlatform: WebGL
+          targetPlatform: ${{ inputs.windows && 'StandaloneWindows64' || 'WebGL' }}
           unityVersion: 2020.3.14f1
           buildName: Drothy
           # BGMの別ファイルを作ってから本体をビルドする
-          buildMethod: ${{ inputs.unityroom && 'BgmBundleBuilder.BuildForUnityroom' || 'BgmBundleBuilder.BuildFromCommandLine' }}
+          buildMethod: ${{ inputs.unityroom && !inputs.windows && 'BgmBundleBuilder.BuildForUnityroom' || 'BgmBundleBuilder.BuildFromCommandLine' }}
 
       - name: Upload unityroom Build folder
-        if: steps.secrets.outputs.ready == 'true' && inputs.unityroom
+        if: steps.secrets.outputs.ready == 'true' && inputs.unityroom && !inputs.windows
         uses: actions/upload-artifact@v4
         with:
           name: Drothy-unityroom
@@ -77,9 +81,35 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      # 同梱説明は文書の「---」より下をそのまま使う。メモ帳で読めるようにBOMとCRLFを付ける
+      - name: Prepare Windows folder
+        if: steps.secrets.outputs.ready == 'true' && inputs.windows
+        run: |
+          SRC=build/StandaloneWindows64
+          ls -la "$SRC"
+          test -f "$SRC/Drothy.exe"
+          test -f "$SRC/Drothy_Data/StreamingAssets/bgm/sky_high"
+          mkdir -p package/Drothy
+          cp -r "$SRC/." package/Drothy/
+          rm -rf package/Drothy/*_DoNotShip package/Drothy/*_BackUpThisFolder_ButDontShipItWithYourGame
+          { printf '\xEF\xBB\xBF'; sed '1,/^---$/d' docs/windows-readme-draft.md | sed '/./,$!d' | sed 's/$/\r/'; } > package/Drothy/readme.txt
+          grep -q 'Alt + F4' package/Drothy/readme.txt
+          (cd package/Drothy && zip -qr "$GITHUB_WORKSPACE/Drothy-Windows.zip" .)
+          unzip -l Drothy-Windows.zip
+          ls -lh Drothy-Windows.zip
+
+      - name: Upload Windows build
+        if: steps.secrets.outputs.ready == 'true' && inputs.windows
+        uses: actions/upload-artifact@v4
+        with:
+          name: Drothy-Windows
+          path: Drothy-Windows.zip
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Zip build for itch.io
         id: package
-        if: steps.secrets.outputs.ready == 'true' && !inputs.unityroom
+        if: steps.secrets.outputs.ready == 'true' && !inputs.unityroom && !inputs.windows
         run: |
           INDEX_DIR="$(dirname "$(find build -name index.html | head -n 1)")"
           echo "Build output: $INDEX_DIR"
@@ -89,7 +119,7 @@ jobs:
           ls -lh Drothy-WebGL.zip
 
       - name: Upload build artifact
-        if: steps.secrets.outputs.ready == 'true' && !inputs.unityroom
+        if: steps.secrets.outputs.ready == 'true' && !inputs.unityroom && !inputs.windows
         uses: actions/upload-artifact@v4
         with:
           name: Drothy-WebGL
@@ -97,7 +127,7 @@ jobs:
           retention-days: 30
 
       - name: Upload GitHub Pages artifact
-        if: steps.secrets.outputs.ready == 'true' && !inputs.unityroom && github.ref == 'refs/heads/master'
+        if: steps.secrets.outputs.ready == 'true' && !inputs.unityroom && !inputs.windows && github.ref == 'refs/heads/master'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ steps.package.outputs.dir }}
@@ -105,7 +135,7 @@ jobs:
   deploy-pages:
     name: Deploy to GitHub Pages
     needs: build-webgl
-    if: needs.build-webgl.outputs.ready == 'true' && !inputs.unityroom && github.ref == 'refs/heads/master'
+    if: needs.build-webgl.outputs.ready == 'true' && !inputs.unityroom && !inputs.windows && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
       pages: write

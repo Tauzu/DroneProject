@@ -49,3 +49,11 @@ unityroom は Build フォルダの4ファイルだけを受け付けるため�
 1. Actions タブ → WebGL Build → Run workflow で「unityroom向けに作る」にチェックを入れて実行する
    - コマンドなら `gh workflow run webgl-build.yml --ref master -f unityroom=true`
 2. 成果物 `Drothy-unityroom` を展開し、4ファイルを unityroom にアップロードする（`.gz` は展開しない）
+
+## 6. Windows版（ふりーむ！向け）を作る
+
+1. Actions タブ → WebGL Build → Run workflow で「ふりーむ！向けのWindows版を作る」にチェックを入れて実行する
+   - コマンドなら `gh workflow run webgl-build.yml --ref master -f windows=true`
+2. 成果物 `Drothy-Windows` に `Drothy-Windows.zip` が入っている。`Drothy.exe` と `readme.txt` がzipの直下にある
+
+`readme.txt` の中身は `docs/windows-readme-draft.md` の `---` より下です。文面を直すときはそこを編集してください。

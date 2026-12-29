@@ -72,6 +72,11 @@ public class PlayerCamera : MonoBehaviour
     float defaultFOV;
     float zoomFOV;        //ズームで決まる視野角
     float speedFOV;       //速いときに足す視野角
+
+    const float MaxSpeedFOV = 14f;
+    const float ShakeDegrees = 0.3f;    //微振動の大きさ（最高速のとき、片側の最大の角度）
+    const float ShakeFrequency = 9f;    //微振動の速さ
+    float shakeWeight;    //微振動の効き具合（0～1）。狙っている間は0
     Rigidbody playerBody;
 
     // Start is called before the first frame update
@@ -179,6 +184,27 @@ public class PlayerCamera : MonoBehaviour
 
         UpdateSpeedFeel();
         UpdateAim();
+        UpdateShake();   //狙いの計算に影響しないよう、最後に揺らす
+    }
+
+    // 加速して速く飛んでいる間だけ、カメラをごくわずかに揺らす。
+    // 狙いがぶれないよう、一人称視点と射撃の操作中は揺らさない。進む向きがほとんど変わらないよう、左右の向きも揺らさない
+    void UpdateShake()
+    {
+        if (isFPS || !shooting.freeDirection)
+        {
+            shakeWeight = 0f;
+            return;
+        }
+        shakeWeight = Mathf.MoveTowards(shakeWeight, 1f, 2f * Time.deltaTime);
+
+        float amount = ShakeDegrees * shakeWeight * speedFOV / MaxSpeedFOV;
+        if (amount < 0.01f) return;
+
+        float t = Time.time * ShakeFrequency;
+        float pitch = amount * (2f * Mathf.PerlinNoise(t, 0.5f) - 1f);
+        float roll = amount * (2f * Mathf.PerlinNoise(t, 10.5f) - 1f);
+        this.transform.rotation *= Quaternion.Euler(pitch, 0f, roll);
     }
 
     // 加速して速く飛ぶほど視野を広げ、スピード感を出す（通常の移動は秒速9m、加速中は秒速18mほど）
@@ -186,7 +212,7 @@ public class PlayerCamera : MonoBehaviour
     {
         Vector3 velocity = playerBody.velocity;
         float speedXZ = new Vector2(velocity.x, velocity.z).magnitude;
-        float target = 14f * Mathf.InverseLerp(10f, 18f, speedXZ);
+        float target = MaxSpeedFOV * Mathf.InverseLerp(10f, 18f, speedXZ);
         speedFOV = Mathf.Lerp(speedFOV, target, 1f - Mathf.Exp(-4f * Time.deltaTime));
         cam.fieldOfView = zoomFOV + speedFOV * zoomFOV / defaultFOV;
     }

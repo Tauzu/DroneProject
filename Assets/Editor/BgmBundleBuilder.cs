@@ -83,7 +83,7 @@ public class BgmBundleBuilder : IPreprocessBuildWithReport
     {
         if (embedBgm) return;
         foreach (string name in BgmLoader.Names)
-            if (!File.Exists(OutputDir + "/" + name.ToLowerInvariant()))
+            if (!File.Exists(OutputDir + "/" + name.ToLowerInvariant() + ".bundle"))
                 throw new BuildFailedException("BGMのファイルがありません: " + name + "（BgmBundleBuilder を参照）");
     }
 
@@ -100,7 +100,7 @@ public class BgmBundleBuilder : IPreprocessBuildWithReport
     {
         AssetBundleBuild[] builds = BgmLoader.Names.Select(name => new AssetBundleBuild
         {
-            assetBundleName = name.ToLowerInvariant(),
+            assetBundleName = name.ToLowerInvariant() + ".bundle",
             assetNames = new[] { BgmLoader.SoundsPath + name + ".mp3" }
         }).ToArray();
 

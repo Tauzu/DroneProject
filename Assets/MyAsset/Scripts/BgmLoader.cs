@@ -101,7 +101,7 @@ public class BgmLoader : MonoBehaviour
             yield break;
         }
 
-        string url = Application.streamingAssetsPath + "/" + Folder + "/" + name.ToLowerInvariant();
+        string url = Application.streamingAssetsPath + "/" + Folder + "/" + name.ToLowerInvariant() + ".bundle";
         if (!url.Contains("://")) url = new System.Uri(url).AbsoluteUri;
 
         using (UnityWebRequest request = UnityWebRequestAssetBundle.GetAssetBundle(url))
